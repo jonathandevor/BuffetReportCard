@@ -202,7 +202,7 @@ export default function App() {
       <header className="sticky top-0 z-30 bg-[#FAFAF8]/95 backdrop-blur-sm border-b border-[#E5E5E0] no-print">
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6 py-3.5 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-3.5 lg:gap-6">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-serif font-semibold text-[#141619] tracking-tight leading-tight">
+            <h1 className="text-2xl xl:text-[28px] font-serif font-semibold text-[#6B21A8] tracking-tight leading-tight">
               Buffett Financial Report Card
             </h1>
             <p className="mt-1 text-sm sm:text-base text-[#525866] leading-snug">
@@ -212,7 +212,6 @@ export default function App() {
               <a
                 href="#book-reference"
                 className="text-[#14532D] font-semibold hover:underline"
-                title="See book reference in footer"
               >
                 *
               </a>
@@ -222,11 +221,11 @@ export default function App() {
           {/* Centered Search Input Form */}
           <div
             ref={searchContainerRef}
-            className="relative w-full max-w-[215px] lg:w-[210px] lg:justify-self-center"
+            className="relative w-full max-w-[320px] lg:w-[315px] lg:justify-self-center"
           >
-            <form onSubmit={handleSubmitSearch} className="flex items-stretch gap-1.5">
+            <form onSubmit={handleSubmitSearch} className="flex items-stretch gap-2">
               <div className="relative flex-1 min-w-0">
-                <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-5 h-5 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={query}
@@ -239,16 +238,16 @@ export default function App() {
                   placeholder="Ticker"
                   aria-label="Stock ticker or company name"
                   autoComplete="off"
-                  className="w-full h-9 pl-8 pr-6 bg-white border border-[#D6D6CE] focus:border-[#14532D] focus:outline-none rounded-md text-xs font-mono text-[#141619] placeholder:font-sans placeholder:text-[#94A3B8] transition-colors"
+                  className="w-full h-[54px] pl-11 pr-9 bg-white border border-[#D6D6CE] focus:border-[#14532D] focus:outline-none rounded-md text-lg font-mono text-[#141619] placeholder:font-sans placeholder:text-[#94A3B8] transition-colors"
                 />
                 {searching && (
-                  <Loader2 className="w-3.5 h-3.5 text-[#64748B] animate-spin absolute right-2 top-1/2 -translate-y-1/2" />
+                  <Loader2 className="w-5 h-5 text-[#64748B] animate-spin absolute right-3 top-1/2 -translate-y-1/2" />
                 )}
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="h-9 px-3.5 text-xs font-semibold text-white bg-[#14532D] hover:bg-[#166534] disabled:opacity-60 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
+                className="h-[54px] px-5 text-lg font-semibold text-white bg-[#14532D] hover:bg-[#166534] disabled:opacity-60 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
               >
                 {loading ? 'Loading...' : 'Analyze'}
               </button>
@@ -258,7 +257,7 @@ export default function App() {
             {showDropdown && suggestions.length > 0 && (
               <ul
                 role="listbox"
-                className="absolute z-50 mt-1.5 left-0 lg:left-1/2 lg:-translate-x-1/2 w-[300px] sm:w-[340px] max-w-[calc(100vw-2rem)] bg-white border border-[#D6D6CE] rounded-md shadow-lg max-h-72 overflow-y-auto divide-y divide-[#F0F0EC]"
+                className="absolute z-50 mt-1.5 left-0 lg:left-1/2 lg:-translate-x-1/2 w-[320px] sm:w-[360px] max-w-[calc(100vw-2rem)] bg-white border border-[#D6D6CE] rounded-md shadow-lg max-h-72 overflow-y-auto divide-y divide-[#F0F0EC]"
               >
                 {suggestions.map((item, index) => (
                   <li key={`${item.ticker}-${item.cik}`}>
@@ -566,7 +565,6 @@ export default function App() {
                                 <tr
                                   key={`${b.id}-${pt.fiscalYear}`}
                                   onClick={() => toggleExpandedRule(b.id)}
-                                  title="Click to collapse 5-year history"
                                   className={`bg-[#FAFAF8]/70 hover:bg-[#F5F5F0]/80 transition-colors cursor-pointer select-none ${
                                     !isFirst ? 'border-t-0' : ''
                                   }`}
@@ -701,7 +699,6 @@ export default function App() {
                         <tr
                           key={b.id}
                           onClick={() => toggleExpandedRule(b.id)}
-                          title="Click to view 5-year stacked history"
                           className="hover:bg-[#FAFAF8] transition-colors group cursor-pointer select-none"
                         >
                           {/* 1. Benchmark Name & Clinical Finding */}
