@@ -2,11 +2,13 @@ import type {
   AnnualIncomeStatement,
   BenchmarkEvaluation,
   BenchmarkHistoryPoint,
+  BenchmarkRuleId,
   BenchmarkStatus,
   CompanyReportCard,
   FilingComponent,
   TickerSuggestion,
 } from '../src/types/financials.ts';
+import { getSpBenchmarkDataset, type SpBenchmarkDataset } from './spBenchmarkRanges.ts';
 
 const SEC_USER_AGENT = 'BuffettReportCard/1.0 (financial-analysis@buffettreportcard.app)';
 const TICKER_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
@@ -636,9 +638,42 @@ function statusToLabel(status: BenchmarkStatus): string {
   }
 }
 
+function fitAxisDomain(
+  base: [number, number],
+  spRange: [number, number]
+): [number, number] {
+  const min = spRange[0] < base[0] ? Math.floor(spRange[0] / 10) * 10 : base[0];
+  const max = spRange[1] > base[1] ? Math.ceil(spRange[1] / 10) * 10 : base[1];
+  return [min, max];
+}
+
+function createEmptyBenchmarkDataset(fiscalYear: number): SpBenchmarkDataset {
+  const emptyRule = { range: [0, 0] as [number, number], label: 'N/A', sampleSize: 0, excludedCount: 0 };
+  return {
+    source: {
+      universeLabel: 'Uncomputed',
+      fiscalYear,
+      fileName: '',
+      constituentsLoaded: 0,
+      constituentsTotal: 0,
+    },
+    rules: {
+      gross_margin: emptyRule,
+      sga_margin: emptyRule,
+      rd_margin: emptyRule,
+      depreciation_margin: emptyRule,
+      interest_margin: emptyRule,
+      income_tax_rate: emptyRule,
+      net_profit_margin: emptyRule,
+      eps_growth: emptyRule,
+    },
+  };
+}
+
 function evaluateBenchmarks(
   statements: AnnualIncomeStatement[],
-  selectedFy: number
+  selectedFy: number,
+  spDataset: SpBenchmarkDataset
 ): BenchmarkEvaluation[] {
   const current = statements.find((s) => s.fiscalYear === selectedFy) || statements[0];
   // Up to 5 years ending at selectedFy (ascending for history display)
@@ -648,6 +683,7 @@ function evaluateBenchmarks(
     .reverse();
 
   const evaluations: BenchmarkEvaluation[] = [];
+  const getRange = (id: BenchmarkRuleId) => spDataset.rules[id];
 
   // 1. Gross Margin (>= 40%)
   {
@@ -708,9 +744,10 @@ function evaluateBenchmarks(
       direction: 'higher_is_better',
       buffettThreshold: 40,
       buffettThresholdLabel: '≥ 40%',
-      sp500Range: [25, 58],
-      sp500RangeLabel: '25% – 58%',
-      axisDomain: [0, 100],
+      sp500Range: getRange('gross_margin').range,
+      sp500RangeLabel: getRange('gross_margin').label,
+      spSampleSize: getRange('gross_margin').sampleSize,
+      axisDomain: fitAxisDomain([0, 100], getRange('gross_margin').range),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -786,9 +823,10 @@ function evaluateBenchmarks(
       direction: 'lower_is_better',
       buffettThreshold: 30,
       buffettThresholdLabel: '≤ 30%',
-      sp500Range: [25, 62],
-      sp500RangeLabel: '25% – 62%',
-      axisDomain: [0, 100],
+      sp500Range: getRange('sga_margin').range,
+      sp500RangeLabel: getRange('sga_margin').label,
+      spSampleSize: getRange('sga_margin').sampleSize,
+      axisDomain: fitAxisDomain([0, 100], getRange('sga_margin').range),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -872,9 +910,10 @@ function evaluateBenchmarks(
       direction: 'lower_is_better',
       buffettThreshold: 30,
       buffettThresholdLabel: '≤ 30%',
-      sp500Range: [0, 22],
-      sp500RangeLabel: '0% – 22%',
-      axisDomain: [0, 60],
+      sp500Range: getRange('rd_margin').range,
+      sp500RangeLabel: getRange('rd_margin').label,
+      spSampleSize: getRange('rd_margin').sampleSize,
+      axisDomain: fitAxisDomain([0, 60], getRange('rd_margin').range),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -942,9 +981,10 @@ function evaluateBenchmarks(
       direction: 'lower_is_better',
       buffettThreshold: 10,
       buffettThresholdLabel: '≤ 10%',
-      sp500Range: [6, 22],
-      sp500RangeLabel: '6% – 22%',
-      axisDomain: [0, 40],
+      sp500Range: getRange('depreciation_margin').range,
+      sp500RangeLabel: getRange('depreciation_margin').label,
+      spSampleSize: getRange('depreciation_margin').sampleSize,
+      axisDomain: fitAxisDomain([0, 40], getRange('depreciation_margin').range),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -1035,9 +1075,10 @@ function evaluateBenchmarks(
       direction: 'lower_is_better',
       buffettThreshold: 15,
       buffettThresholdLabel: '≤ 15%',
-      sp500Range: [4, 24],
-      sp500RangeLabel: '4% – 24%',
-      axisDomain: [0, 50],
+      sp500Range: getRange('interest_margin').range,
+      sp500RangeLabel: getRange('interest_margin').label,
+      spSampleSize: getRange('interest_margin').sampleSize,
+      axisDomain: fitAxisDomain([0, 50], getRange('interest_margin').range),
       axisUnit: '%',
       summaryNote:
         opInc && opInc.value <= 0
@@ -1123,9 +1164,10 @@ function evaluateBenchmarks(
       buffettThreshold: 21,
       buffettThresholdLabel: '≈ 21% (15–28%)',
       buffettTargetBand: [15, 28],
-      sp500Range: [14, 25],
-      sp500RangeLabel: '14% – 25%',
-      axisDomain: [0, 45],
+      sp500Range: getRange('income_tax_rate').range,
+      sp500RangeLabel: getRange('income_tax_rate').label,
+      spSampleSize: getRange('income_tax_rate').sampleSize,
+      axisDomain: fitAxisDomain([0, 45], getRange('income_tax_rate').range),
       axisUnit: '%',
       summaryNote:
         pretax && pretax.value <= 0
@@ -1195,9 +1237,10 @@ function evaluateBenchmarks(
       direction: 'higher_is_better',
       buffettThreshold: 20,
       buffettThresholdLabel: '≥ 20%',
-      sp500Range: [6, 21],
-      sp500RangeLabel: '6% – 21%',
-      axisDomain: [-10, 50],
+      sp500Range: getRange('net_profit_margin').range,
+      sp500RangeLabel: getRange('net_profit_margin').label,
+      spSampleSize: getRange('net_profit_margin').sampleSize,
+      axisDomain: fitAxisDomain([-10, 50], getRange('net_profit_margin').range),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -1309,9 +1352,10 @@ function evaluateBenchmarks(
       direction: 'higher_is_better',
       buffettThreshold: 10,
       buffettThresholdLabel: '≥ 10%/yr',
-      sp500Range: [4, 15],
-      sp500RangeLabel: '4% – 15%',
-      axisDomain: [-20, 40],
+      sp500Range: getRange('eps_growth').range,
+      sp500RangeLabel: getRange('eps_growth').label,
+      spSampleSize: getRange('eps_growth').sampleSize,
+      axisDomain: fitAxisDomain([-20, 40], getRange('eps_growth').range),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -1380,7 +1424,8 @@ function computeSummary(benchmarks: BenchmarkEvaluation[]): CompanyReportCard['s
 
 export async function generateCompanyReportCard(
   rawTicker: string,
-  requestedFiscalYear?: number
+  requestedFiscalYear?: number,
+  options?: { skipBenchmarkFileLookup?: boolean }
 ): Promise<CompanyReportCard> {
   const ticker = rawTicker.trim().toUpperCase();
   if (!/^[A-Z0-9.-]{1,10}$/.test(ticker)) {
@@ -1418,7 +1463,11 @@ export async function generateCompanyReportCard(
   const selectedStatement =
     statements.find((s) => s.fiscalYear === selectedFiscalYear) || statements[0];
 
-  const benchmarks = evaluateBenchmarks(statements, selectedFiscalYear);
+  const spDataset = options?.skipBenchmarkFileLookup
+    ? createEmptyBenchmarkDataset(selectedFiscalYear)
+    : getSpBenchmarkDataset(selectedFiscalYear);
+
+  const benchmarks = evaluateBenchmarks(statements, selectedFiscalYear, spDataset);
   const summary = computeSummary(benchmarks);
 
   const sectorNote = isFinancialSector
@@ -1438,6 +1487,7 @@ export async function generateCompanyReportCard(
     secFilingUrl: selectedStatement.secFilingUrl,
     retrievedAt: new Date().toISOString(),
     sectorNote,
+    benchmarkSource: spDataset.source,
     summary,
     benchmarks,
     incomeStatements: statements.slice(0, 5),

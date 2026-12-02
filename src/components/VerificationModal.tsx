@@ -105,7 +105,8 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({
                   Buffett Threshold: <span className="text-[#14532D] font-semibold">{benchmark.buffettThresholdLabel}</span>
                 </p>
                 <p>
-                  S&amp;P 500 Typical Range: <span className="text-[#141619]">{benchmark.sp500RangeLabel}</span>
+                  {report.benchmarkSource.universeLabel} Typical Range (FY{report.benchmarkSource.fiscalYear}):{' '}
+                  <span className="text-[#141619]">{benchmark.sp500RangeLabel}</span>
                 </p>
               </div>
             </div>
@@ -113,7 +114,8 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({
               <DiagnosticRangePlot benchmark={benchmark} compact />
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#64748B]">
                 <span>
-                  <span className="font-mono font-semibold text-[#334155]">[ ]</span> S&amp;P 500 IQR (25th–75th pct)
+                  <span className="font-mono font-semibold text-[#334155]">[ ]</span>{' '}
+                  {report.benchmarkSource.universeLabel} IQR (25th–75th pct)
                 </span>
                 <span>
                   <span className="font-mono font-bold text-[#14532D]">|</span> Buffett Threshold
@@ -314,9 +316,14 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({
                 Audited annual US-GAAP figures are sourced directly from U.S. SEC EDGAR XBRL Form 10-K filings.
               </p>
               <p>
-                <span className="font-semibold text-[#141619]">S&amp;P 500 Typical Range ({benchmark.sp500RangeLabel}):</span>{' '}
+                <span className="font-semibold text-[#141619]">
+                  {report.benchmarkSource.universeLabel} Typical Range ({benchmark.sp500RangeLabel}):
+                </span>{' '}
                 Marked by square brackets <span className="font-mono text-[#334155]">[ ]</span> on the diagnostic axis,
-                representing the typical interquartile range (25th to 75th percentile) of S&amp;P 500 non-financial constituents.
+                computed empirically as the interquartile range (25th to 75th percentile) of{' '}
+                {report.benchmarkSource.universeLabel} non-financial constituents for FY{report.benchmarkSource.fiscalYear}
+                {benchmark.spSampleSize ? ` (n=${benchmark.spSampleSize} after outlier & error filtering` : ' (after outlier & error filtering'}
+                {report.benchmarkSource.fileName ? `, sourced from ${report.benchmarkSource.fileName})` : ')'}.
               </p>
             </div>
           </section>

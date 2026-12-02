@@ -305,7 +305,11 @@ export function exportReportPdf(report: CompanyReportCard): void {
   doc.text('[ ]', MARGIN_X + 8, y + 2.5);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...MUTED);
-  doc.text('S&P 500 Typical Range', MARGIN_X + 24, y + 2.5);
+  doc.text(
+    pdfSafe(`${report.benchmarkSource.universeLabel} Typical (FY${report.benchmarkSource.fiscalYear})`),
+    MARGIN_X + 24,
+    y + 2.5
+  );
 
   doc.setFont('courier', 'bold');
   doc.setTextColor(...GREEN);
@@ -338,7 +342,11 @@ export function exportReportPdf(report: CompanyReportCard): void {
     doc.text('BENCHMARK TEST', MARGIN_X, y);
     doc.text('SCORE', MARGIN_X + 206, y, { align: 'right' });
     doc.text('BUFFETT RULE', MARGIN_X + 250, y, { align: 'center' });
-    doc.text('S&P 500 TYPICAL', MARGIN_X + 292, y);
+    doc.text(
+      pdfSafe(`${report.benchmarkSource.universeLabel.toUpperCase()} TYPICAL`),
+      MARGIN_X + 292,
+      y
+    );
     doc.text('REFERENCE RANGE PLOT (5-YR STACKED)', MARGIN_X + 370, y);
 
     y += 5;

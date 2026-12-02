@@ -1,0 +1,88 @@
+================================================================================================
+S&P NON-FINANCIAL BENCHMARK PERCENTILES — SP10 (FY2024)
+================================================================================================
+Generated At       : 2026-12-02T13:40:15.542Z
+Data Source        : Official U.S. SEC EDGAR XBRL Company Facts (Form 10-K via server/secEdgar.ts)
+Target Fiscal Year : FY2024
+Constituents       : 10 of 10 loaded cleanly (0 excluded/errored)
+Tickers Requested  : NVDA, AAPL, MSFT, AMZN, GOOGL, META, AVGO, TSLA, LLY, WMT
+Percentile Method  : Linear interpolation (R-7 / Excel PERCENTILE.INC) for 25th (Q1), 50th (Median), 75th (Q3)
+Outlier Filtering  : (1) Exclude N/A & filing errors, (2) Metric plausibility bounds, (3) Tukey 1.5xIQR fences
+Outliers/Error Log : sp10_fy2024_outliers_errors.txt
+
+1. SUMMARY TABLE — TRUE 25TH–75TH PERCENTILE (INTERQUARTILE) RANGES
+------------------------------------------------------------------------------------------------
+#   Benchmark Rule                   n Excl   25th–75th Pct (IQR)     Median   Clean Min–Max     Buffett Rule
+------------------------------------------------------------------------------------------------
+01  Gross Profit Margin             10    0   46.9% – 72.0%            60.6%   17.9% – 81.7%     >= 40%      
+02  SG&A Margin                      9    1   14.4% – 20.6%            15.7%   3.6% – 29.5%      <= 30%      
+03  R&D Margin                       8    2   19.0% – 29.0%            25.1%   17.3% – 32.7%     <= 30%      
+04  Depreciation Margin              9    1   4.8% – 8.9%               7.5%   1.8% – 16.9%      <= 10%      
+05  Interest Expense Margin          8    2   0.6% – 3.9%               1.9%   0.0% – 8.4%       <= 15%      
+06  Effective Income Tax Rate        9    1   13.5% – 20.4%            16.5%   11.8% – 25.5%     18% – 25%   
+07  Net Profit Margin               10    0   9.8% – 34.1%             23.7%   2.4% – 48.8%      >= 20%      
+08  Multi-Year EPS Growth (CAGR)     9    1   -28.2% – +15.4%          -3.3%   -30.4% – +30.0%   >= 10% CAGR 
+------------------------------------------------------------------------------------------------
+
+2. INCLUDED CONSTITUENTS (SEC EDGAR FORM 10-K FILINGS)
+------------------------------------------------------------------------------------------------
+Ticker   CIK          Form   Period End   Filed        Company Name
+------------------------------------------------------------------------------------------------
+NVDA     0001045810   10-K   2024-01-28   2026-02-25   NVIDIA CORP
+AAPL     0000320193   10-K   2024-09-28   2026-11-03   Apple Inc.
+MSFT     0000789019   10-K   2024-06-30   2026-07-29   MICROSOFT CORP
+AMZN     0001018724   10-K   2024-12-31   2026-02-06   AMAZON.COM, INC.
+GOOGL    0001652044   10-K   2024-12-31   2025-02-05   Alphabet Inc.
+META     0001326801   10-K   2024-12-31   2026-01-29   Meta Platforms, Inc.
+AVGO     0001730168   10-K   2024-11-03   2025-12-18   Broadcom Inc.
+TSLA     0001318605   10-K   2024-12-31   2026-01-29   Tesla, Inc.
+LLY      0000059478   10-K   2024-12-31   2026-02-12   ELI LILLY AND COMPANY
+WMT      0000104169   10-K   2024-01-31   2026-03-13   Walmart Inc.
+------------------------------------------------------------------------------------------------
+
+3. PER-BENCHMARK INCLUDED OBSERVATIONS (CLEANED SAMPLE)
+------------------------------------------------------------------------------------------------
+
+Rule 01: Gross Profit Margin (Buffett Rule: >= 40%)
+  Cleaned Stats : n=10 | Q1 (25th)=46.9% | Median (50th)=60.6% | Q3 (75th)=72.0% | Mean=56.3%
+  Included (asc): TSLA: 17.9%, WMT: 23.7%, AAPL: 46.2%, AMZN: 48.9%, GOOGL: 58.2%, AVGO: 63.0%, MSFT: 69.8%, NVDA: 72.7%, LLY: 81.3%, META: 81.7%
+  Excluded Count: 0 (see sp10_fy2024_outliers_errors.txt for outlier & error details)
+
+Rule 02: SG&A Margin (Buffett Rule: <= 30%)
+  Cleaned Stats : n=9 | Q1 (25th)=14.4% | Median (50th)=15.7% | Q3 (75th)=20.6% | Mean=16.4%
+  Included (asc): AMZN: 3.6%, NVDA: 6.0%, AAPL: 14.4%, AVGO: 15.3%, META: 15.7%, MSFT: 18.8%, GOOGL: 20.6%, LLY: 23.5%, TSLA: 29.5%
+  Excluded Count: 1 (see sp10_fy2024_outliers_errors.txt for outlier & error details)
+
+Rule 03: R&D Margin (Buffett Rule: <= 30%)
+  Cleaned Stats : n=8 | Q1 (25th)=19.0% | Median (50th)=25.1% | Q3 (75th)=29.0% | Mean=24.5%
+  Included (asc): MSFT: 17.3%, AAPL: 17.4%, NVDA: 19.6%, GOOGL: 24.2%, TSLA: 26.0%, AVGO: 28.6%, LLY: 30.0%, META: 32.7%
+  Excluded Count: 2 (see sp10_fy2024_outliers_errors.txt for outlier & error details)
+
+Rule 04: Depreciation Margin (Buffett Rule: <= 10%)
+  Cleaned Stats : n=9 | Q1 (25th)=4.8% | Median (50th)=7.5% | Q3 (75th)=8.9% | Mean=7.7%
+  Included (asc): AVGO: 1.8%, NVDA: 3.4%, LLY: 4.8%, AAPL: 6.3%, GOOGL: 7.5%, WMT: 7.8%, MSFT: 8.9%, META: 11.5%, AMZN: 16.9%
+  Excluded Count: 1 (see sp10_fy2024_outliers_errors.txt for outlier & error details)
+
+Rule 05: Interest Expense Margin (Buffett Rule: <= 15%)
+  Cleaned Stats : n=8 | Q1 (25th)=0.6% | Median (50th)=1.9% | Q3 (75th)=3.9% | Mean=2.7%
+  Included (asc): AAPL: 0.0%, GOOGL: 0.2%, NVDA: 0.8%, META: 1.0%, MSFT: 2.7%, AMZN: 3.5%, TSLA: 4.9%, WMT: 8.4%
+  Excluded Count: 2 (see sp10_fy2024_outliers_errors.txt for outlier & error details)
+
+Rule 06: Effective Income Tax Rate (Buffett Rule: 18% – 25%)
+  Cleaned Stats : n=9 | Q1 (25th)=13.5% | Median (50th)=16.5% | Q3 (75th)=20.4% | Mean=17.6%
+  Included (asc): META: 11.8%, NVDA: 12.0%, AMZN: 13.5%, GOOGL: 16.4%, LLY: 16.5%, MSFT: 18.2%, TSLA: 20.4%, AAPL: 24.1%, WMT: 25.5%
+  Excluded Count: 1 (see sp10_fy2024_outliers_errors.txt for outlier & error details)
+
+Rule 07: Net Profit Margin (Buffett Rule: >= 20%)
+  Cleaned Stats : n=10 | Q1 (25th)=9.8% | Median (50th)=23.7% | Q3 (75th)=34.1% | Mean=22.9%
+  Included (asc): WMT: 2.4%, TSLA: 7.3%, AMZN: 9.3%, AVGO: 11.4%, LLY: 23.5%, AAPL: 24.0%, GOOGL: 28.6%, MSFT: 36.0%, META: 37.9%, NVDA: 48.8%
+  Excluded Count: 0 (see sp10_fy2024_outliers_errors.txt for outlier & error details)
+
+Rule 08: Multi-Year EPS Growth (CAGR) (Buffett Rule: >= 10% CAGR)
+  Cleaned Stats : n=9 | Q1 (25th)=-28.2% | Median (50th)=-3.3% | Q3 (75th)=+15.4% | Mean=-5.1%
+  Included (asc): GOOGL: -30.4%, NVDA: -29.1%, AVGO: -28.2%, AMZN: -24.8%, WMT: -3.3%, LLY: +5.7%, AAPL: +15.4%, MSFT: +18.5%, META: +30.0%
+  Excluded Count: 1 (see sp10_fy2024_outliers_errors.txt for outlier & error details)
+
+================================================================================================
+End of benchmark report.
+================================================================================================

@@ -77,8 +77,9 @@ export interface BenchmarkEvaluation {
   buffettThreshold: number; // Percentage for the vertical pipe `|`
   buffettThresholdLabel: string;
   buffettTargetBand?: [number, number]; // Optional for Income Tax Rate alignment
-  sp500Range: [number, number]; // [low, high] for the parentheses `( ... )`
+  sp500Range: [number, number]; // [low, high] empirical 25th–75th percentile range from data/*.txt
   sp500RangeLabel: string;
+  spSampleSize?: number;
   axisDomain: [number, number]; // [min, max] for the clinical reference plot
   axisUnit: '%';
   summaryNote: string;
@@ -89,6 +90,14 @@ export interface BenchmarkEvaluation {
   components: FilingComponent[];
   history: BenchmarkHistoryPoint[];
   consistencySummary?: string;
+}
+
+export interface BenchmarkRangeSource {
+  universeLabel: string; // e.g., "S&P 10" or "S&P 500"
+  fiscalYear: number;
+  fileName: string; // e.g., "data/sp10_fy2025_benchmarks.txt"
+  constituentsLoaded: number;
+  constituentsTotal: number;
 }
 
 export interface CompanyReportCard {
@@ -104,6 +113,7 @@ export interface CompanyReportCard {
   secFilingUrl: string | null;
   retrievedAt: string;
   sectorNote: string | null;
+  benchmarkSource: BenchmarkRangeSource;
   summary: {
     passed: number;
     watch: number;

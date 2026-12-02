@@ -1,18 +1,47 @@
 # Buffett Financial Report Card
 
-A web application that downloads audited U.S. SEC Form 10-K financial statements for any US-listed public stock ticker and evaluates the company against Warren Buffett's 8 income statement rules from *Warren Buffett and the Interpretation of Financial Statements* (Mary Buffett & David Clark).
+A web application that downloads audited U.S. SEC Form 10-K financial statements for any US-listed public stock ticker and evaluates the company against Warren Buffett's 8 income statement rules from *"Warren Buffett and the Interpretation of Financial Statements"* by Mary Buffett and David Clark (2008).
 
 ## Features
 
 - **Live SEC EDGAR Data**: Searches the official SEC ticker directory and parses audited annual US-GAAP XBRL filings (Form 10-K).
-- **8-Rule Diagnostic Report Card**: Plots each rule on a medical-style reference range axis showing `[ ]` S&P 500 typical interquartile ranges, `|` Buffett thresholds, and `★` candidate scores.
+- **8-Rule Diagnostic Report Card**: Plots each rule on a medical-style reference range axis showing `[ ]` empirical S&P interquartile ranges (25th–75th percentile), `|` Buffett thresholds, and `★` candidate scores.
 - **5-Year Stacked History**: Click any benchmark row to expand up to 5 years of stacked historical plots on a shared axis scale (newest on top, oldest on the bottom).
-- **Explain Audit Window**: Inspect the exact formula, plugged-in 10-K dollar amounts, SEC XBRL concept tags, direct `sec.gov` filing links, multi-year history, and rule methodology for each benchmark.
-- **Exports**: Download multi-year income statements as CSV/JSON or generate a full multi-page vector PDF report (**Create PDF Report**).
+- **Explain Audit Window**: Inspect the exact formula, plugged-in 10-K dollar amounts, SEC XBRL concept tags, direct `sec.gov` filing links, multi-year history, empirical reference-range provenance, and rule methodology for each benchmark.
+- **Exports**: Download multi-year income statements as CSV/JSON or generate a full multi-page vector PDF report (**PDF Report**).
+
+## Empirical Benchmark Reference Ranges (`data/`)
+
+Rather than using hardcoded or estimated ranges, the server loads the `[ ]` reference ranges directly from precomputed human-readable text files in the `data/` directory (`server/spBenchmarkRanges.ts`).
+
+For each fiscal year (currently **FY2022–FY2026**, scanned on the top 10 non-financial S&P 500 constituents), `data/` contains two text files:
+
+- `data/<universe>_fy<year>_benchmarks.txt` — Empirical 25th–75th percentile (interquartile) ranges, medians, cleaned min–max bounds, constituent filing audits, and per-company values for all 8 Buffett rules.
+- `data/<universe>_fy<year>_outliers_errors.txt` — Detailed log of every excluded constituent (fetch errors, unfiled fiscal years, financial-sector firms) and every excluded benchmark observation (missing/N/A tags, metric sanity bounds, and Tukey `1.5 × IQR` statistical outliers).
+
+At runtime, the server matches the company's selected fiscal year to the corresponding `data/*_fy<year>_benchmarks.txt` file (or the nearest available year file if an older fiscal year is selected). If multiple universe snapshots exist for the same year (for example, `sp10` and `sp500`), the loader automatically prefers the larger S&P universe and updates the UI labels accordingly.
+
+### Regenerating or Expanding Benchmark Ranges
+
+Run the reusable script in `data/computeSpBenchmarks.ts` using the app's own SEC EDGAR XBRL parser:
+
+```bash
+# Default: scan S&P 10 non-financial constituents for FY2022–FY2026
+npx tsx data/computeSpBenchmarks.ts
+
+# Scan a custom year range or single fiscal year
+npx tsx data/computeSpBenchmarks.ts --years=2022-2026 --universe=sp10
+npx tsx data/computeSpBenchmarks.ts --fy=2025 --universe=sp10
+
+# Expand to a larger constituent list (e.g., S&P 100 or S&P 500 non-financial tickers)
+npx tsx data/computeSpBenchmarks.ts --years=2022-2026 --tickers-file=data/sp500.txt
+```
+
+Because `server/spBenchmarkRanges.ts` checks file modification times, regenerating or adding `data/*_fy<year>_benchmarks.txt` files takes effect automatically.
 
 ## App Settings (`src/envSettings.ts`)
 
-Non-secret application defaults are stored in `src/envSettings.ts`:
+Non-secret application defaults are stored in `src/envSettings.ts` and validated once on startup (`validateEnvSettings()`):
 
 | Setting | Default | Description |
 | --- | --- | --- |

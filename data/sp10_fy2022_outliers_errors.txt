@@ -1,0 +1,68 @@
+================================================================================================
+OUTLIERS & ERRORS LOG — SP10 (FY2022)
+================================================================================================
+Generated At             : 2026-12-02T13:40:15.542Z
+Target Fiscal Year       : FY2022
+Tickers Scanned          : 10 (NVDA, AAPL, MSFT, AMZN, GOOGL, META, AVGO, TSLA, LLY, WMT)
+Constituent Exclusions   : 0 total (Fetch/Parse Errors: 0, FY2022 Not Available: 0, Financial Sector: 0)
+Benchmark Exclusions     : 8 total (Tukey Outliers: 4, Sanity Bounds: 0, N/A or Missing: 4)
+
+1. CONSTITUENT-LEVEL ERRORS & EXCLUSIONS
+------------------------------------------------------------------------------------------------
+None — all 10 constituents loaded cleanly for FY2022.
+------------------------------------------------------------------------------------------------
+
+2. BENCHMARK-LEVEL OUTLIERS, SANITY-BOUND EXCLUSIONS & MISSING VALUES
+------------------------------------------------------------------------------------------------
+
+Rule 01: Gross Profit Margin
+  Sanity Bounds : [-20%, 100%] — GAAP gross margin cannot exceed 100%; values below -20% indicate revenue/COGS distortion.
+  Tukey Fence   : [6.7%, 104.7%] (1.5 * IQR on n=10 sane observations)
+  Excluded (0)  : None
+
+Rule 02: SG&A Margin
+  Sanity Bounds : [0%, 300%] — Negative SG&A or SG&A > 300% of gross profit indicates accounting credit or tiny gross profit.
+  Tukey Fence   : [-10.8%, 52.5%] (1.5 * IQR on n=10 sane observations)
+  Excluded (1)  :
+    - [OUTLIER] WMT    84.9% — Statistical outlier (Tukey 1.5xIQR fence: [-10.8%, 52.5%])
+
+Rule 03: R&D Margin
+  Sanity Bounds : [0%, 300%] — Negative R&D or R&D > 300% of gross profit indicates anomaly or tiny gross profit.
+  Tukey Fence   : [-6.1%, 49.9%] (1.5 * IQR on n=10 sane observations)
+  Excluded (0)  : None
+
+Rule 04: Depreciation Margin
+  Sanity Bounds : [0%, 200%] — Negative depreciation or > 200% of gross profit indicates distortion.
+  Tukey Fence   : [2.8%, 13.5%] (1.5 * IQR on n=10 sane observations)
+  Excluded (2)  :
+    - [OUTLIER] AVGO   2.4% — Statistical outlier (Tukey 1.5xIQR fence: [2.8%, 13.5%])
+    - [OUTLIER] AMZN   18.6% — Statistical outlier (Tukey 1.5xIQR fence: [2.8%, 13.5%])
+
+Rule 05: Interest Expense Margin
+  Sanity Bounds : [0%, 300%] — Negative interest or > 300% of operating income indicates near-zero operating income spike.
+  Tukey Fence   : [-6.2%, 14.0%] (1.5 * IQR on n=9 sane observations)
+  Excluded (2)  :
+    - [MISSING] LLY    Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [OUTLIER] AMZN   19.3% — Statistical outlier (Tukey 1.5xIQR fence: [-6.2%, 14.0%])
+
+Rule 06: Effective Income Tax Rate
+  Sanity Bounds : [0%, 65%] — Excludes net tax benefits (< 0%) and one-off tax spikes (> 65% of pretax income).
+  Tukey Fence   : [-3.7%, 28.1%] (1.5 * IQR on n=9 sane observations)
+  Excluded (1)  :
+    - [MISSING] AMZN   Not Applicable / Missing (Pre-tax loss prevents meaningful tax alignment verification.)
+
+Rule 07: Net Profit Margin
+  Sanity Bounds : [-50%, 100%] — Net margin > 100% reflects non-operating windfalls; < -50% reflects severe loss distortion.
+  Tukey Fence   : [-7.1%, 55.9%] (1.5 * IQR on n=10 sane observations)
+  Excluded (0)  : None
+
+Rule 08: Multi-Year EPS Growth (CAGR)
+  Sanity Bounds : [-80%, 200%] — Excludes extreme base-effect CAGR spikes from near-zero starting EPS.
+  Tukey Fence   : [-91.6%, 90.8%] (1.5 * IQR on n=8 sane observations)
+  Excluded (2)  :
+    - [MISSING] AMZN   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] TSLA   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+
+================================================================================================
+End of outliers & errors log.
+================================================================================================

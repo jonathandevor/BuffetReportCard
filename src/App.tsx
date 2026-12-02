@@ -491,7 +491,9 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="font-semibold text-[#334155]">[ &nbsp; ]</span>
-                    <span className="font-sans">S&amp;P 500 Typical Range</span>
+                    <span className="font-sans">
+                      {report.benchmarkSource.universeLabel} Typical Range (FY{report.benchmarkSource.fiscalYear})
+                    </span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="font-bold text-[#14532D]">|</span>
@@ -529,7 +531,7 @@ export default function App() {
                         Buffett Rule
                       </th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">
-                        S&amp;P 500 Typical
+                        {report.benchmarkSource.universeLabel} Typical
                       </th>
                       <th className="py-3 px-4 font-semibold min-w-[270px]">
                         Reference Range Plot

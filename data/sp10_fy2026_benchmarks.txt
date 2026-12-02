@@ -1,0 +1,82 @@
+================================================================================================
+S&P NON-FINANCIAL BENCHMARK PERCENTILES — SP10 (FY2026)
+================================================================================================
+Generated At       : 2026-12-02T13:40:15.542Z
+Data Source        : Official U.S. SEC EDGAR XBRL Company Facts (Form 10-K via server/secEdgar.ts)
+Target Fiscal Year : FY2026
+Constituents       : 4 of 10 loaded cleanly (6 excluded/errored)
+Tickers Requested  : NVDA, AAPL, MSFT, AMZN, GOOGL, META, AVGO, TSLA, LLY, WMT
+Percentile Method  : Linear interpolation (R-7 / Excel PERCENTILE.INC) for 25th (Q1), 50th (Median), 75th (Q3)
+Outlier Filtering  : (1) Exclude N/A & filing errors, (2) Metric plausibility bounds, (3) Tukey 1.5xIQR fences
+Outliers/Error Log : sp10_fy2026_outliers_errors.txt
+
+1. SUMMARY TABLE — TRUE 25TH–75TH PERCENTILE (INTERQUARTILE) RANGES
+------------------------------------------------------------------------------------------------
+#   Benchmark Rule                   n Excl   25th–75th Pct (IQR)     Median   Clean Min–Max     Buffett Rule
+------------------------------------------------------------------------------------------------
+01  Gross Profit Margin              4    0   42.6% – 68.7%            58.4%   24.2% – 71.1%     >= 40%      
+02  SG&A Margin                      3    1   7.9% – 14.1%             12.7%   3.0% – 15.4%      <= 30%      
+03  R&D Margin                       4    0   9.0% – 16.7%             13.9%   0.0% – 19.6%      <= 30%      
+04  Depreciation Margin              4    0   4.8% – 10.0%              7.0%   1.9% – 15.2%      <= 10%      
+05  Interest Expense Margin          4    0   0.1% – 3.4%               1.1%   0.0% – 7.8%       <= 15%      
+06  Effective Income Tax Rate        4    0   16.5% – 20.7%            18.2%   15.1% – 24.4%     18% – 25%   
+07  Net Profit Margin                4    0   21.5% – 44.1%            34.0%   3.1% – 55.6%      >= 20%      
+08  Multi-Year EPS Growth (CAGR)     4    0   +4.8% – +18.8%          +13.6%   -10.5% – +23.1%   >= 10% CAGR 
+------------------------------------------------------------------------------------------------
+
+2. INCLUDED CONSTITUENTS (SEC EDGAR FORM 10-K FILINGS)
+------------------------------------------------------------------------------------------------
+Ticker   CIK          Form   Period End   Filed        Company Name
+------------------------------------------------------------------------------------------------
+NVDA     0001045810   10-K   2026-01-25   2026-02-25   NVIDIA CORP
+AAPL     0000320193   10-K   2026-09-26   2026-11-03   Apple Inc.
+MSFT     0000789019   10-K   2026-06-30   2026-07-29   MICROSOFT CORP
+WMT      0000104169   10-K   2026-01-31   2026-03-13   Walmart Inc.
+------------------------------------------------------------------------------------------------
+
+3. PER-BENCHMARK INCLUDED OBSERVATIONS (CLEANED SAMPLE)
+------------------------------------------------------------------------------------------------
+
+Rule 01: Gross Profit Margin (Buffett Rule: >= 40%)
+  Cleaned Stats : n=4 | Q1 (25th)=42.6% | Median (50th)=58.4% | Q3 (75th)=68.7% | Mean=53.0%
+  Included (asc): WMT: 24.2%, AAPL: 48.8%, MSFT: 67.9%, NVDA: 71.1%
+  Excluded Count: 0 (see sp10_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 02: SG&A Margin (Buffett Rule: <= 30%)
+  Cleaned Stats : n=3 | Q1 (25th)=7.9% | Median (50th)=12.7% | Q3 (75th)=14.1% | Mean=10.4%
+  Included (asc): NVDA: 3.0%, AAPL: 12.7%, MSFT: 15.4%
+  Excluded Count: 1 (see sp10_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 03: R&D Margin (Buffett Rule: <= 30%)
+  Cleaned Stats : n=4 | Q1 (25th)=9.0% | Median (50th)=13.9% | Q3 (75th)=16.7% | Mean=11.9%
+  Included (asc): WMT: 0.0%, NVDA: 12.1%, MSFT: 15.8%, AAPL: 19.6%
+  Excluded Count: 0 (see sp10_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 04: Depreciation Margin (Buffett Rule: <= 10%)
+  Cleaned Stats : n=4 | Q1 (25th)=4.8% | Median (50th)=7.0% | Q3 (75th)=10.0% | Mean=7.8%
+  Included (asc): NVDA: 1.9%, AAPL: 5.7%, WMT: 8.3%, MSFT: 15.2%
+  Excluded Count: 0 (see sp10_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 05: Interest Expense Margin (Buffett Rule: <= 15%)
+  Cleaned Stats : n=4 | Q1 (25th)=0.1% | Median (50th)=1.1% | Q3 (75th)=3.4% | Mean=2.5%
+  Included (asc): AAPL: 0.0%, NVDA: 0.2%, MSFT: 2.0%, WMT: 7.8%
+  Excluded Count: 0 (see sp10_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 06: Effective Income Tax Rate (Buffett Rule: 18% – 25%)
+  Cleaned Stats : n=4 | Q1 (25th)=16.5% | Median (50th)=18.2% | Q3 (75th)=20.7% | Mean=19.0%
+  Included (asc): NVDA: 15.1%, AAPL: 17.0%, MSFT: 19.4%, WMT: 24.4%
+  Excluded Count: 0 (see sp10_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 07: Net Profit Margin (Buffett Rule: >= 20%)
+  Cleaned Stats : n=4 | Q1 (25th)=21.5% | Median (50th)=34.0% | Q3 (75th)=44.1% | Mean=31.7%
+  Included (asc): WMT: 3.1%, AAPL: 27.6%, MSFT: 40.3%, NVDA: 55.6%
+  Excluded Count: 0 (see sp10_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 08: Multi-Year EPS Growth (CAGR) (Buffett Rule: >= 10% CAGR)
+  Cleaned Stats : n=4 | Q1 (25th)=+4.8% | Median (50th)=+13.6% | Q3 (75th)=+18.8% | Mean=+10.0%
+  Included (asc): WMT: -10.5%, AAPL: +9.9%, MSFT: +17.4%, NVDA: +23.1%
+  Excluded Count: 0 (see sp10_fy2026_outliers_errors.txt for outlier & error details)
+
+================================================================================================
+End of benchmark report.
+================================================================================================
