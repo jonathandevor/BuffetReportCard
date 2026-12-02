@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ExternalLink,
-  Printer,
+  FileDown,
   Search,
   AlertCircle,
   Loader2,
@@ -21,17 +21,6 @@ import { VerificationModal } from './components/VerificationModal';
 import { IncomeStatementTable } from './components/IncomeStatementTable';
 import { MethodologySection } from './components/MethodologySection';
 import { exportReportPdf } from './utils/exportReportPdf';
-
-const QUICK_TICKERS: Array<{ ticker: string; label: string }> = [
-  { ticker: 'AAPL', label: 'Apple' },
-  { ticker: 'KO', label: 'Coca-Cola' },
-  { ticker: 'MSFT', label: 'Microsoft' },
-  { ticker: 'COST', label: 'Costco' },
-  { ticker: 'JNJ', label: 'J&J' },
-  { ticker: 'NVDA', label: 'NVIDIA' },
-  { ticker: 'WMT', label: 'Walmart' },
-  { ticker: 'F', label: 'Ford' },
-];
 
 export default function App() {
   const [query, setQuery] = useState('AAPL');
@@ -252,9 +241,9 @@ export default function App() {
               {exportingPdf ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : (
-                <Printer className="w-3.5 h-3.5" />
+                <FileDown className="w-3.5 h-3.5" />
               )}
-              {exportingPdf ? 'Building PDF...' : 'Print Report'}
+              {exportingPdf ? 'Creating PDF...' : 'Create PDF Report'}
             </button>
           </div>
         </div>
@@ -265,16 +254,11 @@ export default function App() {
         <section aria-label="Company ticker lookup" className="space-y-4 no-print">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="text-xs font-mono text-[#64748B]">
-                SEC EDGAR Audited 10-K Diagnostics · Eight Income Statement Rules
-              </p>
-              <h1 className="mt-1.5 text-3xl sm:text-4xl font-serif font-semibold text-[#141619] tracking-tight [text-wrap:balance]">
+              <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-[#141619] tracking-tight [text-wrap:balance]">
                 Financial Statement Diagnostic Report
               </h1>
               <p className="mt-2 text-sm text-[#525866] leading-relaxed">
-                Enter any US public stock ticker to download its official SEC Form 10-K income
-                statement and evaluate all eight Warren Buffett profitability, overhead, debt, tax,
-                and EPS growth benchmarks.
+                Enter any US stock ticker to download its SEC forms and evaluate 8 Buffett benchmarks.
               </p>
             </div>
 
@@ -347,34 +331,6 @@ export default function App() {
                 </ul>
               )}
             </div>
-          </div>
-
-          {/* Quick Benchmark Candidate Buttons */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="text-xs text-[#64748B] mr-1">Compare examples:</span>
-            {QUICK_TICKERS.map((item) => {
-              const isActive = report?.ticker === item.ticker && !loading;
-              return (
-                <button
-                  key={item.ticker}
-                  type="button"
-                  onClick={() => {
-                    setQuery(item.ticker);
-                    fetchReport(item.ticker);
-                  }}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#141619] text-white border-[#141619]'
-                      : 'bg-white text-[#374151] border-[#E5E5E0] hover:border-[#B8B8AE] hover:text-[#141619]'
-                  }`}
-                >
-                  <span className="font-mono font-semibold">{item.ticker}</span>
-                  <span className={`ml-1.5 ${isActive ? 'text-white/75' : 'text-[#64748B]'}`}>
-                    {item.label}
-                  </span>
-                </button>
-              );
-            })}
           </div>
         </section>
 
