@@ -84,24 +84,21 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   const isTargetBand =
     benchmark.direction === 'target_band' && Boolean(benchmark.buffettTargetBand);
 
-  const thresholds: Array<{ value: number; x: number; arrowDir: 'left' | 'right' }> = isTargetBand
+  const thresholds: Array<{ value: number; x: number }> = isTargetBand
     ? [
         {
           value: benchmark.buffettTargetBand![0],
           x: xOf(benchmark.buffettTargetBand![0]),
-          arrowDir: 'right',
         },
         {
           value: benchmark.buffettTargetBand![1],
           x: xOf(benchmark.buffettTargetBand![1]),
-          arrowDir: 'left',
         },
       ]
     : [
         {
           value: benchmark.buffettThreshold,
           x: thresholdX,
-          arrowDir: benchmark.direction === 'higher_is_better' ? 'right' : 'left',
         },
       ];
 
@@ -153,9 +150,6 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   const padPct = pctOfSvg(padLeft);
   const midPct = pctOfSvg(midX);
   const pipeHalfH = compact ? 10.5 : 12.5;
-  const arrowLen = compact ? 12 : 14;
-  const arrowHeadLen = 5;
-  const arrowHeadHalfW = 3.2;
 
   // Compensate for the 46px year-label column next to compact stacked plots so the
   // rendered star matches visually between single-row and 5-year stacked views.
@@ -189,25 +183,14 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
         className="w-full h-auto block overflow-visible"
         aria-hidden="true"
       >
-        {/* Favorable Buffett region subtle clinical tint */}
+        {/* Favorable Buffett region: uniform thickness and style across its entire length */}
         <rect
           x={favStartX}
           y={axisY - 5}
           width={Math.max(0, favEndX - favStartX)}
           height={10}
-          rx={2}
           fill="#15803D"
-          fillOpacity={0.09}
-        />
-
-        {/* S&P typical range subtle reference band between brackets */}
-        <rect
-          x={spLowX}
-          y={axisY - 4}
-          width={Math.max(2, spHighX - spLowX)}
-          height={8}
-          fill="#475569"
-          fillOpacity={0.11}
+          fillOpacity={0.22}
         />
 
         {/* Main horizontal diagnostic axis */}
@@ -253,39 +236,19 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
           strokeLinejoin="miter"
         />
 
-        {/* Vertical pipe(s) | marking Buffett threshold(s) + compliance direction arrow */}
-        {thresholds.map((t, idx) => {
-          const dirSign = t.arrowDir === 'right' ? 1 : -1;
-          const tipX = t.x + dirSign * arrowLen;
-          const shaftEndX = tipX - dirSign * (arrowHeadLen - 1);
-          const headBaseX = tipX - dirSign * arrowHeadLen;
-          return (
-            <g key={`threshold-${t.value}-${idx}`}>
-              <line
-                x1={t.x}
-                y1={axisY - pipeHalfH}
-                x2={t.x}
-                y2={axisY + pipeHalfH}
-                stroke="#6B21A8"
-                strokeWidth={2.2}
-                strokeLinecap="round"
-              />
-              <line
-                x1={t.x}
-                y1={axisY}
-                x2={shaftEndX}
-                y2={axisY}
-                stroke="#6B21A8"
-                strokeWidth={1.8}
-                strokeLinecap="round"
-              />
-              <polygon
-                points={`${tipX.toFixed(2)},${axisY.toFixed(2)} ${headBaseX.toFixed(2)},${(axisY - arrowHeadHalfW).toFixed(2)} ${headBaseX.toFixed(2)},${(axisY + arrowHeadHalfW).toFixed(2)}`}
-                fill="#6B21A8"
-              />
-            </g>
-          );
-        })}
+        {/* Vertical pipe(s) | marking Buffett threshold(s) */}
+        {thresholds.map((t, idx) => (
+          <line
+            key={`threshold-${t.value}-${idx}`}
+            x1={t.x}
+            y1={axisY - pipeHalfH}
+            x2={t.x}
+            y2={axisY + pipeHalfH}
+            stroke="#6B21A8"
+            strokeWidth={2.2}
+            strokeLinecap="round"
+          />
+        ))}
 
         {/* Star ★ marking candidate company's current score (75% opacity so underlying axis/threshold stay visible) */}
         {hasValue && (

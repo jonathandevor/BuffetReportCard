@@ -23,8 +23,7 @@ const BORDER: RGB = [220, 220, 213];
 const SOFT_BG: RGB = [250, 250, 248];
 const GREEN: RGB = [20, 83, 45];
 const PURPLE: RGB = [107, 33, 168];
-const GREEN_TINT: RGB = [232, 244, 236];
-const RANGE_TINT: RGB = [236, 239, 243];
+const GREEN_TINT: RGB = [204, 227, 212];
 const AMBER: RGB = [180, 83, 9];
 const CRIMSON: RGB = [185, 28, 28];
 const BRACKET_INK: RGB = [51, 65, 85];
@@ -146,12 +145,6 @@ function drawAxisTrack(
     doc.rect(favStartX, axisY - 3.2, favEndX - favStartX, 6.4, 'F');
   }
 
-  // 2. S&P 500 typical range fill between brackets
-  if (spHighX > spLowX) {
-    doc.setFillColor(...RANGE_TINT);
-    doc.rect(spLowX, axisY - 2.4, spHighX - spLowX, 4.8, 'F');
-  }
-
   // 3. Main horizontal axis line + ticks
   doc.setDrawColor(...AXIS_GRAY);
   doc.setLineWidth(0.8);
@@ -177,44 +170,17 @@ function drawAxisTrack(
   doc.line(spHighX, axisY + bHalfH, spHighX - bArm, axisY + bHalfH);
   doc.restoreGraphicsState();
 
-  // 5. Vertical pipe(s) | for Buffett threshold(s) + compliance direction arrow
+  // 5. Vertical pipe(s) | for Buffett threshold(s)
   const isTargetBand =
     benchmark.direction === 'target_band' && Boolean(benchmark.buffettTargetBand);
-  const thresholds: Array<{ x: number; dirSign: 1 | -1 }> = isTargetBand
-    ? [
-        { x: xOf(benchmark.buffettTargetBand![0]), dirSign: 1 },
-        { x: xOf(benchmark.buffettTargetBand![1]), dirSign: -1 },
-      ]
-    : [
-        {
-          x: thresholdX,
-          dirSign: benchmark.direction === 'higher_is_better' ? 1 : -1,
-        },
-      ];
+  const thresholdXs: number[] = isTargetBand
+    ? [xOf(benchmark.buffettTargetBand![0]), xOf(benchmark.buffettTargetBand![1])]
+    : [thresholdX];
 
   doc.setDrawColor(...PURPLE);
-  doc.setFillColor(...PURPLE);
-  for (const t of thresholds) {
-    doc.setLineWidth(1.4);
-    doc.line(t.x, axisY - 5.4, t.x, axisY + 5.4);
-
-    // Small horizontal arrow from center of pipe pointing toward complying zone
-    const arrowLen = 7.5;
-    const headLen = 2.8;
-    const headHalfW = 1.8;
-    const tipX = t.x + t.dirSign * arrowLen;
-    const headBaseX = tipX - t.dirSign * headLen;
-    doc.setLineWidth(1.0);
-    doc.line(t.x, axisY, headBaseX, axisY);
-    doc.triangle(
-      tipX,
-      axisY,
-      headBaseX,
-      axisY - headHalfW,
-      headBaseX,
-      axisY + headHalfW,
-      'F'
-    );
+  doc.setLineWidth(1.4);
+  for (const tx of thresholdXs) {
+    doc.line(tx, axisY - 5.4, tx, axisY + 5.4);
   }
 
   // 6. Candidate star ★ (75% opacity)

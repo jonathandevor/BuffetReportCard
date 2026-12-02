@@ -509,7 +509,7 @@ export default function App() {
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span
-                      className="inline-block w-3.5 h-2 rounded-xs bg-[#15803D]/15 border border-[#15803D]/30"
+                      className="inline-block w-3.5 h-2.5 bg-[#15803D]/22 border border-[#15803D]/35"
                       aria-hidden="true"
                     />
                     <span className="font-sans">Favorable Zone</span>
