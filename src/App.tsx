@@ -20,9 +20,10 @@ import {
 import { VerificationModal } from './components/VerificationModal';
 import { IncomeStatementTable } from './components/IncomeStatementTable';
 import { exportReportPdf } from './utils/exportReportPdf';
+import { DEFAULT_TICKER, VERSION } from './envSettings';
 
 export default function App() {
-  const [query, setQuery] = useState('AAPL');
+  const [query, setQuery] = useState(DEFAULT_TICKER);
   const [suggestions, setSuggestions] = useState<TickerSuggestion[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [highlightedIdx, setHighlightedIdx] = useState(-1);
@@ -31,7 +32,7 @@ export default function App() {
   const [report, setReport] = useState<CompanyReportCard | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeTicker, setActiveTicker] = useState('AAPL');
+  const [activeTicker, setActiveTicker] = useState(DEFAULT_TICKER);
 
   const [selectedBenchmark, setSelectedBenchmark] = useState<BenchmarkEvaluation | null>(null);
   const [expandedRules, setExpandedRules] = useState<Set<BenchmarkRuleId>>(() => new Set());
@@ -105,9 +106,9 @@ export default function App() {
     }
   }, []);
 
-  // Load Apple Inc. (AAPL) immediately on first render
+  // Load the default startup ticker immediately on mount
   useEffect(() => {
-    fetchReport('AAPL');
+    fetchReport(DEFAULT_TICKER);
     return () => {
       abortReportRef.current?.abort();
     };
@@ -345,12 +346,12 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                setQuery('AAPL');
-                fetchReport('AAPL');
+                setQuery(DEFAULT_TICKER);
+                fetchReport(DEFAULT_TICKER);
               }}
               className="px-4 py-2 text-xs font-semibold text-[#141619] bg-[#FAFAF8] border border-[#D6D6CE] hover:bg-[#F0F0EC] rounded-md whitespace-nowrap shrink-0"
             >
-              Load Apple (AAPL)
+              Load {DEFAULT_TICKER}
             </button>
           </div>
         )}
@@ -786,8 +787,10 @@ export default function App() {
           <div>
             Financial data sourced live from official U.S. SEC EDGAR XBRL Company Facts filings.
           </div>
-          <div>
-            For educational &amp; fundamental analysis reference only · Not investment advice.
+          <div className="flex items-center gap-2">
+            <span>For educational &amp; fundamental analysis reference only · Not investment advice.</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono tabular-nums">v{VERSION}</span>
           </div>
         </div>
       </footer>
