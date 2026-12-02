@@ -254,6 +254,9 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({
                           <th className="py-2 px-3 font-semibold text-right">Computed Ratio</th>
                         </>
                       )}
+                      <th className="py-2 px-3 font-semibold text-right">
+                        {report.benchmarkSource.universeLabel} Typical
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#EFEFEA] font-mono tabular-nums">
@@ -292,6 +295,9 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({
                               </td>
                             </>
                           )}
+                          <td className="py-2 px-3 text-right text-[#475569]">
+                            {pt.sp500RangeLabel ?? benchmark.sp500RangeLabel}
+                          </td>
                         </tr>
                       );
                     })}

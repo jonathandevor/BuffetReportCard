@@ -640,10 +640,15 @@ function statusToLabel(status: BenchmarkStatus): string {
 
 function fitAxisDomain(
   base: [number, number],
-  spRange: [number, number]
+  ranges: Array<[number, number] | undefined>
 ): [number, number] {
-  const min = spRange[0] < base[0] ? Math.floor(spRange[0] / 10) * 10 : base[0];
-  const max = spRange[1] > base[1] ? Math.ceil(spRange[1] / 10) * 10 : base[1];
+  let min = base[0];
+  let max = base[1];
+  for (const r of ranges) {
+    if (!r) continue;
+    if (r[0] < min) min = Math.floor(r[0] / 10) * 10;
+    if (r[1] > max) max = Math.ceil(r[1] / 10) * 10;
+  }
   return [min, max];
 }
 
@@ -673,7 +678,8 @@ function createEmptyBenchmarkDataset(fiscalYear: number): SpBenchmarkDataset {
 function evaluateBenchmarks(
   statements: AnnualIncomeStatement[],
   selectedFy: number,
-  spDataset: SpBenchmarkDataset
+  spDataset: SpBenchmarkDataset,
+  skipBenchmarkFileLookup = false
 ): BenchmarkEvaluation[] {
   const current = statements.find((s) => s.fiscalYear === selectedFy) || statements[0];
   // Up to 5 years ending at selectedFy (ascending for history display)
@@ -684,6 +690,21 @@ function evaluateBenchmarks(
 
   const evaluations: BenchmarkEvaluation[] = [];
   const getRange = (id: BenchmarkRuleId) => spDataset.rules[id];
+
+  // Resolve each historical fiscal year's own benchmark range from its respective data/*.txt file
+  const datasetByYear = new Map<number, SpBenchmarkDataset>();
+  datasetByYear.set(selectedFy, spDataset);
+  const getYearRuleRange = (fy: number, id: BenchmarkRuleId) => {
+    if (skipBenchmarkFileLookup) {
+      return undefined;
+    }
+    let ds = datasetByYear.get(fy);
+    if (!ds) {
+      ds = getSpBenchmarkDataset(fy);
+      datasetByYear.set(fy, ds);
+    }
+    return ds.rules[id];
+  };
 
   // 1. Gross Margin (>= 40%)
   {
@@ -722,15 +743,20 @@ function evaluateBenchmarks(
       );
     }
 
-    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => ({
-      fiscalYear: st.fiscalYear,
-      value:
-        st.grossProfit && st.revenue && st.revenue.value > 0
-          ? (st.grossProfit.value / st.revenue.value) * 100
-          : null,
-      rawNumerator: st.grossProfit?.value ?? null,
-      rawDenominator: st.revenue?.value ?? null,
-    }));
+    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => {
+      const yrRange = getYearRuleRange(st.fiscalYear, 'gross_margin');
+      return {
+        fiscalYear: st.fiscalYear,
+        value:
+          st.grossProfit && st.revenue && st.revenue.value > 0
+            ? (st.grossProfit.value / st.revenue.value) * 100
+            : null,
+        rawNumerator: st.grossProfit?.value ?? null,
+        rawDenominator: st.revenue?.value ?? null,
+        sp500Range: yrRange?.range,
+        sp500RangeLabel: yrRange?.label,
+      };
+    });
 
     evaluations.push({
       id: 'gross_margin',
@@ -747,7 +773,10 @@ function evaluateBenchmarks(
       sp500Range: getRange('gross_margin').range,
       sp500RangeLabel: getRange('gross_margin').label,
       spSampleSize: getRange('gross_margin').sampleSize,
-      axisDomain: fitAxisDomain([0, 100], getRange('gross_margin').range),
+      axisDomain: fitAxisDomain([0, 100], [
+        getRange('gross_margin').range,
+        ...history.map((h) => h.sp500Range),
+      ]),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -801,15 +830,20 @@ function evaluateBenchmarks(
       );
     }
 
-    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => ({
-      fiscalYear: st.fiscalYear,
-      value:
-        st.sgaExpense && st.grossProfit && st.grossProfit.value > 0
-          ? (st.sgaExpense.value / st.grossProfit.value) * 100
-          : null,
-      rawNumerator: st.sgaExpense?.value ?? null,
-      rawDenominator: st.grossProfit?.value ?? null,
-    }));
+    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => {
+      const yrRange = getYearRuleRange(st.fiscalYear, 'sga_margin');
+      return {
+        fiscalYear: st.fiscalYear,
+        value:
+          st.sgaExpense && st.grossProfit && st.grossProfit.value > 0
+            ? (st.sgaExpense.value / st.grossProfit.value) * 100
+            : null,
+        rawNumerator: st.sgaExpense?.value ?? null,
+        rawDenominator: st.grossProfit?.value ?? null,
+        sp500Range: yrRange?.range,
+        sp500RangeLabel: yrRange?.label,
+      };
+    });
 
     evaluations.push({
       id: 'sga_margin',
@@ -826,7 +860,10 @@ function evaluateBenchmarks(
       sp500Range: getRange('sga_margin').range,
       sp500RangeLabel: getRange('sga_margin').label,
       spSampleSize: getRange('sga_margin').sampleSize,
-      axisDomain: fitAxisDomain([0, 100], getRange('sga_margin').range),
+      axisDomain: fitAxisDomain([0, 100], [
+        getRange('sga_margin').range,
+        ...history.map((h) => h.sp500Range),
+      ]),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -886,17 +923,22 @@ function evaluateBenchmarks(
       }
     }
 
-    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => ({
-      fiscalYear: st.fiscalYear,
-      value:
-        st.grossProfit && st.grossProfit.value > 0
-          ? st.rdExpense
-            ? (st.rdExpense.value / st.grossProfit.value) * 100
-            : 0
-          : null,
-      rawNumerator: st.rdExpense?.value ?? 0,
-      rawDenominator: st.grossProfit?.value ?? null,
-    }));
+    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => {
+      const yrRange = getYearRuleRange(st.fiscalYear, 'rd_margin');
+      return {
+        fiscalYear: st.fiscalYear,
+        value:
+          st.grossProfit && st.grossProfit.value > 0
+            ? st.rdExpense
+              ? (st.rdExpense.value / st.grossProfit.value) * 100
+              : 0
+            : null,
+        rawNumerator: st.rdExpense?.value ?? 0,
+        rawDenominator: st.grossProfit?.value ?? null,
+        sp500Range: yrRange?.range,
+        sp500RangeLabel: yrRange?.label,
+      };
+    });
 
     evaluations.push({
       id: 'rd_margin',
@@ -913,7 +955,10 @@ function evaluateBenchmarks(
       sp500Range: getRange('rd_margin').range,
       sp500RangeLabel: getRange('rd_margin').label,
       spSampleSize: getRange('rd_margin').sampleSize,
-      axisDomain: fitAxisDomain([0, 60], getRange('rd_margin').range),
+      axisDomain: fitAxisDomain([0, 60], [
+        getRange('rd_margin').range,
+        ...history.map((h) => h.sp500Range),
+      ]),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -959,15 +1004,20 @@ function evaluateBenchmarks(
       );
     }
 
-    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => ({
-      fiscalYear: st.fiscalYear,
-      value:
-        st.depreciation && st.grossProfit && st.grossProfit.value > 0
-          ? (st.depreciation.value / st.grossProfit.value) * 100
-          : null,
-      rawNumerator: st.depreciation?.value ?? null,
-      rawDenominator: st.grossProfit?.value ?? null,
-    }));
+    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => {
+      const yrRange = getYearRuleRange(st.fiscalYear, 'depreciation_margin');
+      return {
+        fiscalYear: st.fiscalYear,
+        value:
+          st.depreciation && st.grossProfit && st.grossProfit.value > 0
+            ? (st.depreciation.value / st.grossProfit.value) * 100
+            : null,
+        rawNumerator: st.depreciation?.value ?? null,
+        rawDenominator: st.grossProfit?.value ?? null,
+        sp500Range: yrRange?.range,
+        sp500RangeLabel: yrRange?.label,
+      };
+    });
 
     evaluations.push({
       id: 'depreciation_margin',
@@ -984,7 +1034,10 @@ function evaluateBenchmarks(
       sp500Range: getRange('depreciation_margin').range,
       sp500RangeLabel: getRange('depreciation_margin').label,
       spSampleSize: getRange('depreciation_margin').sampleSize,
-      axisDomain: fitAxisDomain([0, 40], getRange('depreciation_margin').range),
+      axisDomain: fitAxisDomain([0, 40], [
+        getRange('depreciation_margin').range,
+        ...history.map((h) => h.sp500Range),
+      ]),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -1051,17 +1104,22 @@ function evaluateBenchmarks(
       }
     }
 
-    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => ({
-      fiscalYear: st.fiscalYear,
-      value:
-        st.operatingIncome && st.operatingIncome.value > 0
-          ? st.interestExpense
-            ? (Math.abs(st.interestExpense.value) / st.operatingIncome.value) * 100
-            : 0
-          : null,
-      rawNumerator: st.interestExpense ? Math.abs(st.interestExpense.value) : 0,
-      rawDenominator: st.operatingIncome?.value ?? null,
-    }));
+    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => {
+      const yrRange = getYearRuleRange(st.fiscalYear, 'interest_margin');
+      return {
+        fiscalYear: st.fiscalYear,
+        value:
+          st.operatingIncome && st.operatingIncome.value > 0
+            ? st.interestExpense
+              ? (Math.abs(st.interestExpense.value) / st.operatingIncome.value) * 100
+              : 0
+            : null,
+        rawNumerator: st.interestExpense ? Math.abs(st.interestExpense.value) : 0,
+        rawDenominator: st.operatingIncome?.value ?? null,
+        sp500Range: yrRange?.range,
+        sp500RangeLabel: yrRange?.label,
+      };
+    });
 
     evaluations.push({
       id: 'interest_margin',
@@ -1078,7 +1136,10 @@ function evaluateBenchmarks(
       sp500Range: getRange('interest_margin').range,
       sp500RangeLabel: getRange('interest_margin').label,
       spSampleSize: getRange('interest_margin').sampleSize,
-      axisDomain: fitAxisDomain([0, 50], getRange('interest_margin').range),
+      axisDomain: fitAxisDomain([0, 50], [
+        getRange('interest_margin').range,
+        ...history.map((h) => h.sp500Range),
+      ]),
       axisUnit: '%',
       summaryNote:
         opInc && opInc.value <= 0
@@ -1141,15 +1202,20 @@ function evaluateBenchmarks(
       }
     }
 
-    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => ({
-      fiscalYear: st.fiscalYear,
-      value:
-        st.incomeTaxExpense && st.pretaxIncome && st.pretaxIncome.value > 0
-          ? (st.incomeTaxExpense.value / st.pretaxIncome.value) * 100
-          : null,
-      rawNumerator: st.incomeTaxExpense?.value ?? null,
-      rawDenominator: st.pretaxIncome?.value ?? null,
-    }));
+    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => {
+      const yrRange = getYearRuleRange(st.fiscalYear, 'income_tax_rate');
+      return {
+        fiscalYear: st.fiscalYear,
+        value:
+          st.incomeTaxExpense && st.pretaxIncome && st.pretaxIncome.value > 0
+            ? (st.incomeTaxExpense.value / st.pretaxIncome.value) * 100
+            : null,
+        rawNumerator: st.incomeTaxExpense?.value ?? null,
+        rawDenominator: st.pretaxIncome?.value ?? null,
+        sp500Range: yrRange?.range,
+        sp500RangeLabel: yrRange?.label,
+      };
+    });
 
     evaluations.push({
       id: 'income_tax_rate',
@@ -1162,12 +1228,15 @@ function evaluateBenchmarks(
       statusLabel: statusToLabel(status),
       direction: 'target_band',
       buffettThreshold: 21,
-      buffettThresholdLabel: '≈ 21% (15–28%)',
+      buffettThresholdLabel: '15%\u2009-\u200928%',
       buffettTargetBand: [15, 28],
       sp500Range: getRange('income_tax_rate').range,
       sp500RangeLabel: getRange('income_tax_rate').label,
       spSampleSize: getRange('income_tax_rate').sampleSize,
-      axisDomain: fitAxisDomain([0, 45], getRange('income_tax_rate').range),
+      axisDomain: fitAxisDomain([0, 45], [
+        getRange('income_tax_rate').range,
+        ...history.map((h) => h.sp500Range),
+      ]),
       axisUnit: '%',
       summaryNote:
         pretax && pretax.value <= 0
@@ -1215,15 +1284,20 @@ function evaluateBenchmarks(
       );
     }
 
-    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => ({
-      fiscalYear: st.fiscalYear,
-      value:
-        st.netIncome && st.revenue && st.revenue.value > 0
-          ? (st.netIncome.value / st.revenue.value) * 100
-          : null,
-      rawNumerator: st.netIncome?.value ?? null,
-      rawDenominator: st.revenue?.value ?? null,
-    }));
+    const history: BenchmarkHistoryPoint[] = historyWindow.map((st) => {
+      const yrRange = getYearRuleRange(st.fiscalYear, 'net_profit_margin');
+      return {
+        fiscalYear: st.fiscalYear,
+        value:
+          st.netIncome && st.revenue && st.revenue.value > 0
+            ? (st.netIncome.value / st.revenue.value) * 100
+            : null,
+        rawNumerator: st.netIncome?.value ?? null,
+        rawDenominator: st.revenue?.value ?? null,
+        sp500Range: yrRange?.range,
+        sp500RangeLabel: yrRange?.label,
+      };
+    });
 
     evaluations.push({
       id: 'net_profit_margin',
@@ -1240,7 +1314,10 @@ function evaluateBenchmarks(
       sp500Range: getRange('net_profit_margin').range,
       sp500RangeLabel: getRange('net_profit_margin').label,
       spSampleSize: getRange('net_profit_margin').sampleSize,
-      axisDomain: fitAxisDomain([-10, 50], getRange('net_profit_margin').range),
+      axisDomain: fitAxisDomain([-10, 50], [
+        getRange('net_profit_margin').range,
+        ...history.map((h) => h.sp500Range),
+      ]),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -1281,11 +1358,14 @@ function evaluateBenchmarks(
       const prev = idx > 0 ? epsPoints[idx - 1] : null;
       const yoy =
         prev && prev.eps > 0 ? ((pt.eps - prev.eps) / Math.abs(prev.eps)) * 100 : null;
+      const yrRange = getYearRuleRange(pt.fiscalYear, 'eps_growth');
       return {
         fiscalYear: pt.fiscalYear,
         value: yoy,
         eps: pt.eps,
         yoyGrowth: yoy,
+        sp500Range: yrRange?.range,
+        sp500RangeLabel: yrRange?.label,
       };
     });
 
@@ -1355,7 +1435,10 @@ function evaluateBenchmarks(
       sp500Range: getRange('eps_growth').range,
       sp500RangeLabel: getRange('eps_growth').label,
       spSampleSize: getRange('eps_growth').sampleSize,
-      axisDomain: fitAxisDomain([-20, 40], getRange('eps_growth').range),
+      axisDomain: fitAxisDomain([-20, 40], [
+        getRange('eps_growth').range,
+        ...history.map((h) => h.sp500Range),
+      ]),
       axisUnit: '%',
       summaryNote:
         value === null
@@ -1467,7 +1550,12 @@ export async function generateCompanyReportCard(
     ? createEmptyBenchmarkDataset(selectedFiscalYear)
     : getSpBenchmarkDataset(selectedFiscalYear);
 
-  const benchmarks = evaluateBenchmarks(statements, selectedFiscalYear, spDataset);
+  const benchmarks = evaluateBenchmarks(
+    statements,
+    selectedFiscalYear,
+    spDataset,
+    Boolean(options?.skipBenchmarkFileLookup)
+  );
   const summary = computeSummary(benchmarks);
 
   const sectorNote = isFinancialSector

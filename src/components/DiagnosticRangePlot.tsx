@@ -6,6 +6,7 @@ interface DiagnosticRangePlotProps {
   compact?: boolean;
   valueOverride?: number | null;
   statusOverride?: BenchmarkStatus;
+  sp500RangeOverride?: [number, number];
   showTopLabel?: boolean;
   showBottomScale?: boolean;
 }
@@ -57,11 +58,12 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   compact = false,
   valueOverride,
   statusOverride,
+  sp500RangeOverride,
   showTopLabel = true,
   showBottomScale = true,
 }) => {
   const svgWidth = 360;
-  const svgHeight = compact ? 30 : 34;
+  const svgHeight = 30;
   const padLeft = 14;
   const padRight = 14;
   const trackWidth = svgWidth - padLeft - padRight;
@@ -74,8 +76,9 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   const xOf = (val: number) => padLeft + ratioOf(val) * trackWidth;
   const pctOfSvg = (x: number) => (x / svgWidth) * 100;
 
-  const spLowX = xOf(benchmark.sp500Range[0]);
-  const spHighX = xOf(benchmark.sp500Range[1]);
+  const effectiveSpRange = sp500RangeOverride ?? benchmark.sp500Range;
+  const spLowX = xOf(effectiveSpRange[0]);
+  const spHighX = xOf(effectiveSpRange[1]);
   const thresholdX = xOf(benchmark.buffettThreshold);
 
   const isTargetBand =
@@ -154,12 +157,14 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   const arrowHeadLen = 5;
   const arrowHeadHalfW = 3.2;
 
-  const starOuterR = compact ? 9.75 : 10.8;
-  const starInnerR = compact ? 4.2 : 4.65;
+  // Compensate for the 46px year-label column next to compact stacked plots so the
+  // rendered star matches visually between single-row and 5-year stacked views.
+  const starOuterR = compact ? 9.75 : 8.6;
+  const starInnerR = compact ? 4.2 : 3.7;
 
   return (
     <div
-      className="w-full min-w-[240px] max-w-[390px] select-none"
+      className="w-full min-w-[240px] max-w-[390px]"
       role="img"
       aria-label={ariaSummary}
     >
@@ -228,11 +233,12 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
           strokeWidth={1}
         />
 
-        {/* Square brackets [ ] marking S&P typical range */}
+        {/* Square brackets [ ] marking S&P typical range (50% opacity) */}
         <path
           d={leftBracketPath}
           fill="none"
           stroke="#334155"
+          strokeOpacity={0.5}
           strokeWidth={1.8}
           strokeLinecap="square"
           strokeLinejoin="miter"
@@ -241,6 +247,7 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
           d={rightBracketPath}
           fill="none"
           stroke="#334155"
+          strokeOpacity={0.5}
           strokeWidth={1.8}
           strokeLinecap="square"
           strokeLinejoin="miter"

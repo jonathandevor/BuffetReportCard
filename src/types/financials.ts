@@ -62,6 +62,8 @@ export interface BenchmarkHistoryPoint {
   rawDenominator?: number | null;
   eps?: number | null;
   yoyGrowth?: number | null;
+  sp500Range?: [number, number];
+  sp500RangeLabel?: string;
 }
 
 export interface BenchmarkEvaluation {

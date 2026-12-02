@@ -102,7 +102,7 @@ const RULE_SPECS: readonly RuleSanitySpec[] = [
     id: 'income_tax_rate',
     ruleNumber: 6,
     name: 'Effective Income Tax Rate',
-    buffettThresholdLabel: '18% – 25%',
+    buffettThresholdLabel: '15% - 28%',
     minPlausible: 0,
     maxPlausible: 65,
     rationale: 'Excludes net tax benefits (< 0%) and one-off tax spikes (> 65% of pretax income).',

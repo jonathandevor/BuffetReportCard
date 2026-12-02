@@ -36,6 +36,7 @@ const AXIS_GRAY: RGB = [185, 194, 206];
  */
 function pdfSafe(text: string): string {
   return text
+    .replace(/\u2009/g, ' ')
     .replace(/≥/g, '>=')
     .replace(/≤/g, '<=')
     .replace(/≈/g, '~')
@@ -113,14 +114,16 @@ function drawAxisTrack(
   status: BenchmarkStatus,
   trackX: number,
   axisY: number,
-  trackW: number
+  trackW: number,
+  spRangeOverride?: [number, number]
 ) {
   const [domainMin, domainMax] = benchmark.axisDomain;
   const span = domainMax - domainMin || 1;
   const xOf = (val: number) => trackX + clamp((val - domainMin) / span, 0, 1) * trackW;
 
-  const spLowX = xOf(benchmark.sp500Range[0]);
-  const spHighX = xOf(benchmark.sp500Range[1]);
+  const effectiveSpRange = spRangeOverride ?? benchmark.sp500Range;
+  const spLowX = xOf(effectiveSpRange[0]);
+  const spHighX = xOf(effectiveSpRange[1]);
   const thresholdX = xOf(benchmark.buffettThreshold);
   const midX = xOf(Math.round((domainMin + domainMax) / 2));
 
@@ -157,9 +160,11 @@ function drawAxisTrack(
   doc.line(midX, axisY - 1.5, midX, axisY + 1.5);
   doc.line(trackX + trackW, axisY - 2, trackX + trackW, axisY + 2);
 
-  // 4. Square brackets [ ] for S&P 500 typical range
+  // 4. Square brackets [ ] for S&P typical range (50% opacity)
   const bHalfH = 4.6;
   const bArm = 2.5;
+  doc.saveGraphicsState();
+  doc.setGState(doc.GState({ opacity: 0.5 }));
   doc.setDrawColor(...BRACKET_INK);
   doc.setLineWidth(1.0);
   // Left [
@@ -170,6 +175,7 @@ function drawAxisTrack(
   doc.line(spHighX - bArm, axisY - bHalfH, spHighX, axisY - bHalfH);
   doc.line(spHighX, axisY - bHalfH, spHighX, axisY + bHalfH);
   doc.line(spHighX, axisY + bHalfH, spHighX - bArm, axisY + bHalfH);
+  doc.restoreGraphicsState();
 
   // 5. Vertical pipe(s) | for Buffett threshold(s) + compliance direction arrow
   const isTargetBand =
@@ -442,11 +448,13 @@ export function exportReportPdf(report: CompanyReportCard): void {
     doc.setTextColor(...GREEN);
     doc.text(pdfSafe(b.buffettThresholdLabel), MARGIN_X + 250, blockMidY, { align: 'center' });
 
-    // Column 4: S&P Typical
-    doc.setFont('courier', 'normal');
-    doc.setFontSize(9.5);
-    doc.setTextColor(...BRACKET_INK);
-    doc.text(pdfSafe(b.sp500RangeLabel), MARGIN_X + 292, blockMidY);
+    // Column 4: S&P Typical (when no stacked history, draw single range centered)
+    if (stackedHistory.length === 0) {
+      doc.setFont('courier', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...BRACKET_INK);
+      doc.text(pdfSafe(b.sp500RangeLabel), MARGIN_X + 292, blockMidY);
+    }
 
     // Top threshold caption(s) above the vertical pipe(s)
     const [domainMin, domainMax] = b.axisDomain;
@@ -489,6 +497,18 @@ export function exportReportPdf(report: CompanyReportCard): void {
         doc.setTextColor(...statusRgb(yearStatus));
         doc.text(formattedScore, MARGIN_X + 206, trackY + 2.6, { align: 'right' });
 
+        // Column 4: Year-aligned S&P Typical range from that year's respective text file
+        doc.setFont('courier', pt.fiscalYear === report.selectedFiscalYear ? 'bold' : 'normal');
+        doc.setFontSize(7.6);
+        doc.setTextColor(
+          ...(pt.fiscalYear === report.selectedFiscalYear ? INK : BRACKET_INK)
+        );
+        doc.text(
+          pdfSafe(pt.sp500RangeLabel ?? b.sp500RangeLabel),
+          MARGIN_X + 292,
+          trackY + 2.5
+        );
+
         // Year label directly left of its stacked bar
         doc.setFont('courier', pt.fiscalYear === report.selectedFiscalYear ? 'bold' : 'normal');
         doc.setFontSize(7.5);
@@ -497,8 +517,8 @@ export function exportReportPdf(report: CompanyReportCard): void {
         );
         doc.text(String(pt.fiscalYear), YEAR_LABEL_X, trackY + 2.4, { align: 'right' });
 
-        // Vector track sharing identical axisDomain
-        drawAxisTrack(doc, b, pt.value, yearStatus, TRACK_X, trackY, TRACK_W);
+        // Vector track sharing identical axisDomain, with that fiscal year's [ ] brackets
+        drawAxisTrack(doc, b, pt.value, yearStatus, TRACK_X, trackY, TRACK_W, pt.sp500Range);
       });
     } else {
       doc.setFont('courier', 'bold');

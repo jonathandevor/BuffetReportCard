@@ -52,6 +52,10 @@ export default function App() {
   }, [report, exportingPdf]);
 
   const toggleExpandedRule = useCallback((ruleId: BenchmarkRuleId) => {
+    const selection = window.getSelection();
+    if (selection && selection.toString().trim().length > 0) {
+      return;
+    }
     setExpandedRules((prev) => {
       const next = new Set(prev);
       if (next.has(ruleId)) {
@@ -567,7 +571,7 @@ export default function App() {
                                 <tr
                                   key={`${b.id}-${pt.fiscalYear}`}
                                   onClick={() => toggleExpandedRule(b.id)}
-                                  className={`bg-[#FAFAF8]/70 hover:bg-[#F5F5F0]/80 transition-colors cursor-pointer select-none ${
+                                  className={`bg-[#FAFAF8]/70 hover:bg-[#F5F5F0]/80 transition-colors cursor-pointer ${
                                     !isFirst ? 'border-t-0' : ''
                                   }`}
                                 >
@@ -586,9 +590,6 @@ export default function App() {
                                       </div>
                                       <p className="mt-1 text-xs text-[#64748B] leading-snug max-w-[300px]">
                                         {b.summaryNote}
-                                      </p>
-                                      <p className="mt-2 text-[11px] font-mono text-[#14532D] no-print">
-                                        {stackedHistory.length}-year stack (FY{stackedHistory[0].fiscalYear}–FY{stackedHistory[stackedHistory.length - 1].fiscalYear}) · Click to collapse
                                       </p>
                                     </td>
                                   )}
@@ -630,18 +631,28 @@ export default function App() {
                                     </td>
                                   )}
 
-                                  {isFirst && (
-                                    <td
-                                      rowSpan={stackedHistory.length}
-                                      className="py-4 px-4 align-middle whitespace-nowrap bg-[#FAFAF8]/70 border-b border-[#EFEFEA]"
+                                  {/* Per-year S&P Typical range from that fiscal year's respective text file */}
+                                  <td
+                                    className={`px-4 whitespace-nowrap ${
+                                      isFirst
+                                        ? 'align-bottom pb-1.5 pt-3'
+                                        : isLast
+                                          ? 'align-top pt-1.5 pb-3'
+                                          : 'align-middle py-0.5'
+                                    }`}
+                                  >
+                                    <span
+                                      className={`font-mono text-xs tabular-nums ${
+                                        pt.fiscalYear === report.selectedFiscalYear
+                                          ? 'font-semibold text-[#141619]'
+                                          : 'text-[#475569]'
+                                      }`}
                                     >
-                                      <span className="font-mono text-base text-[#475569] tabular-nums">
-                                        {b.sp500RangeLabel}
-                                      </span>
-                                    </td>
-                                  )}
+                                      {pt.sp500RangeLabel ?? b.sp500RangeLabel}
+                                    </span>
+                                  </td>
 
-                                  {/* Stacked axis track sharing exact same domain, [ ] brackets, and | pipe */}
+                                  {/* Stacked axis track with each year's own [ ] brackets from its respective text file */}
                                   <td
                                     className={`px-4 align-middle ${
                                       isFirst ? 'pt-3 pb-0.5' : isLast ? 'pt-0.5 pb-3' : 'py-0.5'
@@ -665,6 +676,7 @@ export default function App() {
                                           compact
                                           valueOverride={pt.value}
                                           statusOverride={yearStatus}
+                                          sp500RangeOverride={pt.sp500Range}
                                           showTopLabel={isFirst}
                                           showBottomScale={isLast}
                                         />
@@ -701,7 +713,7 @@ export default function App() {
                         <tr
                           key={b.id}
                           onClick={() => toggleExpandedRule(b.id)}
-                          className="hover:bg-[#FAFAF8] transition-colors group cursor-pointer select-none"
+                          className="hover:bg-[#FAFAF8] transition-colors group cursor-pointer"
                         >
                           {/* 1. Benchmark Name & Clinical Finding */}
                           <td className="py-4 pl-6 pr-4 align-middle">
