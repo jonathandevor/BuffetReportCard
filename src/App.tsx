@@ -221,12 +221,6 @@ export default function App() {
               Income Statement
             </a>
             <a
-              href="#benchmarks"
-              className="hover:text-[#141619] transition-colors whitespace-nowrap shrink-0"
-            >
-              Benchmarks
-            </a>
-            <a
               href="#methodology"
               className="hover:text-[#141619] transition-colors whitespace-nowrap shrink-0"
             >
@@ -502,19 +496,16 @@ export default function App() {
                   )}
                 </div>
 
-                {/* Overall Diagnostic Verdict */}
+                {/* Overall Report Grade */}
                 <div className="lg:text-right shrink-0 flex flex-row lg:flex-col items-baseline lg:items-end justify-between gap-2 pt-3 lg:pt-0 border-t lg:border-t-0 border-[#F0F0EC]">
                   <div className="flex items-baseline gap-3">
-                    <span className="text-xs font-mono text-[#64748B]">Buffett Grade</span>
+                    <span className="text-xs font-mono text-[#64748B]">Report Grade</span>
                     <span className="text-4xl font-serif font-semibold text-[#141619] tabular-nums">
                       {report.summary.overallGrade}
                     </span>
                   </div>
                   <div className="text-right">
-                    <div className="text-sm font-semibold text-[#141619]">
-                      {report.summary.overallVerdict}
-                    </div>
-                    <div className="mt-0.5 text-xs font-mono text-[#525866] tabular-nums">
+                    <div className="text-xs font-mono text-[#525866] tabular-nums">
                       {report.summary.passed} Pass · {report.summary.watch} Borderline ·{' '}
                       {report.summary.failed} Below Target
                       {report.summary.notApplicable > 0
@@ -556,7 +547,7 @@ export default function App() {
                   </span>
                 </div>
                 <span className="text-xs text-[#64748B] no-print">
-                  Double-click any rule for 5-year stacked history
+                  Click any rule for 5-year stacked history
                 </span>
               </div>
 
@@ -569,16 +560,16 @@ export default function App() {
                         Benchmark Test
                       </th>
                       <th className="py-3 px-4 font-semibold text-right whitespace-nowrap">
-                        {report.ticker} Score
+                        Score
                       </th>
-                      <th className="py-3 px-4 font-semibold min-w-[270px]">
-                        Reference Range Plot
-                      </th>
-                      <th className="py-3 px-4 font-semibold whitespace-nowrap">
+                      <th className="py-3 px-4 font-semibold text-center whitespace-nowrap">
                         Buffett Rule
                       </th>
                       <th className="py-3 px-4 font-semibold whitespace-nowrap">
                         S&amp;P 500 Typical
+                      </th>
+                      <th className="py-3 px-4 font-semibold min-w-[270px]">
+                        Reference Range Plot
                       </th>
                       <th className="py-3 pl-4 pr-6 font-semibold text-right whitespace-nowrap no-print">
                         Audit
@@ -610,8 +601,8 @@ export default function App() {
                               return (
                                 <tr
                                   key={`${b.id}-${pt.fiscalYear}`}
-                                  onDoubleClick={() => toggleExpandedRule(b.id)}
-                                  title="Double-click to collapse 5-year history"
+                                  onClick={() => toggleExpandedRule(b.id)}
+                                  title="Click to collapse 5-year history"
                                   className={`bg-[#FAFAF8]/70 hover:bg-[#F5F5F0]/80 transition-colors cursor-pointer select-none ${
                                     !isFirst ? 'border-t-0' : ''
                                   }`}
@@ -633,7 +624,7 @@ export default function App() {
                                         {b.summaryNote}
                                       </p>
                                       <p className="mt-2 text-[11px] font-mono text-[#14532D] no-print">
-                                        {stackedHistory.length}-year stack (FY{stackedHistory[0].fiscalYear}–FY{stackedHistory[stackedHistory.length - 1].fiscalYear}) · Double-click to collapse
+                                        {stackedHistory.length}-year stack (FY{stackedHistory[0].fiscalYear}–FY{stackedHistory[stackedHistory.length - 1].fiscalYear}) · Click to collapse
                                       </p>
                                     </td>
                                   )}
@@ -664,28 +655,12 @@ export default function App() {
                                     </div>
                                   </td>
 
-                                  {/* Stacked axis track sharing exact same domain, [ ] brackets, and | pipe */}
-                                  <td
-                                    className={`px-4 align-middle ${
-                                      isFirst ? 'pt-3 pb-0.5' : isLast ? 'pt-0.5 pb-3' : 'py-0.5'
-                                    }`}
-                                  >
-                                    <DiagnosticRangePlot
-                                      benchmark={b}
-                                      compact
-                                      valueOverride={pt.value}
-                                      statusOverride={yearStatus}
-                                      showTopLabel={isFirst}
-                                      showBottomScale={isLast}
-                                    />
-                                  </td>
-
                                   {isFirst && (
                                     <td
                                       rowSpan={stackedHistory.length}
-                                      className="py-4 px-4 align-middle whitespace-nowrap bg-[#FAFAF8]/70 border-b border-[#EFEFEA]"
+                                      className="py-4 px-4 align-middle text-center whitespace-nowrap bg-[#FAFAF8]/70 border-b border-[#EFEFEA]"
                                     >
-                                      <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums">
+                                      <span className="font-mono text-base font-semibold text-[#14532D] tabular-nums">
                                         {b.buffettThresholdLabel}
                                       </span>
                                     </td>
@@ -696,11 +671,42 @@ export default function App() {
                                       rowSpan={stackedHistory.length}
                                       className="py-4 px-4 align-middle whitespace-nowrap bg-[#FAFAF8]/70 border-b border-[#EFEFEA]"
                                     >
-                                      <span className="font-mono text-xs text-[#475569] tabular-nums">
+                                      <span className="font-mono text-base text-[#475569] tabular-nums">
                                         {b.sp500RangeLabel}
                                       </span>
                                     </td>
                                   )}
+
+                                  {/* Stacked axis track sharing exact same domain, [ ] brackets, and | pipe */}
+                                  <td
+                                    className={`px-4 align-middle ${
+                                      isFirst ? 'pt-3 pb-0.5' : isLast ? 'pt-0.5 pb-3' : 'py-0.5'
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-2.5">
+                                      <span
+                                        className={`font-mono text-xs tabular-nums w-9 shrink-0 text-right ${
+                                          isFirst ? 'self-end pb-1' : isLast ? 'self-start pt-1' : ''
+                                        } ${
+                                          pt.fiscalYear === report.selectedFiscalYear
+                                            ? 'font-semibold text-[#141619]'
+                                            : 'text-[#64748B]'
+                                        }`}
+                                      >
+                                        {pt.fiscalYear}
+                                      </span>
+                                      <div className="flex-1 min-w-0">
+                                        <DiagnosticRangePlot
+                                          benchmark={b}
+                                          compact
+                                          valueOverride={pt.value}
+                                          statusOverride={yearStatus}
+                                          showTopLabel={isFirst}
+                                          showBottomScale={isLast}
+                                        />
+                                      </div>
+                                    </div>
+                                  </td>
 
                                   {isFirst && (
                                     <td
@@ -709,11 +715,13 @@ export default function App() {
                                     >
                                       <button
                                         type="button"
-                                        onDoubleClick={(e) => e.stopPropagation()}
-                                        onClick={() => setSelectedBenchmark(b)}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setSelectedBenchmark(b);
+                                        }}
                                         className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] hover:text-[#1E40AF] hover:underline underline-offset-4 py-1.5 px-2 rounded focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
                                       >
-                                        How calculated
+                                        Explain
                                         <ArrowRight className="w-3.5 h-3.5" />
                                       </button>
                                     </td>
@@ -728,8 +736,8 @@ export default function App() {
                       return (
                         <tr
                           key={b.id}
-                          onDoubleClick={() => toggleExpandedRule(b.id)}
-                          title="Double-click to view 5-year stacked history"
+                          onClick={() => toggleExpandedRule(b.id)}
+                          title="Click to view 5-year stacked history"
                           className="hover:bg-[#FAFAF8] transition-colors group cursor-pointer select-none"
                         >
                           {/* 1. Benchmark Name & Clinical Finding */}
@@ -757,34 +765,36 @@ export default function App() {
                             </div>
                           </td>
 
-                          {/* 3. Medical Report Axis Plot */}
-                          <td className="py-4 px-4 align-middle">
-                            <DiagnosticRangePlot benchmark={b} />
-                          </td>
-
-                          {/* 4. Buffett Threshold */}
-                          <td className="py-4 px-4 align-middle whitespace-nowrap">
-                            <span className="font-mono text-xs font-semibold text-[#14532D] tabular-nums">
+                          {/* 3. Buffett Threshold */}
+                          <td className="py-4 px-4 align-middle text-center whitespace-nowrap">
+                            <span className="font-mono text-base font-semibold text-[#14532D] tabular-nums">
                               {b.buffettThresholdLabel}
                             </span>
                           </td>
 
-                          {/* 5. S&P 500 Typical Range */}
+                          {/* 4. S&P 500 Typical Range */}
                           <td className="py-4 px-4 align-middle whitespace-nowrap">
-                            <span className="font-mono text-xs text-[#475569] tabular-nums">
+                            <span className="font-mono text-base text-[#475569] tabular-nums">
                               {b.sp500RangeLabel}
                             </span>
+                          </td>
+
+                          {/* 5. Medical Report Axis Plot */}
+                          <td className="py-4 px-4 align-middle">
+                            <DiagnosticRangePlot benchmark={b} />
                           </td>
 
                           {/* 6. Calculation Verification Link */}
                           <td className="py-4 pl-4 pr-6 align-middle text-right whitespace-nowrap no-print">
                             <button
                               type="button"
-                              onDoubleClick={(e) => e.stopPropagation()}
-                              onClick={() => setSelectedBenchmark(b)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedBenchmark(b);
+                              }}
                               className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] hover:text-[#1E40AF] hover:underline underline-offset-4 py-1.5 px-2 rounded focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
                             >
-                              How calculated
+                              Explain
                               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                             </button>
                           </td>
