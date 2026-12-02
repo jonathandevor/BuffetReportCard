@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ExternalLink,
   FileDown,
+  PlayCircle,
   Search,
   AlertCircle,
   Loader2,
@@ -197,136 +198,130 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-[#141619] flex flex-col">
-      {/* Top Bar Contract: 3 zones separated by gap-8, single-line controls */}
+      {/* Sticky Header: Title, Centered Ticker Lookup, Right-Aligned Actions */}
       <header className="sticky top-0 z-30 bg-[#FAFAF8]/95 backdrop-blur-sm border-b border-[#E5E5E0] no-print">
-        <div className="max-w-[1220px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-          <a
-            href="#report-card"
-            className="font-serif text-xl font-semibold tracking-tight text-[#141619] whitespace-nowrap shrink-0"
-          >
-            Buffett Report Card
-          </a>
+        <div className="max-w-[1220px] mx-auto px-4 sm:px-6 py-3.5 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-3.5 lg:gap-6">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-serif font-semibold text-[#141619] tracking-tight leading-tight">
+              Buffett Financial Report Card
+            </h1>
+            <p className="mt-1 text-sm sm:text-base text-[#525866] leading-snug">
+              Enter any US stock ticker to evaluate
+              <br />
+              it on eight Buffett benchmarks.
+              <a
+                href="#book-reference"
+                className="text-[#14532D] font-semibold hover:underline"
+                title="See book reference in footer"
+              >
+                *
+              </a>
+            </p>
+          </div>
 
-          <nav
-            aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#525866]"
+          {/* Centered Search Input Form */}
+          <div
+            ref={searchContainerRef}
+            className="relative w-full max-w-[215px] lg:w-[210px] lg:justify-self-center"
           >
-            <a
-              href="#report-card"
-              className="hover:text-[#141619] transition-colors whitespace-nowrap shrink-0"
-            >
-              Report Card
-            </a>
-            <a
-              href="#income-statement"
-              className="hover:text-[#141619] transition-colors whitespace-nowrap shrink-0"
-            >
-              Income Statement
-            </a>
-          </nav>
+            <form onSubmit={handleSubmitSearch} className="flex items-stretch gap-1.5">
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setShowDropdown(true);
+                  }}
+                  onFocus={() => setShowDropdown(true)}
+                  onKeyDown={handleInputKeyDown}
+                  placeholder="Ticker"
+                  aria-label="Stock ticker or company name"
+                  autoComplete="off"
+                  className="w-full h-9 pl-8 pr-6 bg-white border border-[#D6D6CE] focus:border-[#14532D] focus:outline-none rounded-md text-xs font-mono text-[#141619] placeholder:font-sans placeholder:text-[#94A3B8] transition-colors"
+                />
+                {searching && (
+                  <Loader2 className="w-3.5 h-3.5 text-[#64748B] animate-spin absolute right-2 top-1/2 -translate-y-1/2" />
+                )}
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="h-9 px-3.5 text-xs font-semibold text-white bg-[#14532D] hover:bg-[#166534] disabled:opacity-60 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
+              >
+                {loading ? 'Loading...' : 'Analyze'}
+              </button>
+            </form>
 
-          <div className="flex items-center shrink-0">
+            {/* Autocomplete Dropdown */}
+            {showDropdown && suggestions.length > 0 && (
+              <ul
+                role="listbox"
+                className="absolute z-50 mt-1.5 left-0 lg:left-1/2 lg:-translate-x-1/2 w-[300px] sm:w-[340px] max-w-[calc(100vw-2rem)] bg-white border border-[#D6D6CE] rounded-md shadow-lg max-h-72 overflow-y-auto divide-y divide-[#F0F0EC]"
+              >
+                {suggestions.map((item, index) => (
+                  <li key={`${item.ticker}-${item.cik}`}>
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={index === highlightedIdx}
+                      onClick={() => {
+                        setQuery(item.ticker);
+                        fetchReport(item.ticker);
+                      }}
+                      className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 text-sm transition-colors ${
+                        index === highlightedIdx
+                          ? 'bg-[#14532D]/[0.07] text-[#141619]'
+                          : 'hover:bg-[#FAFAF8] text-[#141619]'
+                      }`}
+                    >
+                      <div className="min-w-0 flex items-baseline gap-2.5">
+                        <span className="font-mono font-semibold text-[#14532D] shrink-0">
+                          {item.ticker}
+                        </span>
+                        <span className="text-xs text-[#525866] truncate">{item.name}</span>
+                      </div>
+                      <span className="font-mono text-[11px] text-[#94A3B8] shrink-0">
+                        CIK {item.cik.replace(/^0+/, '')}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {/* Right-Aligned White Action Buttons */}
+          <div className="flex items-center gap-2 justify-start lg:justify-end shrink-0">
+            <a
+              href="https://www.youtube.com/watch?v=cS2C91pUUtQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-9 inline-flex items-center gap-1.5 px-3.5 text-xs font-semibold text-[#141619] bg-white border border-[#D6D6CE] hover:bg-[#F0F0EC] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
+            >
+              <PlayCircle className="w-3.5 h-3.5 text-[#14532D]" aria-hidden="true" />
+              Tutorial
+            </a>
+
             <button
               type="button"
               onClick={handleExportPdf}
               disabled={!report || loading || exportingPdf}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#141619] hover:bg-[#272B30] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
+              className="h-9 inline-flex items-center gap-1.5 px-3.5 text-xs font-semibold text-[#141619] bg-white border border-[#D6D6CE] hover:bg-[#F0F0EC] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
             >
               {exportingPdf ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#14532D]" />
               ) : (
-                <FileDown className="w-3.5 h-3.5" />
+                <FileDown className="w-3.5 h-3.5 text-[#14532D]" />
               )}
-              {exportingPdf ? 'Creating PDF...' : 'Create PDF Report'}
+              {exportingPdf ? 'Creating PDF...' : 'PDF Report'}
             </button>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-[1220px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
-        {/* Clinical Intake & Ticker Lookup Panel */}
-        <section aria-label="Company ticker lookup" className="space-y-4 no-print">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <h1 className="text-3xl sm:text-4xl font-serif font-semibold text-[#141619] tracking-tight [text-wrap:balance]">
-                Financial Statement Diagnostic Report
-              </h1>
-              <p className="mt-2 text-sm text-[#525866] leading-relaxed">
-                Enter any US stock ticker to download its SEC forms and evaluate 8 Buffett benchmarks.
-              </p>
-            </div>
-
-            {/* Search Input Form */}
-            <div ref={searchContainerRef} className="relative w-full lg:w-[420px] shrink-0">
-              <form onSubmit={handleSubmitSearch} className="flex items-stretch gap-2">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => {
-                      setQuery(e.target.value);
-                      setShowDropdown(true);
-                    }}
-                    onFocus={() => setShowDropdown(true)}
-                    onKeyDown={handleInputKeyDown}
-                    placeholder="Ticker or company (e.g. AAPL, KO, COST)"
-                    aria-label="Stock ticker or company name"
-                    autoComplete="off"
-                    className="w-full h-11 pl-10 pr-9 bg-white border border-[#D6D6CE] focus:border-[#14532D] focus:outline-none rounded-md text-sm font-mono text-[#141619] placeholder:font-sans placeholder:text-[#94A3B8] transition-colors"
-                  />
-                  {searching && (
-                    <Loader2 className="w-4 h-4 text-[#64748B] animate-spin absolute right-3 top-1/2 -translate-y-1/2" />
-                  )}
-                </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="h-11 px-5 text-sm font-semibold text-white bg-[#14532D] hover:bg-[#166534] disabled:opacity-60 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
-                >
-                  {loading ? 'Loading...' : 'Analyze'}
-                </button>
-              </form>
-
-              {/* Autocomplete Dropdown */}
-              {showDropdown && suggestions.length > 0 && (
-                <ul
-                  role="listbox"
-                  className="absolute z-40 mt-1.5 w-full bg-white border border-[#D6D6CE] rounded-md shadow-lg max-h-72 overflow-y-auto divide-y divide-[#F0F0EC]"
-                >
-                  {suggestions.map((item, index) => (
-                    <li key={`${item.ticker}-${item.cik}`}>
-                      <button
-                        type="button"
-                        role="option"
-                        aria-selected={index === highlightedIdx}
-                        onClick={() => {
-                          setQuery(item.ticker);
-                          fetchReport(item.ticker);
-                        }}
-                        className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 text-sm transition-colors ${
-                          index === highlightedIdx
-                            ? 'bg-[#14532D]/[0.07] text-[#141619]'
-                            : 'hover:bg-[#FAFAF8] text-[#141619]'
-                        }`}
-                      >
-                        <div className="min-w-0 flex items-baseline gap-2.5">
-                          <span className="font-mono font-semibold text-[#14532D] shrink-0">
-                            {item.ticker}
-                          </span>
-                          <span className="text-xs text-[#525866] truncate">{item.name}</span>
-                        </div>
-                        <span className="font-mono text-[11px] text-[#94A3B8] shrink-0">
-                          CIK {item.cik.replace(/^0+/, '')}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </section>
+      <main className="flex-1 max-w-[1220px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
 
         {/* Error Alert State */}
         {error && !loading && (
@@ -783,14 +778,19 @@ export default function App() {
 
       {/* Quiet Editorial Footer */}
       <footer className="border-t border-[#E5E5E0] bg-white py-6 mt-12 no-print">
-        <div className="max-w-[1220px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
-          <div>
-            Financial data sourced live from official U.S. SEC EDGAR XBRL Company Facts filings.
-          </div>
-          <div className="flex items-center gap-2">
-            <span>For educational &amp; fundamental analysis reference only · Not investment advice.</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">v{VERSION}</span>
+        <div className="max-w-[1220px] mx-auto px-4 sm:px-6 space-y-2 text-xs text-[#64748B]">
+          <p id="book-reference" className="text-center sm:text-left">
+            * Benchmarks derived from &ldquo;Warren Buffett and the Interpretation of Financial Statements&rdquo; by Mary Buffett and David Clark (2008).
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-[#F0F0EC]">
+            <div>
+              Financial data sourced live from official U.S. SEC EDGAR XBRL Company Facts filings.
+            </div>
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+              <span>For educational &amp; fundamental analysis reference only · Not investment advice.</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono tabular-nums">v{VERSION}</span>
+            </div>
           </div>
         </div>
       </footer>
