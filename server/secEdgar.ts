@@ -630,7 +630,7 @@ function statusToLabel(status: BenchmarkStatus): string {
     case 'watch':
       return 'Borderline';
     case 'fail':
-      return 'Below Target';
+      return "Doesn't Meet Rule";
     case 'not_applicable':
       return 'Not Reported';
   }

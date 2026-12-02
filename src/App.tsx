@@ -19,7 +19,6 @@ import {
 } from './components/DiagnosticRangePlot';
 import { VerificationModal } from './components/VerificationModal';
 import { IncomeStatementTable } from './components/IncomeStatementTable';
-import { MethodologySection } from './components/MethodologySection';
 import { exportReportPdf } from './utils/exportReportPdf';
 
 export default function App() {
@@ -222,12 +221,6 @@ export default function App() {
               className="hover:text-[#141619] transition-colors whitespace-nowrap shrink-0"
             >
               Income Statement
-            </a>
-            <a
-              href="#methodology"
-              className="hover:text-[#141619] transition-colors whitespace-nowrap shrink-0"
-            >
-              Methodology
             </a>
           </nav>
 
@@ -482,7 +475,7 @@ export default function App() {
                   <div className="text-right">
                     <div className="text-xs font-mono text-[#525866] tabular-nums">
                       {report.summary.passed} Pass · {report.summary.watch} Borderline ·{' '}
-                      {report.summary.failed} Below Target
+                      {report.summary.failed} Doesn&apos;t Meet Rule
                       {report.summary.notApplicable > 0
                         ? ` · ${report.summary.notApplicable} N/A`
                         : ''}
@@ -785,9 +778,6 @@ export default function App() {
             <IncomeStatementTable report={report} />
           </>
         )}
-
-        {/* Methodology & Benchmark Reference */}
-        <MethodologySection />
       </main>
 
       {/* Quiet Editorial Footer */}

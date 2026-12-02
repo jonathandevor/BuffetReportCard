@@ -109,8 +109,19 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({
                 </p>
               </div>
             </div>
-            <div className="md:col-span-7">
+            <div className="md:col-span-7 space-y-2">
               <DiagnosticRangePlot benchmark={benchmark} compact />
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#64748B]">
+                <span>
+                  <span className="font-mono font-semibold text-[#334155]">[ ]</span> S&amp;P 500 IQR (25th–75th pct)
+                </span>
+                <span>
+                  <span className="font-mono font-bold text-[#14532D]">|</span> Buffett Threshold
+                </span>
+                <span>
+                  <span className="font-mono text-[#14532D]">★</span> {report.ticker} Score
+                </span>
+              </div>
             </div>
           </div>
 
@@ -288,14 +299,26 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({
             </section>
           )}
 
-          {/* Buffett Interpretation */}
-          <section className="pt-2 border-t border-[#ECECE7]">
+          {/* Buffett Principle & Reference Range Explanation */}
+          <section className="pt-4 border-t border-[#ECECE7] space-y-3">
             <h3 className="text-sm font-semibold text-[#141619]">
-              Buffett’s Financial Statement Principle
+              Rule Principle &amp; Reference Range Methodology
             </h3>
-            <p className="mt-1.5 text-sm text-[#4B5563] leading-relaxed">
+            <p className="text-sm text-[#4B5563] leading-relaxed">
               {benchmark.buffettRationale}
             </p>
+            <div className="bg-[#FAFAF8] border border-[#E5E5E0] rounded-md p-3.5 text-xs text-[#525866] leading-relaxed space-y-1.5">
+              <p>
+                <span className="font-semibold text-[#141619]">Buffett Benchmark ({benchmark.buffettThresholdLabel}):</span>{' '}
+                Derived from Mary Buffett and David Clark’s <em>Warren Buffett and the Interpretation of Financial Statements</em>.
+                Audited annual US-GAAP figures are sourced directly from U.S. SEC EDGAR XBRL Form 10-K filings.
+              </p>
+              <p>
+                <span className="font-semibold text-[#141619]">S&amp;P 500 Typical Range ({benchmark.sp500RangeLabel}):</span>{' '}
+                Marked by square brackets <span className="font-mono text-[#334155]">[ ]</span> on the diagnostic axis,
+                representing the typical interquartile range (25th to 75th percentile) of S&amp;P 500 non-financial constituents.
+              </p>
+            </div>
           </section>
         </div>
 

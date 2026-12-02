@@ -267,7 +267,7 @@ export function exportReportPdf(report: CompanyReportCard): void {
   doc.setTextColor(...INK);
   doc.text(pdfSafe(report.summary.overallGrade), PAGE_W - MARGIN_X, y + 2, { align: 'right' });
 
-  const gradeCounts = `${report.summary.passed} Pass  |  ${report.summary.watch} Borderline  |  ${report.summary.failed} Below Target${
+  const gradeCounts = `${report.summary.passed} Pass  |  ${report.summary.watch} Borderline  |  ${report.summary.failed} Doesn't Meet Rule${
     report.summary.notApplicable > 0 ? `  |  ${report.summary.notApplicable} N/A` : ''
   }`;
   doc.setFont('courier', 'normal');
@@ -505,7 +505,11 @@ export function exportReportPdf(report: CompanyReportCard): void {
         ? `XBRL: ${b.components.map((c) => c.xbrlTag).join(', ')}`
         : 'XBRL: Standard tag not separately reported';
     const tagsWrapped = doc.splitTextToSize(pdfSafe(tagsStr), 375) as string[];
-    const itemH = Math.max(24, formulaWrapped.length * 10 + tagsWrapped.length * 9 + 10);
+    const rationaleWrapped = doc.splitTextToSize(pdfSafe(b.buffettRationale), 375) as string[];
+    const itemH = Math.max(
+      32,
+      formulaWrapped.length * 10 + tagsWrapped.length * 9 + rationaleWrapped.length * 9 + 14
+    );
 
     ensureSpace(itemH + 6);
 
@@ -528,10 +532,17 @@ export function exportReportPdf(report: CompanyReportCard): void {
     doc.setTextColor(...INK);
     doc.text(formulaWrapped, MARGIN_X + 162, y);
 
+    const tagsY = y + formulaWrapped.length * 10;
     doc.setFont('courier', 'normal');
     doc.setFontSize(7);
     doc.setTextColor(...SUBTLE);
-    doc.text(tagsWrapped, MARGIN_X + 162, y + formulaWrapped.length * 10);
+    doc.text(tagsWrapped, MARGIN_X + 162, tagsY);
+
+    const rationaleY = tagsY + tagsWrapped.length * 9 + 2;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.4);
+    doc.setTextColor(...MUTED);
+    doc.text(rationaleWrapped, MARGIN_X + 162, rationaleY);
 
     y += itemH;
     doc.setDrawColor(238, 238, 234);
@@ -630,49 +641,7 @@ export function exportReportPdf(report: CompanyReportCard): void {
   y += 16;
 
   // =========================================================================
-  // 5. METHODOLOGY & REFERENCE RANGES
-  // =========================================================================
-  ensureSpace(115);
-  y += 8;
-  doc.setDrawColor(...BORDER);
-  doc.setLineWidth(0.75);
-  doc.line(MARGIN_X, y, PAGE_W - MARGIN_X, y);
-  y += 16;
-
-  doc.setFont('times', 'bold');
-  doc.setFontSize(13);
-  doc.setTextColor(...INK);
-  doc.text('Methodology & Reference Ranges', MARGIN_X, y);
-
-  y += 13;
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
-  doc.setTextColor(...MUTED);
-  const methodIntro = doc.splitTextToSize(
-    pdfSafe(
-      'Derived from Mary Buffett and David Clark\'s "Warren Buffett and the Interpretation of Financial Statements." Audited annual US-GAAP financial statements are retrieved directly from U.S. SEC EDGAR XBRL Company Facts filings (Form 10-K) and compared against S&P 500 non-financial interquartile reference ranges (25th to 75th percentile).'
-    ),
-    CONTENT_W
-  ) as string[];
-  doc.text(methodIntro, MARGIN_X, y);
-  y += methodIntro.length * 10 + 6;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.6);
-  doc.setTextColor(...MUTED);
-  const legendNotes = [
-    '[ ] Square Brackets: S&P 500 typical interquartile range.   | Vertical Pipe: Warren Buffett threshold benchmark.',
-    'Star Marker: Company audited score plotted on identical axis range across all 5 stacked fiscal years (newest top, oldest bottom).',
-    'For educational and fundamental analysis reference only. Not investment advice.',
-  ];
-  for (const line of legendNotes) {
-    ensureSpace(12);
-    doc.text(line, MARGIN_X, y);
-    y += 10.5;
-  }
-
-  // =========================================================================
-  // 6. PAGE FOOTERS (PAGE X OF Y)
+  // 5. PAGE FOOTERS (PAGE X OF Y)
   // =========================================================================
   const totalPages = doc.getNumberOfPages();
   for (let p = 1; p <= totalPages; p++) {
