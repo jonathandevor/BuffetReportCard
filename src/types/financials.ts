@@ -107,7 +107,6 @@ export interface CompanyReportCard {
   companyName: string;
   cik: string;
   selectedFiscalYear: number;
-  availableFiscalYears: number[];
   filingPeriodEnd: string;
   filingDate: string;
   filingForm: string;

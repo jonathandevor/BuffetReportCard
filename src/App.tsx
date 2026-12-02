@@ -70,7 +70,7 @@ export default function App() {
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const abortReportRef = useRef<AbortController | null>(null);
 
-  const fetchReport = useCallback(async (ticker: string, fiscalYear?: number) => {
+  const fetchReport = useCallback(async (ticker: string) => {
     const cleaned = ticker.trim().toUpperCase();
     if (!cleaned) return;
 
@@ -86,10 +86,7 @@ export default function App() {
     setShowDropdown(false);
 
     try {
-      const params = new URLSearchParams();
-      if (fiscalYear) params.set('fy', String(fiscalYear));
-      const qs = params.toString();
-      const url = `/api/report/${encodeURIComponent(cleaned)}${qs ? `?${qs}` : ''}`;
+      const url = `/api/report/${encodeURIComponent(cleaned)}`;
 
       const res = await fetch(url, { signal: controller.signal });
       const payload = await res.json();
@@ -411,7 +408,7 @@ export default function App() {
                     <span aria-hidden="true">·</span>
                     <span>CIK {report.cik}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Form {report.filingForm}</span>
+                    <span>FY{report.selectedFiscalYear} Form {report.filingForm}</span>
                     <span aria-hidden="true">·</span>
                     <span>Period Ended {report.filingPeriodEnd}</span>
                     <span aria-hidden="true">·</span>
@@ -435,32 +432,6 @@ export default function App() {
                   <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#141619] tracking-tight">
                     {report.companyName}
                   </h2>
-
-                  {/* Fiscal Year Switcher */}
-                  {report.availableFiscalYears.length > 1 && (
-                    <div className="flex flex-wrap items-center gap-2 pt-1 no-print">
-                      <span className="text-xs text-[#64748B]">Audited Fiscal Year:</span>
-                      <div className="inline-flex items-center gap-1 p-0.5 bg-[#F4F4F0] rounded-md border border-[#E5E5E0]">
-                        {report.availableFiscalYears.map((fy) => {
-                          const selected = fy === report.selectedFiscalYear;
-                          return (
-                            <button
-                              key={fy}
-                              type="button"
-                              onClick={() => fetchReport(report.ticker, fy)}
-                              className={`px-2.5 py-1 text-xs font-mono font-medium rounded transition-colors whitespace-nowrap ${
-                                selected
-                                  ? 'bg-white text-[#141619] shadow-xs'
-                                  : 'text-[#525866] hover:text-[#141619]'
-                              }`}
-                            >
-                              FY{fy}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 {/* Overall Report Grade */}
@@ -494,18 +465,12 @@ export default function App() {
               <div className="px-6 py-3 bg-[#FAFAF8] border-b border-[#E5E5E0] flex flex-wrap items-center justify-between gap-4 text-xs text-[#525866]">
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="font-semibold text-[#334155]">[ &nbsp; ]</span>
-                    <span className="font-sans">
-                      {report.benchmarkSource.universeLabel} Typical Range (FY{report.benchmarkSource.fiscalYear})
-                    </span>
+                    <span className="text-[#14532D]">★</span>
+                    <span className="font-sans">Current Candidate ({report.ticker})</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="font-bold text-[#6B21A8]">|</span>
                     <span className="font-sans">Buffett Threshold</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="text-[#14532D]">★</span>
-                    <span className="font-sans">Current Candidate ({report.ticker})</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span
@@ -513,6 +478,12 @@ export default function App() {
                       aria-hidden="true"
                     />
                     <span className="font-sans">Favorable Zone</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="font-semibold text-[#334155]">[ &nbsp; ]</span>
+                    <span className="font-sans">
+                      {report.benchmarkSource.universeLabel} Typical Range (FY{report.benchmarkSource.fiscalYear})
+                    </span>
                   </span>
                 </div>
                 <span className="text-xs text-[#64748B] no-print">

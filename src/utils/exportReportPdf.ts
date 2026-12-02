@@ -310,36 +310,43 @@ export function exportReportPdf(report: CompanyReportCard): void {
   doc.setLineWidth(0.5);
   doc.rect(MARGIN_X, y - 10, CONTENT_W, 20, 'FD');
 
-  doc.setFont('courier', 'bold');
+  let lx = MARGIN_X + 10;
   doc.setFontSize(8);
-  doc.setTextColor(...BRACKET_INK);
-  doc.text('[ ]', MARGIN_X + 8, y + 2.5);
+
+  drawStar(doc, lx + 3, y - 0.3, 3.6, 1.5, GREEN);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...MUTED);
-  doc.text(
-    pdfSafe(`${report.benchmarkSource.universeLabel} Typical (FY${report.benchmarkSource.fiscalYear})`),
-    MARGIN_X + 24,
-    y + 2.5
-  );
+  const candText = pdfSafe(`Candidate (${report.ticker})`);
+  doc.text(candText, lx + 11, y + 2.5);
+  lx += 11 + doc.getTextWidth(candText) + 14;
 
   doc.setFont('courier', 'bold');
   doc.setTextColor(...PURPLE);
-  doc.text('|', MARGIN_X + 132, y + 2.5);
+  doc.text('|', lx, y + 2.5);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...MUTED);
-  doc.text('Buffett Threshold', MARGIN_X + 141, y + 2.5);
-
-  drawStar(doc, MARGIN_X + 234, y - 0.3, 3.6, 1.5, GREEN);
-  doc.setFont('helvetica', 'normal');
-  doc.setTextColor(...MUTED);
-  doc.text(`Candidate (${report.ticker})`, MARGIN_X + 243, y + 2.5);
+  doc.text('Buffett Threshold', lx + 8, y + 2.5);
+  lx += 8 + doc.getTextWidth('Buffett Threshold') + 14;
 
   doc.setFillColor(...GREEN_TINT);
   doc.setDrawColor(...GREEN);
   doc.setLineWidth(0.4);
-  doc.rect(MARGIN_X + 332, y - 3.2, 11, 6, 'FD');
+  doc.rect(lx, y - 3.2, 11, 6, 'FD');
   doc.setTextColor(...MUTED);
-  doc.text('Favorable Zone   |   5-Year Stacked (Newest Top)', MARGIN_X + 347, y + 2.5);
+  doc.text('Favorable Zone', lx + 15, y + 2.5);
+  lx += 15 + doc.getTextWidth('Favorable Zone') + 14;
+
+  doc.setFont('courier', 'bold');
+  doc.setTextColor(...BRACKET_INK);
+  doc.text('[ ]', lx, y + 2.5);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(...MUTED);
+  const typicalText = pdfSafe(
+    `${report.benchmarkSource.universeLabel} Typical (FY${report.benchmarkSource.fiscalYear})`
+  );
+  doc.text(typicalText, lx + 16, y + 2.5);
+
+  doc.text('5-Year Stacked (Newest Top)', PAGE_W - MARGIN_X - 8, y + 2.5, { align: 'right' });
 
   y += 22;
 

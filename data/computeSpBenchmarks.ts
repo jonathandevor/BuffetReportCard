@@ -716,10 +716,12 @@ async function main() {
       }
 
       try {
-        const report = await generateCompanyReportCard(ticker, fy, {
+        const report = await generateCompanyReportCard(ticker, {
+          fiscalYearOverride: fy,
           skipBenchmarkFileLookup: true,
         });
         primedTickers.add(ticker);
+        const availableFys = report.incomeStatements.map((s) => s.fiscalYear);
 
         if (report.sectorNote) {
           console.log(`  [${i + 1}/${options.tickers.length}] ${report.ticker}: EXCLUDED (Financial sector)`);
@@ -729,7 +731,7 @@ async function main() {
             companyName: report.companyName,
             cik: report.cik,
             selectedFiscalYear: report.selectedFiscalYear,
-            availableFiscalYears: report.availableFiscalYears,
+            availableFiscalYears: availableFys,
             filingPeriodEnd: report.filingPeriodEnd,
             filingDate: report.filingDate,
             filingForm: report.filingForm,
@@ -739,7 +741,7 @@ async function main() {
         }
 
         if (report.selectedFiscalYear !== fy) {
-          const msg = `FY${fy} 10-K not available (available FYs: ${report.availableFiscalYears.join(', ')})`;
+          const msg = `FY${fy} 10-K not available (available FYs: ${availableFys.join(', ')})`;
           console.log(`  [${i + 1}/${options.tickers.length}] ${report.ticker}: EXCLUDED (${msg})`);
           constituents.push({
             ticker: report.ticker,
@@ -747,7 +749,7 @@ async function main() {
             companyName: report.companyName,
             cik: report.cik,
             selectedFiscalYear: report.selectedFiscalYear,
-            availableFiscalYears: report.availableFiscalYears,
+            availableFiscalYears: availableFys,
             filingPeriodEnd: report.filingPeriodEnd,
             filingDate: report.filingDate,
             filingForm: report.filingForm,
@@ -765,7 +767,7 @@ async function main() {
           companyName: report.companyName,
           cik: report.cik,
           selectedFiscalYear: report.selectedFiscalYear,
-          availableFiscalYears: report.availableFiscalYears,
+          availableFiscalYears: availableFys,
           filingPeriodEnd: report.filingPeriodEnd,
           filingDate: report.filingDate,
           filingForm: report.filingForm,

@@ -1507,8 +1507,7 @@ function computeSummary(benchmarks: BenchmarkEvaluation[]): CompanyReportCard['s
 
 export async function generateCompanyReportCard(
   rawTicker: string,
-  requestedFiscalYear?: number,
-  options?: { skipBenchmarkFileLookup?: boolean }
+  options?: { fiscalYearOverride?: number; skipBenchmarkFileLookup?: boolean }
 ): Promise<CompanyReportCard> {
   const ticker = rawTicker.trim().toUpperCase();
   if (!/^[A-Z0-9.-]{1,10}$/.test(ticker)) {
@@ -1537,14 +1536,11 @@ export async function generateCompanyReportCard(
     );
   }
 
-  const availableFiscalYears = statements.slice(0, 5).map((s) => s.fiscalYear);
-  const selectedFiscalYear =
-    requestedFiscalYear && availableFiscalYears.includes(requestedFiscalYear)
-      ? requestedFiscalYear
-      : availableFiscalYears[0];
-
   const selectedStatement =
-    statements.find((s) => s.fiscalYear === selectedFiscalYear) || statements[0];
+    (options?.fiscalYearOverride
+      ? statements.find((s) => s.fiscalYear === options.fiscalYearOverride)
+      : undefined) || statements[0];
+  const selectedFiscalYear = selectedStatement.fiscalYear;
 
   const spDataset = options?.skipBenchmarkFileLookup
     ? createEmptyBenchmarkDataset(selectedFiscalYear)
@@ -1567,7 +1563,6 @@ export async function generateCompanyReportCard(
     companyName: companyFacts.entityName || match.name,
     cik: match.cik,
     selectedFiscalYear,
-    availableFiscalYears,
     filingPeriodEnd: selectedStatement.periodEnd,
     filingDate: selectedStatement.filedDate,
     filingForm: selectedStatement.form,

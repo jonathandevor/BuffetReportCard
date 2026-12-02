@@ -43,15 +43,7 @@ async function startServer() {
         return;
       }
 
-      let requestedFy: number | undefined;
-      if (typeof req.query.fy === 'string' && /^\d{4}$/.test(req.query.fy)) {
-        const parsedFy = parseInt(req.query.fy, 10);
-        if (parsedFy >= 2012 && parsedFy <= 2030) {
-          requestedFy = parsedFy;
-        }
-      }
-
-      const report = await generateCompanyReportCard(ticker, requestedFy);
+      const report = await generateCompanyReportCard(ticker);
       res.json(report);
     } catch (error) {
       const message =
