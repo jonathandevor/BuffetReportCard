@@ -496,7 +496,7 @@ export default function App() {
                     </span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="font-bold text-[#14532D]">|</span>
+                    <span className="font-bold text-[#6B21A8]">|</span>
                     <span className="font-sans">Buffett Threshold</span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">

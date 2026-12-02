@@ -118,7 +118,7 @@ export const VerificationModal: React.FC<VerificationModalProps> = ({
                   {report.benchmarkSource.universeLabel} IQR (25th–75th pct)
                 </span>
                 <span>
-                  <span className="font-mono font-bold text-[#14532D]">|</span> Buffett Threshold
+                  <span className="font-mono font-bold text-[#6B21A8]">|</span> Buffett Threshold
                 </span>
                 <span>
                   <span className="font-mono text-[#14532D]">★</span> {report.ticker} Score

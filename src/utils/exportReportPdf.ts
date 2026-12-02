@@ -22,6 +22,7 @@ const SUBTLE: RGB = [120, 113, 108];
 const BORDER: RGB = [220, 220, 213];
 const SOFT_BG: RGB = [250, 250, 248];
 const GREEN: RGB = [20, 83, 45];
+const PURPLE: RGB = [107, 33, 168];
 const GREEN_TINT: RGB = [232, 244, 236];
 const RANGE_TINT: RGB = [236, 239, 243];
 const AMBER: RGB = [180, 83, 9];
@@ -170,28 +171,66 @@ function drawAxisTrack(
   doc.line(spHighX, axisY - bHalfH, spHighX, axisY + bHalfH);
   doc.line(spHighX, axisY + bHalfH, spHighX - bArm, axisY + bHalfH);
 
-  // 5. Vertical pipe | for Buffett threshold
-  doc.setDrawColor(...GREEN);
-  doc.setLineWidth(1.4);
-  doc.line(thresholdX, axisY - 5.4, thresholdX, axisY + 5.4);
+  // 5. Vertical pipe(s) | for Buffett threshold(s) + compliance direction arrow
+  const isTargetBand =
+    benchmark.direction === 'target_band' && Boolean(benchmark.buffettTargetBand);
+  const thresholds: Array<{ x: number; dirSign: 1 | -1 }> = isTargetBand
+    ? [
+        { x: xOf(benchmark.buffettTargetBand![0]), dirSign: 1 },
+        { x: xOf(benchmark.buffettTargetBand![1]), dirSign: -1 },
+      ]
+    : [
+        {
+          x: thresholdX,
+          dirSign: benchmark.direction === 'higher_is_better' ? 1 : -1,
+        },
+      ];
 
-  // 6. Candidate star ★
+  doc.setDrawColor(...PURPLE);
+  doc.setFillColor(...PURPLE);
+  for (const t of thresholds) {
+    doc.setLineWidth(1.4);
+    doc.line(t.x, axisY - 5.4, t.x, axisY + 5.4);
+
+    // Small horizontal arrow from center of pipe pointing toward complying zone
+    const arrowLen = 7.5;
+    const headLen = 2.8;
+    const headHalfW = 1.8;
+    const tipX = t.x + t.dirSign * arrowLen;
+    const headBaseX = tipX - t.dirSign * headLen;
+    doc.setLineWidth(1.0);
+    doc.line(t.x, axisY, headBaseX, axisY);
+    doc.triangle(
+      tipX,
+      axisY,
+      headBaseX,
+      axisY - headHalfW,
+      headBaseX,
+      axisY + headHalfW,
+      'F'
+    );
+  }
+
+  // 6. Candidate star ★ (75% opacity)
   const hasValue = value !== null && Number.isFinite(value);
   if (hasValue) {
     const starX = xOf(value!);
     const fill = statusRgb(status);
-    drawStar(doc, starX, axisY, 3.8, 1.65, fill);
+    doc.saveGraphicsState();
+    doc.setGState(doc.GState({ opacity: 0.75 }));
+    drawStar(doc, starX, axisY, 4.65, 2.02, fill);
+    doc.restoreGraphicsState();
 
     if (value! > domainMax) {
       doc.setFont('courier', 'bold');
       doc.setFontSize(7.5);
       doc.setTextColor(...fill);
-      doc.text('>', trackX + trackW + 2.5, axisY + 2.3);
+      doc.text('>', trackX + trackW + 3, axisY + 2.3);
     } else if (value! < domainMin) {
       doc.setFont('courier', 'bold');
       doc.setFontSize(7.5);
       doc.setTextColor(...fill);
-      doc.text('<', trackX - 5.5, axisY + 2.3);
+      doc.text('<', trackX - 6, axisY + 2.3);
     }
   }
 }
@@ -312,7 +351,7 @@ export function exportReportPdf(report: CompanyReportCard): void {
   );
 
   doc.setFont('courier', 'bold');
-  doc.setTextColor(...GREEN);
+  doc.setTextColor(...PURPLE);
   doc.text('|', MARGIN_X + 132, y + 2.5);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...MUTED);
@@ -365,7 +404,7 @@ export function exportReportPdf(report: CompanyReportCard): void {
   for (const b of report.benchmarks) {
     const stackedHistory = b.history.slice(-5).reverse();
     const rowCount = Math.max(1, stackedHistory.length);
-    const rowStep = 14;
+    const rowStep = 15.5;
     const stackBlockH = 12 + rowCount * rowStep + 14;
     const summaryLines = doc.splitTextToSize(pdfSafe(b.summaryNote), 146) as string[];
     const leftBlockH = 16 + summaryLines.length * 9.5 + 8;
@@ -403,23 +442,31 @@ export function exportReportPdf(report: CompanyReportCard): void {
     doc.setTextColor(...GREEN);
     doc.text(pdfSafe(b.buffettThresholdLabel), MARGIN_X + 250, blockMidY, { align: 'center' });
 
-    // Column 4: S&P 500 Typical
+    // Column 4: S&P Typical
     doc.setFont('courier', 'normal');
     doc.setFontSize(9.5);
     doc.setTextColor(...BRACKET_INK);
     doc.text(pdfSafe(b.sp500RangeLabel), MARGIN_X + 292, blockMidY);
 
-    // Top threshold caption above the vertical pipe
+    // Top threshold caption(s) above the vertical pipe(s)
     const [domainMin, domainMax] = b.axisDomain;
     const domainSpan = domainMax - domainMin || 1;
-    const thresholdX = TRACK_X + clamp((b.buffettThreshold - domainMin) / domainSpan, 0, 1) * TRACK_W;
     const midVal = Math.round((domainMin + domainMax) / 2);
     const midX = TRACK_X + clamp((midVal - domainMin) / domainSpan, 0, 1) * TRACK_W;
 
     doc.setFont('courier', 'bold');
     doc.setFontSize(7.5);
-    doc.setTextColor(...GREEN);
-    doc.text(`${b.buffettThreshold}%`, thresholdX, blockTopY + 8, { align: 'center' });
+    doc.setTextColor(...PURPLE);
+    if (b.direction === 'target_band' && b.buffettTargetBand) {
+      for (const boundVal of b.buffettTargetBand) {
+        const boundX = TRACK_X + clamp((boundVal - domainMin) / domainSpan, 0, 1) * TRACK_W;
+        doc.text(`${boundVal}%`, boundX, blockTopY + 8, { align: 'center' });
+      }
+    } else {
+      const thresholdX =
+        TRACK_X + clamp((b.buffettThreshold - domainMin) / domainSpan, 0, 1) * TRACK_W;
+      doc.text(`${b.buffettThreshold}%`, thresholdX, blockTopY + 8, { align: 'center' });
+    }
 
     // Column 2 (Score per year) & Column 5 (5-Year Stacked Diagnostic Tracks)
     const firstTrackY = blockTopY + 17;
