@@ -20,6 +20,7 @@ import {
 import { VerificationModal } from './components/VerificationModal';
 import { IncomeStatementTable } from './components/IncomeStatementTable';
 import { MethodologySection } from './components/MethodologySection';
+import { exportReportPdf } from './utils/exportReportPdf';
 
 const QUICK_TICKERS: Array<{ ticker: string; label: string }> = [
   { ticker: 'AAPL', label: 'Apple' },
@@ -46,6 +47,19 @@ export default function App() {
 
   const [selectedBenchmark, setSelectedBenchmark] = useState<BenchmarkEvaluation | null>(null);
   const [expandedRules, setExpandedRules] = useState<Set<BenchmarkRuleId>>(() => new Set());
+  const [exportingPdf, setExportingPdf] = useState(false);
+
+  const handleExportPdf = useCallback(() => {
+    if (!report || exportingPdf) return;
+    setExportingPdf(true);
+    window.setTimeout(() => {
+      try {
+        exportReportPdf(report);
+      } finally {
+        setExportingPdf(false);
+      }
+    }, 30);
+  }, [report, exportingPdf]);
 
   const toggleExpandedRule = useCallback((ruleId: BenchmarkRuleId) => {
     setExpandedRules((prev) => {
@@ -231,11 +245,16 @@ export default function App() {
           <div className="flex items-center shrink-0">
             <button
               type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#141619] hover:bg-[#272B30] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
+              onClick={handleExportPdf}
+              disabled={!report || loading || exportingPdf}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#141619] hover:bg-[#272B30] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1D4ED8]"
             >
-              <Printer className="w-3.5 h-3.5" />
-              Print Report
+              {exportingPdf ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Printer className="w-3.5 h-3.5" />
+              )}
+              {exportingPdf ? 'Building PDF...' : 'Print Report'}
             </button>
           </div>
         </div>
