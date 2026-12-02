@@ -2,40 +2,43 @@
  * Reusable SEC EDGAR S&P Benchmark Percentile Calculator
  *
  * Uses the application's own SEC XBRL parser (`generateCompanyReportCard`) to
- * download official Form 10-K filings for a list of non-financial S&P
- * constituents across one or more fiscal years (default: 2022–2026 inclusive).
+ * download official Form 10-K filings for non-financial S&P constituents across
+ * one or more fiscal years (default: S&P 500 across FY2022–FY2026 inclusive).
  *
  * For each fiscal year, writes two human-readable text files into `--out-dir`:
  *   1. `<universe>_fy<year>_benchmarks.txt`       — True 25th–75th percentiles, medians, and included values
- *   2. `<universe>_fy<year>_outliers_errors.txt`  — Log of all constituent errors, FY mismatches, N/A values,
- *                                                   sanity-bound exclusions, and Tukey 1.5xIQR outliers
+ *   2. `<universe>_fy<year>_outliers_errors.txt`  — Log of all constituent exclusions/errors, FY mismatches,
+ *                                                   N/A values, sanity-bound exclusions, and Tukey 1.5xIQR outliers
  *
  * Usage examples:
  *   npx tsx data/computeSpBenchmarks.ts
+ *   npx tsx data/computeSpBenchmarks.ts --years=2022-2026 --universe=sp500
  *   npx tsx data/computeSpBenchmarks.ts --years=2022-2026 --universe=sp10
  *   npx tsx data/computeSpBenchmarks.ts --fy=2025 --tickers=AAPL,MSFT,GOOGL,AMZN
- *   npx tsx data/computeSpBenchmarks.ts --years=2022-2026 --tickers-file=data/sp500_non_financial.txt
+ *   npx tsx data/computeSpBenchmarks.ts --refresh-constituents
  */
 
 import fs from 'fs';
 import path from 'path';
-import { generateCompanyReportCard } from '../server/secEdgar.ts';
-import type { BenchmarkRuleId, CompanyReportCard } from '../src/types/financials.ts';
+import { generateCompanyReportCard, loadTickerDirectory } from '../server/secEdgar.ts';
+import type { BenchmarkRuleId, BenchmarkStatus } from '../src/types/financials.ts';
 
-// Top 10 non-financial S&P 500 constituents by index weight (single share class
-// per issuer; Financials such as BRK-B and JPM excluded because banks/insurers
-// do not report standard COGS/Gross Profit lines).
+const SP500_CSV_URL =
+  'https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv';
+const DEFAULT_SP500_CSV_PATH = path.resolve('data/sp500_constituents.csv');
+
+// Top 10 non-financial S&P 500 constituents by index weight (kept for --universe=sp10)
 const SP10_NON_FINANCIAL_TICKERS: readonly string[] = [
-  'NVDA', // NVIDIA Corp. (Information Technology)
-  'AAPL', // Apple Inc. (Information Technology)
-  'MSFT', // Microsoft Corp. (Information Technology)
-  'AMZN', // Amazon.com Inc. (Consumer Discretionary)
-  'GOOGL', // Alphabet Inc. (Communication Services)
-  'META', // Meta Platforms Inc. (Communication Services)
-  'AVGO', // Broadcom Inc. (Information Technology)
-  'TSLA', // Tesla Inc. (Consumer Discretionary)
-  'LLY', // Eli Lilly and Co. (Health Care)
-  'WMT', // Walmart Inc. (Consumer Staples)
+  'NVDA',
+  'AAPL',
+  'MSFT',
+  'AMZN',
+  'GOOGL',
+  'META',
+  'AVGO',
+  'TSLA',
+  'LLY',
+  'WMT',
 ];
 
 const DEFAULT_YEARS: readonly number[] = [2022, 2023, 2024, 2025, 2026];
@@ -127,6 +130,13 @@ const RULE_SPECS: readonly RuleSanitySpec[] = [
   },
 ];
 
+interface BenchmarkSnapshot {
+  id: BenchmarkRuleId;
+  status: BenchmarkStatus;
+  value: number | null;
+  summaryNote: string;
+}
+
 interface Observation {
   ticker: string;
   companyName: string;
@@ -144,7 +154,7 @@ interface ExcludedObservation {
 
 interface ConstituentResult {
   ticker: string;
-  status: 'ok' | 'error' | 'fy_mismatch' | 'financial_sector';
+  status: 'ok' | 'error' | 'fy_mismatch' | 'financial_sector' | 'duplicate_share_class';
   companyName: string;
   cik: string;
   selectedFiscalYear: number | null;
@@ -153,7 +163,15 @@ interface ConstituentResult {
   filingDate: string;
   filingForm: string;
   message?: string;
-  report?: CompanyReportCard;
+  benchmarks?: BenchmarkSnapshot[];
+}
+
+interface PreExcludedConstituent {
+  ticker: string;
+  companyName: string;
+  cik: string;
+  status: 'financial_sector' | 'duplicate_share_class';
+  message: string;
 }
 
 interface RuleSummary {
@@ -176,8 +194,124 @@ interface CliOptions {
   years: number[];
   universeName: string;
   tickers: string[];
+  preExcluded: PreExcludedConstituent[];
+  totalIndexRows: number;
   outDir: string;
   delayMs: number;
+  concurrency: number;
+}
+
+function parseCsvLine(line: string): string[] {
+  const cols: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      cols.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  cols.push(current.trim());
+  return cols;
+}
+
+async function loadSp500Constituents(refresh: boolean): Promise<{
+  tickers: string[];
+  preExcluded: PreExcludedConstituent[];
+  totalIndexRows: number;
+}> {
+  let csvText: string | null = null;
+
+  if (!refresh && fs.existsSync(DEFAULT_SP500_CSV_PATH)) {
+    csvText = fs.readFileSync(DEFAULT_SP500_CSV_PATH, 'utf8');
+  } else {
+    console.log(`Downloading S&P 500 constituent list from ${SP500_CSV_URL}...`);
+    const res = await fetch(SP500_CSV_URL, {
+      headers: {
+        'User-Agent': 'BuffettReportCard/1.0 (financial-analysis@buffettreportcard.app)',
+      },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) {
+      if (fs.existsSync(DEFAULT_SP500_CSV_PATH)) {
+        console.warn(`Download failed (HTTP ${res.status}); falling back to cached ${DEFAULT_SP500_CSV_PATH}.`);
+        csvText = fs.readFileSync(DEFAULT_SP500_CSV_PATH, 'utf8');
+      } else {
+        throw new Error(`Failed to download S&P 500 constituents CSV: HTTP ${res.status}`);
+      }
+    } else {
+      csvText = await res.text();
+      fs.mkdirSync(path.dirname(DEFAULT_SP500_CSV_PATH), { recursive: true });
+      fs.writeFileSync(DEFAULT_SP500_CSV_PATH, csvText, 'utf8');
+    }
+  }
+
+  const lines = csvText
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length < 2) {
+    throw new Error('S&P 500 constituents CSV is empty or malformed.');
+  }
+
+  const tickers: string[] = [];
+  const preExcluded: PreExcludedConstituent[] = [];
+  const seenCiks = new Map<string, string>();
+  let totalIndexRows = 0;
+
+  for (let i = 1; i < lines.length; i++) {
+    const cols = parseCsvLine(lines[i]);
+    if (cols.length < 3) continue;
+    const symbol = cols[0].toUpperCase();
+    const security = cols[1] || symbol;
+    const gicsSector = cols[2] || '';
+    const rawCik = (cols[6] || '').replace(/\D/g, '');
+    const paddedCik = rawCik ? rawCik.padStart(10, '0') : 'N/A';
+
+    if (!symbol) continue;
+    totalIndexRows++;
+
+    if (gicsSector.toLowerCase() === 'financials') {
+      preExcluded.push({
+        ticker: symbol,
+        companyName: security,
+        cik: paddedCik,
+        status: 'financial_sector',
+        message: 'Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.',
+      });
+      continue;
+    }
+
+    if (rawCik && seenCiks.has(paddedCik)) {
+      const primaryTicker = seenCiks.get(paddedCik)!;
+      preExcluded.push({
+        ticker: symbol,
+        companyName: security,
+        cik: paddedCik,
+        status: 'duplicate_share_class',
+        message: `Excluded: duplicate share class for CIK ${paddedCik} (already counted via ${primaryTicker}).`,
+      });
+      continue;
+    }
+
+    if (rawCik) {
+      seenCiks.set(paddedCik, symbol);
+    }
+    tickers.push(symbol);
+  }
+
+  return { tickers, preExcluded, totalIndexRows };
 }
 
 function parseYearsSpec(spec: string): number[] {
@@ -212,13 +346,15 @@ function parseYearsSpec(spec: string): number[] {
   return uniqueSorted;
 }
 
-function parseCliArgs(argv: string[]): CliOptions {
+async function parseCliArgs(argv: string[]): Promise<CliOptions> {
   let years: number[] = [...DEFAULT_YEARS];
-  let universe = 'sp10';
+  let universe = 'sp500';
   let tickersArg: string | null = null;
   let tickersFileArg: string | null = null;
   let outDir = 'data';
-  let delayMs = 250;
+  let delayMs = 150;
+  let concurrency = 3;
+  let refreshConstituents = false;
 
   for (const arg of argv) {
     if (arg.startsWith('--years=')) {
@@ -238,17 +374,26 @@ function parseCliArgs(argv: string[]): CliOptions {
       if (Number.isInteger(parsed) && parsed >= 0) {
         delayMs = parsed;
       }
+    } else if (arg.startsWith('--concurrency=')) {
+      const parsed = parseInt(arg.slice('--concurrency='.length), 10);
+      if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 8) {
+        concurrency = parsed;
+      }
+    } else if (arg === '--refresh-constituents') {
+      refreshConstituents = true;
     } else if (arg === '--help' || arg === '-h') {
       console.log(
         [
           'Usage: npx tsx data/computeSpBenchmarks.ts [options]',
           '  --years=2022-2026       Fiscal year range or comma list (default: 2022-2026)',
           '  --fy=<year>             Single fiscal year shorthand (e.g. --fy=2025)',
-          '  --universe=sp10         Built-in constituent universe (default: sp10)',
+          '  --universe=sp500        Built-in constituent universe: sp500 (default) or sp10',
           '  --tickers=AAPL,MSFT     Comma-separated tickers override',
           '  --tickers-file=<path>   Newline/comma-separated tickers file (ignores # comments)',
           '  --out-dir=<dir>         Output directory for all text files (default: data)',
-          '  --delay-ms=<ms>         Delay between initial SEC EDGAR requests in ms (default: 250)',
+          '  --delay-ms=<ms>         Minimum spacing between SEC EDGAR requests in ms (default: 150)',
+          '  --concurrency=<1-8>     Concurrent SEC worker count (default: 3)',
+          '  --refresh-constituents  Re-download data/sp500_constituents.csv before scanning',
         ].join('\n')
       );
       process.exit(0);
@@ -257,6 +402,8 @@ function parseCliArgs(argv: string[]): CliOptions {
 
   let tickers: string[];
   let universeName: string;
+  let preExcluded: PreExcludedConstituent[] = [];
+  let totalIndexRows = 0;
 
   if (tickersFileArg) {
     const raw = fs.readFileSync(path.resolve(tickersFileArg), 'utf8');
@@ -267,18 +414,27 @@ function parseCliArgs(argv: string[]): CliOptions {
       .map((t) => t.trim().toUpperCase())
       .filter(Boolean);
     universeName = path.basename(tickersFileArg, path.extname(tickersFileArg));
+    totalIndexRows = tickers.length;
   } else if (tickersArg) {
     tickers = tickersArg
       .split(',')
       .map((t) => t.trim().toUpperCase())
       .filter(Boolean);
     universeName = `custom_${tickers.length}`;
+    totalIndexRows = tickers.length;
+  } else if (universe === 'sp500') {
+    const loaded = await loadSp500Constituents(refreshConstituents);
+    tickers = loaded.tickers;
+    preExcluded = loaded.preExcluded;
+    totalIndexRows = loaded.totalIndexRows;
+    universeName = 'sp500';
   } else if (universe === 'sp10') {
     tickers = [...SP10_NON_FINANCIAL_TICKERS];
     universeName = 'sp10';
+    totalIndexRows = tickers.length;
   } else {
     throw new Error(
-      `Unknown --universe="${universe}". Use --universe=sp10, --tickers=..., or --tickers-file=...`
+      `Unknown --universe="${universe}". Use --universe=sp500, --universe=sp10, --tickers=..., or --tickers-file=...`
     );
   }
 
@@ -291,8 +447,11 @@ function parseCliArgs(argv: string[]): CliOptions {
     years,
     universeName,
     tickers: uniqueTickers,
+    preExcluded,
+    totalIndexRows,
     outDir,
     delayMs,
+    concurrency,
   };
 }
 
@@ -339,14 +498,32 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function wrapCommaList(items: string[], indent: string, maxLen = 96): string[] {
+  if (items.length === 0) return [`${indent}None`];
+  const lines: string[] = [];
+  let current = indent;
+  for (let i = 0; i < items.length; i++) {
+    const token = i < items.length - 1 ? `${items[i]}, ` : items[i];
+    if (current.length > indent.length && current.length + token.length > maxLen) {
+      lines.push(current.trimEnd());
+      current = indent + token;
+    } else {
+      current += token;
+    }
+  }
+  if (current.trim().length > 0) {
+    lines.push(current.trimEnd());
+  }
+  return lines;
+}
+
 function evaluateRuleSummaries(validConstituents: ConstituentResult[]): RuleSummary[] {
   return RULE_SPECS.map((spec) => {
     const saneObservations: Observation[] = [];
     const excluded: ExcludedObservation[] = [];
 
     for (const c of validConstituents) {
-      const report = c.report!;
-      const bench = report.benchmarks.find((b) => b.id === spec.id);
+      const bench = c.benchmarks?.find((b) => b.id === spec.id);
 
       if (
         !bench ||
@@ -444,11 +621,21 @@ function buildBenchmarksText(
   ruleSummaries: RuleSummary[],
   logFileName: string
 ): string {
-  const validConstituents = constituents.filter((c) => c.status === 'ok');
-  const excludedConstituents = constituents.filter((c) => c.status !== 'ok');
+  const validConstituents = constituents
+    .filter((c) => c.status === 'ok')
+    .sort((a, b) => a.ticker.localeCompare(b.ticker));
+  const nonFinExcludedCount = constituents.filter(
+    (c) =>
+      c.status !== 'ok' &&
+      c.status !== 'financial_sector' &&
+      c.status !== 'duplicate_share_class'
+  ).length;
+  const finAndDupCount = constituents.filter(
+    (c) => c.status === 'financial_sector' || c.status === 'duplicate_share_class'
+  ).length;
 
-  const divider = '='.repeat(96);
-  const subDivider = '-'.repeat(96);
+  const divider = '='.repeat(100);
+  const subDivider = '-'.repeat(100);
   const lines: string[] = [];
 
   lines.push(divider);
@@ -460,9 +647,8 @@ function buildBenchmarksText(
   lines.push(`Data Source        : Official U.S. SEC EDGAR XBRL Company Facts (Form 10-K via server/secEdgar.ts)`);
   lines.push(`Target Fiscal Year : FY${fy}`);
   lines.push(
-    `Constituents       : ${validConstituents.length} of ${options.tickers.length} loaded cleanly (${excludedConstituents.length} excluded/errored)`
+    `Constituents       : ${validConstituents.length} of ${options.tickers.length} non-financial issuers loaded cleanly (${nonFinExcludedCount} unavailable/errored; ${finAndDupCount} financials/duplicate share classes excluded from ${options.totalIndexRows} index rows)`
   );
-  lines.push(`Tickers Requested  : ${options.tickers.join(', ')}`);
   lines.push(
     `Percentile Method  : Linear interpolation (R-7 / Excel PERCENTILE.INC) for 25th (Q1), 50th (Median), 75th (Q3)`
   );
@@ -475,7 +661,7 @@ function buildBenchmarksText(
   lines.push('1. SUMMARY TABLE — TRUE 25TH–75TH PERCENTILE (INTERQUARTILE) RANGES');
   lines.push(subDivider);
   lines.push(
-    `${padRight('#', 3)} ${padRight('Benchmark Rule', 30)} ${padLeft('n', 3)} ${padLeft('Excl', 4)}   ${padRight('25th–75th Pct (IQR)', 21)} ${padLeft('Median', 8)}   ${padRight('Clean Min–Max', 17)} ${padRight('Buffett Rule', 12)}`
+    `${padRight('#', 3)} ${padRight('Benchmark Rule', 30)} ${padLeft('n', 4)} ${padLeft('Excl', 4)}   ${padRight('25th–75th Pct (IQR)', 21)} ${padLeft('Median', 8)}   ${padRight('Clean Min–Max', 18)} ${padRight('Buffett Rule', 12)}`
   );
   lines.push(subDivider);
 
@@ -490,13 +676,13 @@ function buildBenchmarksText(
         ? `${fmtPct(r.min, signed)} – ${fmtPct(r.max, signed)}`
         : 'N/A';
     lines.push(
-      `${padRight(String(r.spec.ruleNumber).padStart(2, '0'), 3)} ${padRight(r.spec.name, 30)} ${padLeft(String(r.included.length), 3)} ${padLeft(String(r.excluded.length), 4)}   ${padRight(iqrRange, 21)} ${padLeft(fmtPct(r.median, signed), 8)}   ${padRight(minMax, 17)} ${padRight(r.spec.buffettThresholdLabel, 12)}`
+      `${padRight(String(r.spec.ruleNumber).padStart(2, '0'), 3)} ${padRight(r.spec.name, 30)} ${padLeft(String(r.included.length), 4)} ${padLeft(String(r.excluded.length), 4)}   ${padRight(iqrRange, 21)} ${padLeft(fmtPct(r.median, signed), 8)}   ${padRight(minMax, 18)} ${padRight(r.spec.buffettThresholdLabel, 12)}`
     );
   }
   lines.push(subDivider);
   lines.push('');
 
-  lines.push('2. INCLUDED CONSTITUENTS (SEC EDGAR FORM 10-K FILINGS)');
+  lines.push(`2. INCLUDED CONSTITUENTS (${validConstituents.length} SEC EDGAR FORM 10-K FILINGS)`);
   lines.push(subDivider);
   lines.push(
     `${padRight('Ticker', 8)} ${padRight('CIK', 12)} ${padRight('Form', 6)} ${padRight('Period End', 12)} ${padRight('Filed', 12)} Company Name`
@@ -531,12 +717,11 @@ function buildBenchmarksText(
     }
 
     if (r.included.length > 0) {
-      const sortedStr = r.included
-        .map((o) => `${o.ticker}: ${fmtPct(o.value, signed)}`)
-        .join(', ');
-      lines.push(`  Included (asc): ${sortedStr}`);
+      lines.push('  Included (asc):');
+      const entries = r.included.map((o) => `${o.ticker}: ${fmtPct(o.value, signed)}`);
+      lines.push(...wrapCommaList(entries, '    ', 100));
     } else {
-      lines.push(`  Included (asc): None`);
+      lines.push('  Included (asc): None');
     }
 
     lines.push(
@@ -560,10 +745,13 @@ function buildOutliersErrorsLogText(
   constituents: ConstituentResult[],
   ruleSummaries: RuleSummary[]
 ): string {
-  const failedConstituents = constituents.filter((c) => c.status !== 'ok');
+  const failedConstituents = constituents
+    .filter((c) => c.status !== 'ok')
+    .sort((a, b) => a.status.localeCompare(b.status) || a.ticker.localeCompare(b.ticker));
   const fetchErrors = failedConstituents.filter((c) => c.status === 'error');
   const fyMismatches = failedConstituents.filter((c) => c.status === 'fy_mismatch');
   const financialExclusions = failedConstituents.filter((c) => c.status === 'financial_sector');
+  const dupExclusions = failedConstituents.filter((c) => c.status === 'duplicate_share_class');
 
   let totalNotApplicable = 0;
   let totalSanityBound = 0;
@@ -577,20 +765,24 @@ function buildOutliersErrorsLogText(
   }
   const totalRuleExclusions = totalNotApplicable + totalSanityBound + totalTukeyOutliers;
 
-  const divider = '='.repeat(96);
-  const subDivider = '-'.repeat(96);
+  const divider = '='.repeat(100);
+  const subDivider = '-'.repeat(100);
   const lines: string[] = [];
 
   lines.push(divider);
-  lines.push(
-    `OUTLIERS & ERRORS LOG — ${options.universeName.toUpperCase()} (FY${fy})`
-  );
+  lines.push(`OUTLIERS & ERRORS LOG — ${options.universeName.toUpperCase()} (FY${fy})`);
   lines.push(divider);
   lines.push(`Generated At             : ${generatedAt}`);
   lines.push(`Target Fiscal Year       : FY${fy}`);
-  lines.push(`Tickers Scanned          : ${options.tickers.length} (${options.tickers.join(', ')})`);
-  lines.push(`Constituent Exclusions   : ${failedConstituents.length} total (Fetch/Parse Errors: ${fetchErrors.length}, FY${fy} Not Available: ${fyMismatches.length}, Financial Sector: ${financialExclusions.length})`);
-  lines.push(`Benchmark Exclusions     : ${totalRuleExclusions} total (Tukey Outliers: ${totalTukeyOutliers}, Sanity Bounds: ${totalSanityBound}, N/A or Missing: ${totalNotApplicable})`);
+  lines.push(
+    `Index Rows / Scanned     : ${options.totalIndexRows} index rows (${options.tickers.length} unique non-financial issuers queried via SEC EDGAR)`
+  );
+  lines.push(
+    `Constituent Exclusions   : ${failedConstituents.length} total (Fetch/Parse Errors: ${fetchErrors.length}, FY${fy} Not Available: ${fyMismatches.length}, Financial Sector: ${financialExclusions.length}, Duplicate Share Class: ${dupExclusions.length})`
+  );
+  lines.push(
+    `Benchmark Exclusions     : ${totalRuleExclusions} total (Tukey Outliers: ${totalTukeyOutliers}, Sanity Bounds: ${totalSanityBound}, N/A or Missing: ${totalNotApplicable})`
+  );
   lines.push('');
 
   lines.push('1. CONSTITUENT-LEVEL ERRORS & EXCLUSIONS');
@@ -599,7 +791,7 @@ function buildOutliersErrorsLogText(
     lines.push(`None — all ${options.tickers.length} constituents loaded cleanly for FY${fy}.`);
   } else {
     lines.push(
-      `${padRight('Ticker', 8)} ${padRight('Category', 18)} ${padRight('Available FYs', 24)} Details`
+      `${padRight('Ticker', 8)} ${padRight('Category', 22)} ${padRight('Available FYs', 26)} Details`
     );
     lines.push(subDivider);
     for (const c of failedConstituents) {
@@ -608,11 +800,13 @@ function buildOutliersErrorsLogText(
           ? 'FY_NOT_AVAILABLE'
           : c.status === 'financial_sector'
             ? 'FINANCIAL_SECTOR'
-            : 'FETCH_ERROR';
+            : c.status === 'duplicate_share_class'
+              ? 'DUPLICATE_SHARE_CLASS'
+              : 'FETCH_ERROR';
       const availStr =
         c.availableFiscalYears.length > 0 ? c.availableFiscalYears.join(', ') : 'None';
       lines.push(
-        `${padRight(c.ticker, 8)} ${padRight(catLabel, 18)} ${padRight(availStr, 24)} ${c.message || 'Excluded'}`
+        `${padRight(c.ticker, 8)} ${padRight(catLabel, 22)} ${padRight(availStr, 26)} ${c.message || 'Excluded'}`
       );
     }
   }
@@ -624,9 +818,7 @@ function buildOutliersErrorsLogText(
 
   for (const r of ruleSummaries) {
     const signed = r.spec.id === 'eps_growth';
-    lines.push(
-      `\nRule ${String(r.spec.ruleNumber).padStart(2, '0')}: ${r.spec.name}`
-    );
+    lines.push(`\nRule ${String(r.spec.ruleNumber).padStart(2, '0')}: ${r.spec.name}`);
     lines.push(
       `  Sanity Bounds : [${r.spec.minPlausible}%, ${r.spec.maxPlausible}%] — ${r.spec.rationale}`
     );
@@ -664,36 +856,116 @@ function buildOutliersErrorsLogText(
   return lines.join('\n');
 }
 
+/**
+ * Simple global rate-limiter queue so concurrent workers stay well below
+ * SEC EDGAR's 10 requests/second fair-access ceiling.
+ */
+function createRateLimiter(minIntervalMs: number) {
+  let nextSlotMs = 0;
+  return async function acquireSlot(): Promise<void> {
+    if (minIntervalMs <= 0) return;
+    const now = Date.now();
+    const waitMs = Math.max(0, nextSlotMs - now);
+    nextSlotMs = Math.max(now, nextSlotMs) + minIntervalMs;
+    if (waitMs > 0) {
+      await sleep(waitMs);
+    }
+  };
+}
+
+async function fetchReportWithRetry(
+  ticker: string,
+  fy: number,
+  acquireSlot: () => Promise<void>,
+  isFirstFetchForTicker: boolean
+) {
+  const maxAttempts = 3;
+  let lastErr: unknown;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    if (isFirstFetchForTicker || attempt > 1) {
+      await acquireSlot();
+    }
+    try {
+      return await generateCompanyReportCard(ticker, {
+        fiscalYearOverride: fy,
+        skipBenchmarkFileLookup: true,
+      });
+    } catch (err) {
+      lastErr = err;
+      const msg = err instanceof Error ? err.message : String(err);
+      const isTransient =
+        msg.includes('HTTP 429') ||
+        msg.includes('HTTP 500') ||
+        msg.includes('HTTP 502') ||
+        msg.includes('HTTP 503') ||
+        msg.includes('HTTP 504') ||
+        msg.includes('timeout') ||
+        msg.includes('aborted') ||
+        msg.includes('ECONNRESET') ||
+        msg.includes('fetch failed');
+      if (!isTransient || attempt === maxAttempts) {
+        throw err;
+      }
+      await sleep(1000 * attempt * attempt);
+    }
+  }
+  throw lastErr;
+}
+
 async function main() {
-  const options = parseCliArgs(process.argv.slice(2));
+  const options = await parseCliArgs(process.argv.slice(2));
   const generatedAt = new Date().toISOString();
   const resolvedOutDir = path.resolve(options.outDir);
   fs.mkdirSync(resolvedOutDir, { recursive: true });
 
   console.log(
-    `Scanning ${options.universeName.toUpperCase()} (${options.tickers.length} tickers) across fiscal years: ${options.years.join(', ')}...`
+    `Scanning ${options.universeName.toUpperCase()} (${options.tickers.length} unique non-financial issuers from ${options.totalIndexRows} index rows) across fiscal years: ${options.years.join(', ')}...`
+  );
+  console.log(
+    `Rate limiting: concurrency=${options.concurrency}, min spacing=${options.delayMs}ms (~${(1000 / Math.max(1, options.delayMs)).toFixed(1)} req/s max)`
   );
 
-  // Track tickers whose SEC EDGAR facts have already been fetched (secEdgar.ts caches
-  // company facts in memory for 30 min) and remember hard fetch errors so we don't
-  // redundantly re-request failing tickers across every fiscal year.
-  const primedTickers = new Set<string>();
-  const hardFetchErrors = new Map<string, string>();
-  let totalSecRequests = 0;
+  // Preload SEC ticker->CIK directory once before spawning workers
+  await loadTickerDirectory();
 
-  const writtenFiles: string[] = [];
-
+  const resultsByYear = new Map<number, ConstituentResult[]>();
   for (const fy of options.years) {
-    console.log(`\n--- Evaluating FY${fy} ---`);
-    const constituents: ConstituentResult[] = [];
+    resultsByYear.set(
+      fy,
+      options.preExcluded.map((p) => ({
+        ticker: p.ticker,
+        status: p.status,
+        companyName: p.companyName,
+        cik: p.cik,
+        selectedFiscalYear: null,
+        availableFiscalYears: [],
+        filingPeriodEnd: 'N/A',
+        filingDate: 'N/A',
+        filingForm: 'N/A',
+        message: p.message,
+      }))
+    );
+  }
 
-    for (let i = 0; i < options.tickers.length; i++) {
-      const ticker = options.tickers[i];
+  const acquireSlot = createRateLimiter(options.delayMs);
+  let nextIdx = 0;
+  let completedTickers = 0;
+  let errorTickers = 0;
+  const startedAt = Date.now();
 
-      if (hardFetchErrors.has(ticker)) {
-        const message = hardFetchErrors.get(ticker)!;
-        console.log(`  [${i + 1}/${options.tickers.length}] ${ticker}: ERROR (cached) — ${message}`);
-        constituents.push({
+  async function processTicker(ticker: string) {
+    // Evaluate ticker-first across all target fiscal years while this issuer's
+    // SEC Company Facts JSON is hot in secEdgar.ts's in-memory cache (only 1
+    // SEC HTTP request per company across all 5 fiscal years).
+    let hardError: string | null = null;
+
+    for (let yIdx = 0; yIdx < options.years.length; yIdx++) {
+      const fy = options.years[yIdx];
+      const bucket = resultsByYear.get(fy)!;
+
+      if (hardError) {
+        bucket.push({
           ticker,
           status: 'error',
           companyName: 'N/A',
@@ -703,29 +975,17 @@ async function main() {
           filingPeriodEnd: 'N/A',
           filingDate: 'N/A',
           filingForm: 'N/A',
-          message,
+          message: hardError,
         });
         continue;
       }
 
-      if (!primedTickers.has(ticker)) {
-        if (totalSecRequests > 0 && options.delayMs > 0) {
-          await sleep(options.delayMs);
-        }
-        totalSecRequests++;
-      }
-
       try {
-        const report = await generateCompanyReportCard(ticker, {
-          fiscalYearOverride: fy,
-          skipBenchmarkFileLookup: true,
-        });
-        primedTickers.add(ticker);
+        const report = await fetchReportWithRetry(ticker, fy, acquireSlot, yIdx === 0);
         const availableFys = report.incomeStatements.map((s) => s.fiscalYear);
 
         if (report.sectorNote) {
-          console.log(`  [${i + 1}/${options.tickers.length}] ${report.ticker}: EXCLUDED (Financial sector)`);
-          constituents.push({
+          bucket.push({
             ticker: report.ticker,
             status: 'financial_sector',
             companyName: report.companyName,
@@ -735,15 +995,13 @@ async function main() {
             filingPeriodEnd: report.filingPeriodEnd,
             filingDate: report.filingDate,
             filingForm: report.filingForm,
-            message: 'Excluded: financial-sector filer (no standard COGS/Gross Profit).',
+            message: 'Excluded (SEC XBRL): financial-sector filer (no standard COGS/Gross Profit).',
           });
           continue;
         }
 
         if (report.selectedFiscalYear !== fy) {
-          const msg = `FY${fy} 10-K not available (available FYs: ${availableFys.join(', ')})`;
-          console.log(`  [${i + 1}/${options.tickers.length}] ${report.ticker}: EXCLUDED (${msg})`);
-          constituents.push({
+          bucket.push({
             ticker: report.ticker,
             status: 'fy_mismatch',
             companyName: report.companyName,
@@ -753,15 +1011,12 @@ async function main() {
             filingPeriodEnd: report.filingPeriodEnd,
             filingDate: report.filingDate,
             filingForm: report.filingForm,
-            message: msg,
+            message: `FY${fy} 10-K not available (available FYs: ${availableFys.join(', ')})`,
           });
           continue;
         }
 
-        console.log(
-          `  [${i + 1}/${options.tickers.length}] ${report.ticker} (${report.companyName}): OK — ${report.filingForm} FY${report.selectedFiscalYear} (period ended ${report.filingPeriodEnd})`
-        );
-        constituents.push({
+        bucket.push({
           ticker: report.ticker,
           status: 'ok',
           companyName: report.companyName,
@@ -771,13 +1026,17 @@ async function main() {
           filingPeriodEnd: report.filingPeriodEnd,
           filingDate: report.filingDate,
           filingForm: report.filingForm,
-          report,
+          benchmarks: report.benchmarks.map((b) => ({
+            id: b.id,
+            status: b.status,
+            value: b.value,
+            summaryNote: b.summaryNote,
+          })),
         });
       } catch (err) {
-        const message = err instanceof Error ? err.message : String(err);
-        hardFetchErrors.set(ticker, message);
-        console.log(`  [${i + 1}/${options.tickers.length}] ${ticker}: ERROR — ${message}`);
-        constituents.push({
+        hardError = err instanceof Error ? err.message : String(err);
+        errorTickers++;
+        bucket.push({
           ticker,
           status: 'error',
           companyName: 'N/A',
@@ -787,12 +1046,38 @@ async function main() {
           filingPeriodEnd: 'N/A',
           filingDate: 'N/A',
           filingForm: 'N/A',
-          message,
+          message: hardError,
         });
       }
     }
 
-    const validConstituents = constituents.filter((c) => c.status === 'ok' && c.report);
+    completedTickers++;
+    if (
+      completedTickers % 25 === 0 ||
+      completedTickers === options.tickers.length
+    ) {
+      const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(1);
+      console.log(
+        `  Progress: ${completedTickers}/${options.tickers.length} issuers scanned (${elapsedSec}s elapsed, ${errorTickers} fetch errors)`
+      );
+    }
+  }
+
+  const workers = Array.from({ length: options.concurrency }, async () => {
+    while (true) {
+      const idx = nextIdx++;
+      if (idx >= options.tickers.length) break;
+      await processTicker(options.tickers[idx]);
+    }
+  });
+
+  await Promise.all(workers);
+
+  const writtenFiles: string[] = [];
+
+  for (const fy of options.years) {
+    const constituents = resultsByYear.get(fy)!;
+    const validConstituents = constituents.filter((c) => c.status === 'ok' && c.benchmarks);
     const ruleSummaries = evaluateRuleSummaries(validConstituents);
 
     const benchFileName = `${options.universeName}_fy${fy}_benchmarks.txt`;
@@ -812,13 +1097,18 @@ async function main() {
       'utf8'
     );
 
+    console.log(
+      `  FY${fy}: ${validConstituents.length} issuers loaded cleanly -> ${path.join(options.outDir, benchFileName)}`
+    );
+
     writtenFiles.push(
       path.join(options.outDir, benchFileName),
       path.join(options.outDir, logFileName)
     );
   }
 
-  console.log(`\nCompleted! Wrote ${writtenFiles.length} output text files:`);
+  const totalSec = ((Date.now() - startedAt) / 1000).toFixed(1);
+  console.log(`\nCompleted in ${totalSec}s! Wrote ${writtenFiles.length} output text files:`);
   for (const f of writtenFiles) {
     console.log(`  - ${f}`);
   }

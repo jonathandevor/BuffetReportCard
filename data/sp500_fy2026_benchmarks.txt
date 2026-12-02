@@ -1,0 +1,265 @@
+====================================================================================================
+S&P NON-FINANCIAL BENCHMARK PERCENTILES — SP500 (FY2026)
+====================================================================================================
+Generated At       : 2026-12-02T15:11:13.610Z
+Data Source        : Official U.S. SEC EDGAR XBRL Company Facts (Form 10-K via server/secEdgar.ts)
+Target Fiscal Year : FY2026
+Constituents       : 97 of 424 non-financial issuers loaded cleanly (327 unavailable/errored; 79 financials/duplicate share classes excluded from 503 index rows)
+Percentile Method  : Linear interpolation (R-7 / Excel PERCENTILE.INC) for 25th (Q1), 50th (Median), 75th (Q3)
+Outlier Filtering  : (1) Exclude N/A & filing errors, (2) Metric plausibility bounds, (3) Tukey 1.5xIQR fences
+Outliers/Error Log : sp500_fy2026_outliers_errors.txt
+
+1. SUMMARY TABLE — TRUE 25TH–75TH PERCENTILE (INTERQUARTILE) RANGES
+----------------------------------------------------------------------------------------------------
+#   Benchmark Rule                    n Excl   25th–75th Pct (IQR)     Median   Clean Min–Max      Buffett Rule
+----------------------------------------------------------------------------------------------------
+01  Gross Profit Margin              86   11   31.1% – 65.6%            48.1%   3.6% – 91.0%       >= 40%      
+02  SG&A Margin                      83   14   30.7% – 60.4%            50.3%   1.8% – 86.5%       <= 30%      
+03  R&D Margin                       84   13   0.0% – 18.3%              3.9%   0.0% – 44.6%       <= 30%      
+04  Depreciation Margin              77   20   4.1% – 9.2%               6.7%   0.6% – 19.6%       <= 10%      
+05  Interest Expense Margin          78   19   0.0% – 10.1%              4.4%   0.0% – 26.8%       <= 15%      
+06  Effective Income Tax Rate        85   12   17.6% – 24.2%            21.7%   7.2% – 34.2%       15% - 28%   
+07  Net Profit Margin                92    5   4.6% – 18.8%             10.6%   -4.5% – 40.3%      >= 20%      
+08  Multi-Year EPS Growth (CAGR)     74   23   +0.6% – +16.8%          +10.0%   -26.5% – +38.9%    >= 10% CAGR 
+----------------------------------------------------------------------------------------------------
+
+2. INCLUDED CONSTITUENTS (97 SEC EDGAR FORM 10-K FILINGS)
+----------------------------------------------------------------------------------------------------
+Ticker   CIK          Form   Period End   Filed        Company Name
+----------------------------------------------------------------------------------------------------
+AAPL     0000320193   10-K   2026-09-26   2026-11-03   Apple Inc.
+ACN      0001467373   10-K   2026-08-31   2026-10-16   Accenture plc
+ADI      0000006281   10-K   2026-10-31   2026-11-24   Analog Devices, Inc.
+ADP      0000008670   10-K   2026-06-30   2026-08-05   AUTOMATIC DATA PROCESSING, INC.
+ADSK     0000769397   10-K   2026-01-31   2026-03-03   AUTODESK, INC.
+AMCR     0001748790   10-K   2026-06-30   2026-08-14   Amcor plc
+APD      0000002969   10-K   2026-09-30   2026-11-19   Air Products & Chemicals, Inc.
+ATO      0000731802   10-K   2026-09-30   2026-11-16   ATMOS ENERGY CORP
+AZO      0000866787   10-K   2026-08-29   2026-10-26   AutoZone, Inc.
+BBY      0000764478   10-K   2026-01-31   2026-03-18   Best Buy Co., Inc.
+BDX      0000010795   10-K   2026-09-30   2026-11-24   BECTON DICKINSON & CO
+BF-B     0000014693   10-K   2026-04-30   2026-06-12   BROWN FORMAN CORP
+BR       0001383312   10-K   2026-06-30   2026-08-04   BROADRIDGE FINANCIAL SOLUTIONS, INC.
+CAH      0000721371   10-K   2026-06-30   2026-08-11   Cardinal Health, Inc.
+CASY     0000726958   10-K   2026-04-30   2026-06-22   CASEY’S GENERAL STORES, INC.
+COHR     0000820318   10-K   2026-06-30   2026-08-14   Coherent Corp.
+COR      0001140859   10-K   2026-09-30   2026-11-24   CENCORA, INC.
+COST     0000909832   10-K   2026-08-30   2026-10-07   COSTCO WHOLESALE CORP /NEW
+CPRT     0000900075   10-K   2026-07-31   2026-09-29   COPART, INC.
+CRM      0001108524   10-K   2026-01-31   2026-03-02   Salesforce, Inc.
+CRWD     0001535527   10-K   2026-01-31   2026-03-05   CROWDSTRIKE HOLDINGS, INC.
+CSCO     0000858877   10-K   2026-07-25   2026-09-02   CISCO SYSTEMS, INC.
+CTAS     0000723254   10-K   2026-05-31   2026-07-29   Cintas Corporation
+DECK     0000910521   10-K   2026-03-31   2026-05-22   DECKERS OUTDOOR CORP
+DELL     0001571996   10-K   2026-01-30   2026-03-16   Dell Technologies Inc.
+DG       0000029534   10-K   2026-01-30   2026-03-20   DOLLAR GENERAL CORP
+DHI      0000882184   10-K   2026-09-30   2026-11-18   D.R. Horton, Inc.
+DIS      0001744489   10-K   2026-10-03   2026-11-17   WALT DISNEY CO/
+DLTR     0000935703   10-K   2026-01-31   2026-03-16   DOLLAR TREE, INC.
+DRI      0000940944   10-K   2026-05-31   2026-07-24   DARDEN RESTAURANTS, INC.
+EL       0001001250   10-K   2026-06-30   2026-08-19   Estee Lauder Companies Inc
+EMR      0000032604   10-K   2026-09-30   2026-11-09   Emerson Electric Co.
+FDX      0001048911   10-K   2026-05-31   2026-07-20   FedEx Corporation
+FDXF     0002082247   10-K   2026-05-31   2026-08-05   FedEx Freight Holding Company, Inc.
+FFIV     0001048695   10-K   2026-09-30   2026-11-17   F5, Inc.
+FICO     0000814547   10-K   2026-09-30   2026-11-06   Fair Isaac Corp
+FLEX     0000866374   10-K   2026-03-31   2026-05-20   FLEX LTD.
+FOXA     0001754301   10-K   2026-06-30   2026-08-06   Fox Corp
+GEN      0000849399   10-K   2026-04-03   2026-05-21   Gen Digital Inc.
+GIS      0000040704   10-K   2026-05-31   2026-07-01   GENERAL MILLS, INC.
+HD       0000354950   10-K   2026-02-01   2026-03-18   HOME DEPOT, INC.
+INTU     0000896878   10-K   2026-07-31   2026-09-09   INTUIT INC.
+J        0000052988   10-K   2026-10-02   2026-11-23   Jacobs Solutions Inc.
+JBL      0000898293   10-K   2026-08-31   2026-10-23   JABIL INC
+JCI      0000833444   10-K   2026-09-30   2026-11-12   JOHNSON CONTROLS INTERNATIONAL PLC
+KLAC     0000319201   10-K   2026-06-30   2026-08-06   KLA CORP
+KR       0000056873   10-K   2026-01-31   2026-03-31   KROGER CO
+LITE     0001633978   10-K   2026-06-27   2026-08-17   Lumentum Holdings Inc.
+LOW      0000060667   10-K   2026-01-30   2026-03-23   LOWE’S COMPANIES, INC.
+LRCX     0000707549   10-K   2026-06-28   2026-08-07   LAM RESEARCH CORPORATION
+LULU     0001397187   10-K   2026-02-01   2026-03-17   lululemon athletica inc.
+MCHP     0000827054   10-K   2026-03-31   2026-05-21   MICROCHIP TECHNOLOGY INC
+MCK      0000927653   10-K   2026-03-31   2026-05-08   McKESSON CORPORATION
+MDT      0001613103   10-K   2026-04-24   2026-06-18   Medtronic plc
+MRVL     0001835632   10-K   2026-01-31   2026-03-11   MARVELL TECHNOLOGY, INC
+MSFT     0000789019   10-K   2026-06-30   2026-07-29   MICROSOFT CORP
+MU       0000723125   10-K   2026-09-03   2026-10-09   Micron Technology, Inc.
+NKE      0000320187   10-K   2026-05-31   2026-07-15   NIKE, Inc.
+NTAP     0001002047   10-K   2026-04-24   2026-06-05   NetApp, Inc.
+NVDA     0001045810   10-K   2026-01-25   2026-02-25   NVIDIA CORP
+NWSA     0001564708   10-K   2026-06-30   2026-08-07   NEWS CORPORATION
+OKTA     0001660134   10-K   2026-01-31   2026-03-05   Okta, Inc.
+ORCL     0001341439   10-K   2026-05-31   2026-06-22   ORACLE CORP
+P        0001474432   10-K   2026-02-01   2026-03-25   Everpure, Inc.
+PANW     0001327567   10-K   2026-07-31   2026-09-10   PALO ALTO NETWORKS, INC
+PAYX     0000723531   10-K   2026-05-31   2026-07-17   Paychex, Inc.
+PG       0000080424   10-K   2026-06-30   2026-08-04   PROCTER & GAMBLE Co
+PH       0000076334   10-K   2026-06-30   2026-08-21   PARKER-HANNIFIN CORPORATION
+PTC      0000857005   10-K   2026-09-30   2026-11-20   PTC Inc.
+QCOM     0000804328   10-K   2026-09-27   2026-11-04   QUALCOMM INC/DE
+RL       0001037038   10-K   2026-03-28   2026-05-21   Ralph Lauren Corporation
+RMD      0000943819   10-K   2026-06-30   2026-08-13   ResMed Inc.
+ROK      0001024478   10-K   2026-09-30   2026-11-12   ROCKWELL AUTOMATION, INC
+ROST     0000745732   10-K   2026-01-31   2026-03-31   Ross Stores, Inc.
+SBUX     0000829224   10-K   2026-09-27   2026-11-12   Starbucks Corporation
+SJM      0000091419   10-K   2026-04-30   2026-06-09   The J. M. Smucker Company
+SMCI     0001375365   10-K   2026-06-30   2026-08-31   Super Micro Computer, Inc.
+SNDK     0002023554   10-K   2026-07-03   2026-08-17   Sandisk Corporation
+STE      0001757898   10-K   2026-03-31   2026-05-29   STERIS plc
+STX      0001137789   10-K   2026-07-03   2026-08-04   Seagate Technology Holdings plc
+STZ      0000016918   10-K   2026-02-28   2026-04-22   CONSTELLATION BRANDS, INC.
+SWKS     0000004127   10-K   2026-10-02   2026-11-10   Skyworks Solutions, Inc.
+SYY      0000096021   10-K   2026-06-27   2026-08-21   Sysco Corporation
+TDG      0001260221   10-K   2026-09-30   2026-11-10   TransDigm Group Incorporated
+TECH     0000842023   10-K   2026-06-30   2026-08-24   BIO-TECHNE Corp
+TEL      0001385157   10-K   2026-09-25   2026-11-09   TE CONNECTIVITY PLC
+TGT      0000027419   10-K   2026-01-31   2026-03-11   TARGET CORPORATION
+TJX      0000109198   10-K   2026-01-31   2026-03-31   The TJX Companies, Inc.
+TPR      0001116132   10-K   2026-06-27   2026-08-13   Tapestry, Inc
+TSN      0000100493   10-K   2026-10-03   2026-11-16   TYSON FOODS, INC.
+TTWO     0000946581   10-K   2026-03-31   2026-05-22   TAKE-TWO INTERACTIVE SOFTWARE, INC.
+ULTA     0001403568   10-K   2026-01-31   2026-03-26   ULTA BEAUTY, INC.
+VEEV     0001393052   10-K   2026-01-31   2026-03-20   Veeva Systems Inc.
+WDAY     0001327811   10-K   2026-01-31   2026-03-06   WORKDAY, INC.
+WDC      0000106040   10-K   2026-07-03   2026-08-14   WESTERN DIGITAL CORPORATION
+WMT      0000104169   10-K   2026-01-31   2026-03-13   Walmart Inc.
+WSM      0000719955   10-K   2026-02-01   2026-03-26   WILLIAMS-SONOMA, INC.
+----------------------------------------------------------------------------------------------------
+
+3. PER-BENCHMARK INCLUDED OBSERVATIONS (CLEANED SAMPLE)
+----------------------------------------------------------------------------------------------------
+
+Rule 01: Gross Profit Margin (Buffett Rule: >= 40%)
+  Cleaned Stats : n=86 | Q1 (25th)=31.1% | Median (50th)=48.1% | Q3 (75th)=65.6% | Mean=46.8%
+  Included (asc):
+    MCK: 3.6%, CAH: 3.8%, COR: 4.1%, TSN: 5.7%, FLEX: 9.2%, JBL: 9.2%, SMCI: 10.8%, COST: 12.8%,
+    SYY: 18.5%, AMCR: 20.0%, DELL: 20.0%, DRI: 20.3%, J: 20.8%, DHI: 22.3%, BBY: 22.5%, KR: 23.3%,
+    WMT: 24.2%, CASY: 24.6%, ROST: 27.7%, TGT: 27.9%, DG: 30.7%, TJX: 31.0%, APD: 31.6%, BR: 31.8%,
+    ACN: 32.0%, HD: 33.3%, LOW: 33.5%, SJM: 33.5%, GIS: 33.6%, TEL: 36.2%, DLTR: 36.4%, JCI: 37.1%,
+    COHR: 37.5%, PH: 37.7%, ULTA: 39.1%, SWKS: 40.8%, LITE: 41.7%, NKE: 42.9%, STE: 44.2%,
+    STX: 45.6%, WSM: 46.2%, ADP: 46.4%, BDX: 47.4%, AAPL: 48.8%, WDC: 48.9%, ROK: 50.0%, PG: 50.2%,
+    LRCX: 50.5%, CTAS: 50.7%, MRVL: 51.0%, STZ: 51.6%, AZO: 52.3%, QCOM: 53.1%, EMR: 53.4%,
+    LULU: 56.6%, TTWO: 57.2%, DECK: 57.7%, MCHP: 57.7%, TDG: 59.2%, BF-B: 60.5%, RMD: 61.1%,
+    KLAC: 61.3%, CSCO: 64.5%, MDT: 65.0%, TECH: 65.8%, ADI: 67.4%, MSFT: 67.9%, RL: 69.9%,
+    PANW: 70.4%, P: 70.4%, NTAP: 70.7%, NVDA: 71.1%, SNDK: 71.5%, PAYX: 73.4%, CRWD: 74.7%,
+    EL: 75.5%, VEEV: 75.5%, OKTA: 77.4%, CRM: 77.7%, TPR: 77.8%, GEN: 78.5%, MU: 80.7%,
+    FFIV: 81.9%, PTC: 83.3%, FICO: 86.1%, ADSK: 91.0%
+  Excluded Count: 11 (see sp500_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 02: SG&A Margin (Buffett Rule: <= 30%)
+  Cleaned Stats : n=83 | Q1 (25th)=30.7% | Median (50th)=50.3% | Q3 (75th)=60.4% | Mean=46.2%
+  Included (asc):
+    MU: 1.8%, NVDA: 3.0%, SNDK: 4.7%, WDC: 8.7%, LRCX: 9.8%, STX: 10.4%, AAPL: 12.7%, KLAC: 13.6%,
+    ADI: 14.7%, MSFT: 15.4%, QCOM: 16.2%, SMCI: 16.2%, MRVL: 18.3%, TDG: 19.0%, DRI: 19.2%,
+    APD: 22.0%, MCHP: 24.8%, SWKS: 27.0%, LITE: 28.9%, TEL: 29.5%, VEEV: 30.2%, FICO: 31.2%,
+    GEN: 31.3%, RMD: 32.4%, BF-B: 33.9%, CSCO: 35.0%, JBL: 36.8%, PTC: 37.2%, COHR: 39.1%,
+    STZ: 39.2%, FLEX: 41.0%, AMCR: 41.2%, PH: 42.8%, ADP: 43.3%, ROK: 44.8%, NTAP: 45.2%,
+    BR: 45.3%, ADSK: 46.8%, FFIV: 48.3%, SJM: 49.3%, MDT: 49.8%, DELL: 50.3%, PAYX: 50.3%,
+    ACN: 50.7%, DHI: 50.9%, EMR: 52.3%, STE: 53.6%, CRM: 53.8%, BDX: 53.9%, CTAS: 54.1%,
+    GIS: 54.7%, PG: 54.8%, MCK: 55.6%, HD: 56.0%, TECH: 56.6%, ROST: 57.0%, JCI: 57.9%, LOW: 58.1%,
+    P: 58.2%, COR: 58.3%, PANW: 59.8%, DECK: 60.0%, WSM: 60.7%, TJX: 61.6%, CAH: 62.7%,
+    LULU: 64.7%, OKTA: 64.9%, AZO: 65.0%, TSN: 65.9%, ULTA: 68.0%, TPR: 69.3%, TTWO: 69.4%,
+    CRWD: 69.6%, COST: 69.9%, TGT: 73.6%, J: 76.6%, RL: 77.1%, DLTR: 77.6%, NKE: 80.9%, BBY: 81.3%,
+    DG: 83.2%, EL: 85.2%, WMT: 86.5%
+  Excluded Count: 14 (see sp500_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 03: R&D Margin (Buffett Rule: <= 30%)
+  Cleaned Stats : n=84 | Q1 (25th)=0.0% | Median (50th)=3.9% | Q3 (75th)=18.3% | Mean=9.5%
+  Included (asc):
+    AZO: 0.0%, BBY: 0.0%, BF-B: 0.0%, BR: 0.0%, CAH: 0.0%, CASY: 0.0%, COR: 0.0%, CTAS: 0.0%,
+    STZ: 0.0%, COST: 0.0%, DRI: 0.0%, DG: 0.0%, DLTR: 0.0%, DHI: 0.0%, EL: 0.0%, FLEX: 0.0%,
+    HD: 0.0%, J: 0.0%, KR: 0.0%, LULU: 0.0%, LOW: 0.0%, MCK: 0.0%, NKE: 0.0%, PAYX: 0.0%, RL: 0.0%,
+    ROST: 0.0%, SJM: 0.0%, SYY: 0.0%, TPR: 0.0%, TGT: 0.0%, TJX: 0.0%, ULTA: 0.0%, WMT: 0.0%,
+    WSM: 0.0%, JBL: 0.9%, APD: 2.2%, DECK: 2.2%, TDG: 2.4%, JCI: 2.8%, PH: 3.3%, TSN: 3.6%,
+    AMCR: 3.6%, GIS: 4.1%, ACN: 4.3%, STE: 4.3%, PG: 4.8%, MU: 5.3%, EMR: 8.0%, SNDK: 9.2%,
+    FICO: 9.6%, ADP: 10.1%, GEN: 10.4%, BDX: 10.7%, RMD: 11.0%, TEL: 11.1%, TECH: 11.9%,
+    NVDA: 12.1%, MDT: 12.2%, STX: 13.6%, DELL: 13.8%, MSFT: 15.8%, ROK: 15.9%, SMCI: 18.2%,
+    WDC: 18.4%, KLAC: 18.4%, CRM: 18.6%, AAPL: 19.6%, NTAP: 20.2%, LRCX: 20.3%, ADI: 20.4%,
+    PTC: 21.1%, FFIV: 22.2%, CSCO: 23.4%, ADSK: 25.1%, COHR: 27.1%, TTWO: 28.2%, OKTA: 28.3%,
+    LITE: 28.4%, PANW: 31.6%, VEEV: 31.8%, P: 37.4%, CRWD: 38.5%, MCHP: 39.9%, QCOM: 44.6%
+  Excluded Count: 13 (see sp500_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 04: Depreciation Margin (Buffett Rule: <= 10%)
+  Cleaned Stats : n=77 | Q1 (25th)=4.1% | Median (50th)=6.7% | Q3 (75th)=9.2% | Mean=7.2%
+  Included (asc):
+    OKTA: 0.6%, FICO: 0.8%, SNDK: 1.0%, SMCI: 1.3%, DHI: 1.6%, CSCO: 1.7%, NVDA: 1.9%, MCK: 2.0%,
+    DECK: 2.4%, ACN: 2.4%, TPR: 2.6%, J: 2.8%, ADSK: 3.0%, FFIV: 3.5%, NTAP: 3.7%, CRM: 3.7%,
+    NKE: 3.8%, LRCX: 3.8%, BF-B: 3.9%, RL: 4.1%, ADI: 4.1%, PTC: 4.3%, PH: 4.4%, KLAC: 4.7%,
+    STX: 5.0%, TTWO: 5.2%, MRVL: 5.3%, P: 5.3%, AAPL: 5.7%, ADP: 5.8%, BR: 5.8%, RMD: 5.8%,
+    WDC: 5.9%, ULTA: 6.2%, SYY: 6.2%, HD: 6.4%, WSM: 6.4%, AZO: 6.4%, TJX: 6.7%, JCI: 6.9%,
+    COST: 6.9%, ROK: 7.0%, EL: 7.0%, TDG: 7.1%, QCOM: 7.1%, PG: 7.2%, COR: 7.5%, LOW: 7.6%,
+    LULU: 7.9%, DG: 8.0%, ROST: 8.1%, WMT: 8.3%, MU: 8.8%, BBY: 8.9%, STZ: 8.9%, GIS: 9.0%,
+    CTAS: 9.0%, DLTR: 9.2%, PAYX: 9.6%, KR: 9.7%, CAH: 9.8%, LITE: 10.3%, CASY: 10.4%, PANW: 10.6%,
+    TGT: 10.7%, SJM: 11.4%, TECH: 12.2%, MDT: 12.5%, GEN: 12.6%, DELL: 13.3%, TEL: 14.3%,
+    EMR: 14.6%, MSFT: 15.2%, FLEX: 17.8%, SWKS: 17.9%, STE: 18.5%, COHR: 19.6%
+  Excluded Count: 20 (see sp500_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 05: Interest Expense Margin (Buffett Rule: <= 15%)
+  Cleaned Stats : n=78 | Q1 (25th)=0.0% | Median (50th)=4.4% | Q3 (75th)=10.1% | Mean=6.6%
+  Included (asc):
+    AAPL: 0.0%, COR: 0.0%, CPRT: 0.0%, DG: 0.0%, DLTR: 0.0%, FFIV: 0.0%, GIS: 0.0%, JBL: 0.0%,
+    KR: 0.0%, LULU: 0.0%, LOW: 0.0%, PANW: 0.0%, RMD: 0.0%, ROST: 0.0%, SJM: 0.0%, SYY: 0.0%,
+    TDG: 0.0%, ULTA: 0.0%, VEEV: 0.0%, WSM: 0.0%, MU: 0.1%, NVDA: 0.2%, DECK: 0.2%, SNDK: 0.6%,
+    COST: 1.2%, LRCX: 1.9%, MSFT: 2.0%, ACN: 2.7%, OKTA: 2.7%, P: 2.9%, TEL: 3.1%, BBY: 3.4%,
+    WDC: 3.7%, TECH: 3.8%, CRM: 3.9%, MCK: 4.0%, CTAS: 4.1%, LITE: 4.2%, INTU: 4.4%, PG: 4.4%,
+    RL: 4.6%, ADSK: 5.1%, STE: 5.5%, TPR: 6.2%, ADI: 6.3%, NTAP: 6.5%, STX: 6.9%, SMCI: 7.0%,
+    WMT: 7.8%, PTC: 7.8%, PH: 7.9%, QCOM: 8.0%, DRI: 8.0%, ATO: 8.2%, BR: 8.6%, TGT: 8.7%,
+    CSCO: 9.6%, DIS: 9.7%, BF-B: 10.3%, FDXF: 10.6%, PAYX: 10.7%, MDT: 11.1%, HD: 11.5%,
+    AZO: 13.2%, STZ: 13.3%, CAH: 13.3%, SBUX: 14.4%, MRVL: 15.3%, FLEX: 15.7%, WDAY: 15.8%,
+    FICO: 17.6%, FDX: 17.8%, SWKS: 19.1%, DELL: 19.1%, ORCL: 22.3%, J: 23.8%, BDX: 25.0%, GEN: 26.8%
+  Excluded Count: 19 (see sp500_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 06: Effective Income Tax Rate (Buffett Rule: 15% - 28%)
+  Cleaned Stats : n=85 | Q1 (25th)=17.6% | Median (50th)=21.7% | Q3 (75th)=24.2% | Mean=20.9%
+  Included (asc):
+    COHR: 7.2%, OKTA: 7.8%, ADI: 11.6%, LRCX: 12.1%, SNDK: 12.2%, MRVL: 12.4%, DRI: 12.6%,
+    ORCL: 12.6%, STX: 13.7%, KLAC: 13.8%, AMCR: 14.1%, KR: 14.7%, MU: 14.8%, NVDA: 15.1%,
+    JCI: 15.6%, MCHP: 15.9%, P: 16.1%, ROK: 16.5%, FFIV: 16.8%, AAPL: 17.0%, CSCO: 17.1%,
+    TEL: 17.6%, MCK: 17.8%, TPR: 17.9%, DELL: 18.3%, BF-B: 19.2%, CPRT: 19.3%, MSFT: 19.4%,
+    SWKS: 19.5%, ATO: 19.7%, SMCI: 19.9%, PH: 20.0%, RL: 20.1%, CTAS: 20.2%, NKE: 20.3%,
+    PTC: 20.3%, RMD: 20.6%, PG: 20.8%, AZO: 20.9%, MDT: 21.2%, BDX: 21.5%, CAH: 21.6%, CRM: 21.7%,
+    BR: 22.2%, TGT: 22.3%, NTAP: 22.6%, DECK: 22.8%, SYY: 22.8%, EMR: 22.8%, ADP: 23.0%,
+    FLEX: 23.0%, DG: 23.0%, FDX: 23.5%, COR: 23.6%, TDG: 23.7%, CASY: 23.8%, PAYX: 23.8%,
+    HD: 23.9%, VEEV: 23.9%, LOW: 23.9%, BBY: 24.0%, FICO: 24.1%, INTU: 24.1%, FOXA: 24.2%,
+    ULTA: 24.4%, WMT: 24.4%, TECH: 24.4%, ROST: 24.5%, COST: 24.7%, TJX: 24.7%, DHI: 24.8%,
+    DLTR: 24.8%, STE: 25.0%, ACN: 25.1%, WSM: 25.1%, DIS: 25.1%, FDXF: 25.9%, STZ: 26.1%,
+    JBL: 26.1%, NWSA: 29.0%, TSN: 29.3%, LULU: 29.5%, ADSK: 29.9%, WDAY: 31.3%, SBUX: 34.2%
+  Excluded Count: 12 (see sp500_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 07: Net Profit Margin (Buffett Rule: >= 20%)
+  Cleaned Stats : n=92 | Q1 (25th)=4.6% | Median (50th)=10.6% | Q3 (75th)=18.8% | Mean=13.0%
+  Included (asc):
+    TTWO: -4.5%, CRWD: -3.4%, SJM: -1.5%, GIS: -0.5%, CAH: 0.7%, KR: 0.7%, TSN: 0.8%, COR: 1.0%,
+    MCK: 1.2%, EL: 1.2%, SYY: 2.1%, J: 2.4%, BBY: 2.6%, PANW: 2.7%, JBL: 2.9%, COST: 3.0%,
+    WMT: 3.1%, FLEX: 3.2%, TGT: 3.5%, DG: 3.5%, CASY: 4.1%, APD: 4.1%, SWKS: 4.3%, FDX: 4.7%,
+    AMCR: 4.7%, MCHP: 4.9%, P: 5.1%, DELL: 5.2%, SMCI: 5.7%, BDX: 5.9%, NWSA: 6.3%, DLTR: 6.6%,
+    SBUX: 6.7%, NKE: 6.7%, WDAY: 7.3%, FDXF: 7.4%, LOW: 7.7%, OKTA: 8.1%, HD: 8.6%, DHI: 8.7%,
+    TJX: 9.1%, DRI: 9.1%, ULTA: 9.3%, ROST: 9.4%, DIS: 9.7%, FOXA: 10.1%, JCI: 11.1%, ACN: 11.3%,
+    COHR: 11.3%, RL: 11.6%, AZO: 12.6%, STE: 13.2%, MDT: 13.2%, WSM: 13.9%, EMR: 14.2%,
+    LULU: 14.2%, TECH: 15.0%, BR: 15.0%, ADSK: 15.6%, ROK: 15.7%, TEL: 16.4%, PH: 17.0%,
+    CTAS: 17.8%, CRM: 18.0%, BF-B: 18.2%, NTAP: 18.4%, PG: 18.4%, STZ: 18.5%, DECK: 18.7%,
+    TPR: 19.1%, GEN: 19.5%, TDG: 20.0%, ADP: 20.1%, CSCO: 21.0%, FFIV: 21.1%, INTU: 21.3%,
+    ORCL: 25.4%, STX: 26.1%, RMD: 26.9%, AAPL: 27.6%, PAYX: 27.9%, VEEV: 28.4%, ATO: 28.6%,
+    LRCX: 31.3%, QCOM: 31.6%, CPRT: 31.8%, MRVL: 32.6%, ADI: 32.9%, FICO: 32.9%, KLAC: 35.6%,
+    PTC: 37.8%, MSFT: 40.3%
+  Excluded Count: 5 (see sp500_fy2026_outliers_errors.txt for outlier & error details)
+
+Rule 08: Multi-Year EPS Growth (CAGR) (Buffett Rule: >= 10% CAGR)
+  Cleaned Stats : n=74 | Q1 (25th)=+0.6% | Median (50th)=+10.0% | Q3 (75th)=+16.8% | Mean=+8.0%
+  Included (asc):
+    LRCX: -26.5%, APD: -24.0%, KLAC: -22.8%, MCHP: -19.5%, KR: -14.0%, CTAS: -13.7%, DECK: -12.2%,
+    WMT: -10.5%, NKE: -10.0%, BDX: -9.8%, SBUX: -9.0%, DG: -8.4%, BBY: -5.9%, BF-B: -4.0%,
+    DHI: -2.4%, TGT: -1.2%, FDX: -0.9%, ADSK: -0.8%, WSM: +0.5%, J: +0.9%, FOXA: +1.2%, ROK: +1.6%,
+    DLTR: +1.9%, HD: +3.6%, PG: +3.8%, EMR: +4.6%, ORCL: +5.1%, CSCO: +5.9%, TECH: +5.9%,
+    MDT: +7.0%, ACN: +8.2%, LOW: +8.9%, SMCI: +9.3%, CPRT: +9.8%, AAPL: +9.9%, AZO: +9.9%,
+    QCOM: +10.0%, PAYX: +10.0%, TEL: +10.2%, ATO: +10.6%, GEN: +11.3%, STE: +11.4%, COHR: +11.7%,
+    CRM: +12.2%, ADP: +12.5%, NWSA: +13.0%, COST: +13.0%, FLEX: +14.0%, NTAP: +14.5%, DELL: +15.5%,
+    JCI: +15.6%, BR: +15.6%, JBL: +16.3%, PH: +16.4%, DRI: +16.8%, INTU: +16.8%, PTC: +17.2%,
+    MSFT: +17.4%, CASY: +18.0%, VEEV: +18.2%, FFIV: +18.6%, COR: +19.4%, TPR: +19.8%, STX: +21.0%,
+    FICO: +22.1%, NVDA: +23.1%, LULU: +24.1%, ADI: +24.2%, RMD: +26.3%, TDG: +27.8%, CAH: +28.3%,
+    SYY: +29.1%, AMCR: +31.6%, DIS: +38.9%
+  Excluded Count: 23 (see sp500_fy2026_outliers_errors.txt for outlier & error details)
+
+====================================================================================================
+End of benchmark report.
+====================================================================================================

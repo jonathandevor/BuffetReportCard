@@ -14,27 +14,27 @@ A web application that downloads audited U.S. SEC Form 10-K financial statements
 
 Rather than using hardcoded or estimated ranges, the server loads the `[ ]` reference ranges directly from precomputed human-readable text files in the `data/` directory (`server/spBenchmarkRanges.ts`).
 
-For each fiscal year (currently **FY2022–FY2026**, scanned on the top 10 non-financial S&P 500 constituents), `data/` contains two text files:
+For each fiscal year (**FY2022–FY2026**, scanned across the S&P 500 non-financial constituents listed in `data/sp500_constituents.csv`; earlier S&P 10 runs are preserved in `data/Archive/`), `data/` contains two text files:
 
 - `data/<universe>_fy<year>_benchmarks.txt` — Empirical 25th–75th percentile (interquartile) ranges, medians, cleaned min–max bounds, constituent filing audits, and per-company values for all 8 Buffett rules.
-- `data/<universe>_fy<year>_outliers_errors.txt` — Detailed log of every excluded constituent (fetch errors, unfiled fiscal years, financial-sector firms) and every excluded benchmark observation (missing/N/A tags, metric sanity bounds, and Tukey `1.5 × IQR` statistical outliers).
+- `data/<universe>_fy<year>_outliers_errors.txt` — Detailed log of every excluded constituent (financial-sector firms, duplicate share classes, fetch errors, unfiled fiscal years) and every excluded benchmark observation (missing/N/A tags, metric sanity bounds, and Tukey `1.5 × IQR` statistical outliers).
 
-At runtime, the server matches the company's selected fiscal year to the corresponding `data/*_fy<year>_benchmarks.txt` file (or the nearest available year file if an older fiscal year is selected). If multiple universe snapshots exist for the same year (for example, `sp10` and `sp500`), the loader automatically prefers the larger S&P universe and updates the UI labels accordingly.
+At runtime, the server matches each fiscal year to its corresponding `data/*_fy<year>_benchmarks.txt` file (or the nearest available year file if an older fiscal year is needed). If multiple universe snapshots exist for the same year (for example, `sp10` and `sp500`), the loader automatically prefers the larger S&P universe and updates the UI labels accordingly.
 
 ### Regenerating or Expanding Benchmark Ranges
 
 Run the reusable script in `data/computeSpBenchmarks.ts` using the app's own SEC EDGAR XBRL parser:
 
 ```bash
-# Default: scan S&P 10 non-financial constituents for FY2022–FY2026
+# Default: scan S&P 500 non-financial constituents for FY2022–FY2026
 npx tsx data/computeSpBenchmarks.ts
 
-# Scan a custom year range or single fiscal year
-npx tsx data/computeSpBenchmarks.ts --years=2022-2026 --universe=sp10
-npx tsx data/computeSpBenchmarks.ts --fy=2025 --universe=sp10
+# Refresh the S&P 500 constituent list before scanning
+npx tsx data/computeSpBenchmarks.ts --refresh-constituents
 
-# Expand to a larger constituent list (e.g., S&P 100 or S&P 500 non-financial tickers)
-npx tsx data/computeSpBenchmarks.ts --years=2022-2026 --tickers-file=data/sp500.txt
+# Scan a custom year range, single fiscal year, or smaller built-in universe
+npx tsx data/computeSpBenchmarks.ts --years=2022-2026 --universe=sp500
+npx tsx data/computeSpBenchmarks.ts --fy=2025 --universe=sp10
 ```
 
 Because `server/spBenchmarkRanges.ts` checks file modification times, regenerating or adding `data/*_fy<year>_benchmarks.txt` files takes effect automatically.

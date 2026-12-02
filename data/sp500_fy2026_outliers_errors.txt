@@ -1,0 +1,584 @@
+====================================================================================================
+OUTLIERS & ERRORS LOG — SP500 (FY2026)
+====================================================================================================
+Generated At             : 2026-12-02T15:11:13.610Z
+Target Fiscal Year       : FY2026
+Index Rows / Scanned     : 503 index rows (424 unique non-financial issuers queried via SEC EDGAR)
+Constituent Exclusions   : 406 total (Fetch/Parse Errors: 3, FY2026 Not Available: 324, Financial Sector: 76, Duplicate Share Class: 3)
+Benchmark Exclusions     : 117 total (Tukey Outliers: 32, Sanity Bounds: 4, N/A or Missing: 81)
+
+1. CONSTITUENT-LEVEL ERRORS & EXCLUSIONS
+----------------------------------------------------------------------------------------------------
+Ticker   Category               Available FYs              Details
+----------------------------------------------------------------------------------------------------
+FOX      DUPLICATE_SHARE_CLASS  None                       Excluded: duplicate share class for CIK 0001754301 (already counted via FOXA).
+GOOG     DUPLICATE_SHARE_CLASS  None                       Excluded: duplicate share class for CIK 0001652044 (already counted via GOOGL).
+NWS      DUPLICATE_SHARE_CLASS  None                       Excluded: duplicate share class for CIK 0001564708 (already counted via NWSA).
+HONA     FETCH_ERROR            None                       No audited US-GAAP annual (10-K) income statement filings were found in SEC EDGAR XBRL for HONA (Honeywell Aerospace Inc.). Foreign ADRs filing under IFRS may not expose standard US-GAAP tags.
+VYLR     FETCH_ERROR            None                       No audited US-GAAP annual (10-K) income statement filings were found in SEC EDGAR XBRL for VYLR (Vylor Inc.). Foreign ADRs filing under IFRS may not expose standard US-GAAP tags.
+XOM      FETCH_ERROR            None                       No audited US-GAAP annual (10-K) income statement filings were found in SEC EDGAR XBRL for XOM (ExxonMobil Holdings Corp). Foreign ADRs filing under IFRS may not expose standard US-GAAP tags.
+ACGL     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+AFL      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+AIG      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+AIZ      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+AJG      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+ALL      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+AMP      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+AON      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+APO      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+ARES     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+AXP      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+BAC      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+BEN      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+BLK      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+BNY      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+BRK.B    FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+BRO      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+BX       FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+C        FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+CB       FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+CBOE     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+CFG      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+CINF     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+CME      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+COF      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+COIN     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+CPAY     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+EG       FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+ERIE     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+FDS      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+FIS      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+FISV     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+FITB     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+GL       FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+GPN      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+GS       FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+HBAN     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+HIG      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+HOOD     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+IBKR     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+ICE      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+IVZ      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+JKHY     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+JPM      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+KEY      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+KKR      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+L        FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+MA       FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+MCO      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+MET      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+MRSH     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+MS       FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+MSCI     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+MTB      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+NDAQ     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+NTRS     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+PFG      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+PGR      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+PNC      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+PRU      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+PYPL     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+RF       FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+RJF      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+SCHW     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+SPGI     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+STT      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+SYF      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+TFC      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+TROW     FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+TRV      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+USB      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+V        FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+WFC      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+WRB      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+WTW      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+XYZ      FINANCIAL_SECTOR       None                       Excluded (GICS Financials): banks/insurers do not report standard COGS/Gross Profit.
+A        FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ABBV     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ABNB     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ABT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ADBE     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ADM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AEE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AEP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AES      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AKAM     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ALB      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ALGN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ALLE     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AMAT     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AMD      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AME      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AMGN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AMT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AMZN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ANET     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AOS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+APA      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+APH      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+APP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+APTV     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ARE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AVGO     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AVY      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AWK      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+AXON     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BA       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BALL     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BAX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BE       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BG       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BIIB     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BKNG     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BKR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BMY      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BSX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+BXP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CARR     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CAT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CBRE     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CCI      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CCL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CDNS     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CDW      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CEG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CF       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CHD      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CHRW     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CHTR     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CI       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CIEN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CL       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CLX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CMCSA    FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CMG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CMI      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CMS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CNC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CNP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+COO      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+COP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CPT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CRH      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CRL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CSGP     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CSX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CTSH     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CVNA     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CVS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+CVX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+D        FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DAL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DASH     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DD       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DDOG     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DE       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DGX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DHR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DLR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DOC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DOV      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DOW      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DPZ      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DTE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DUK      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DVA      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DVN      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+DXCM     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EBAY     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ECHO     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ECL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ED       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EFX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EIX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ELV      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EME      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EOG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EQIX     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EQT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ES       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ESS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ETN      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ETR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EVRG     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EW       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EXC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EXE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2020 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2020)
+EXPD     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EXPE     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+EXR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+F        FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FANG     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FAST     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FCX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FE       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FERG     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022     FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022)
+FIX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FRT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FSLR     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FTNT     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+FTV      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GD       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GDDY     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GE       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GEHC     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GEV      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022     FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022)
+GILD     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GLW      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GM       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GNRC     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GOOGL    FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GPC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GRMN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+GWW      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HAL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HAS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HCA      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HII      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HLT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HON      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HPE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HPQ      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HRL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HSIC     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HST      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HSY      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HUBB     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HUM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+HWM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IBM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IDXX     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IEX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IFF      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ILMN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+INCY     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+INTC     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+INVH     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IP       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IQV      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IR       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IRM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ISRG     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+IT       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ITW      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+JBHT     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+JNJ      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+KDP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+KEYS     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+KHC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+KIM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+KMB      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+KMI      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+KO       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LDOS     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LEN      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LH       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LHX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LII      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LIN      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LLY      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LMT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LNT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LUV      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LVS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LYB      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+LYV      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MAA      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MAR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MAS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MCD      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MDLZ     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+META     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MGM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MKC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MLM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MMM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MNST     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MO       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MOS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MPC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MPWR     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MRK      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MRNA     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MSI      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+MTD      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NCLH     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NDSN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NEE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NEM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NFLX     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NI       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NOC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NOW      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NRG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NSC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NUE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NVR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+NXPI     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+O        FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ODFL     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+OKE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+OMC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ON       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ORLY     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+OTIS     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+OXY      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PCAR     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PCG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PEG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PEP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PFE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PHM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PKG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PLD      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PLTR     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PM       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PNR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PNW      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PODD     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PPG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PPL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PSA      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PSX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+PWR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+Q        FY_NOT_AVAILABLE       2025, 2024, 2023           FY2026 10-K not available (available FYs: 2025, 2024, 2023)
+RCL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+RDDT     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022     FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022)
+REG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+REGN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ROL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ROP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+RSG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+RTX      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+RVTY     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SBAC     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SHW      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SKYD     FY_NOT_AVAILABLE       2024, 2023                 FY2026 10-K not available (available FYs: 2024, 2023)
+SLB      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SNA      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SNPS     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SO       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SOLV     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022     FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022)
+SPG      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SRE      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+STLD     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SW       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022     FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022)
+SWK      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+SYK      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+T        FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TDY      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TER      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TKO      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TMO      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TMUS     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TPL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TRGP     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TRMB     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TSCO     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TSLA     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TT       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TWLO     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TXN      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TXT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+TYL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+UAL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+UBER     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+UDR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+UHS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+UNH      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+UNP      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+UPS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+URI      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VICI     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VLO      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VLTO     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VMC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VMRK     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VRSK     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VRSN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VRT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VRTX     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VST      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VTR      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VTRS     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+VZ       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WAB      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WAT      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WEC      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WELL     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WM       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WMB      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WST      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WY       FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+WYNN     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+XEL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+XYL      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+YUM      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ZBH      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ZBRA     FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+ZTS      FY_NOT_AVAILABLE       2025, 2024, 2023, 2022, 2021 FY2026 10-K not available (available FYs: 2025, 2024, 2023, 2022, 2021)
+----------------------------------------------------------------------------------------------------
+
+2. BENCHMARK-LEVEL OUTLIERS, SANITY-BOUND EXCLUSIONS & MISSING VALUES
+----------------------------------------------------------------------------------------------------
+
+Rule 01: Gross Profit Margin
+  Sanity Bounds : [-20%, 100%] — GAAP gross margin cannot exceed 100%; values below -20% indicate revenue/COGS distortion.
+  Tukey Fence   : [-20.6%, 117.3%] (1.5 * IQR on n=86 sane observations)
+  Excluded (11)  :
+    - [MISSING] ATO    Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] CPRT   Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] FDX    Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] FDXF   Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] FOXA   Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] INTU   Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] NWSA   Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] ORCL   Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] SBUX   Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] DIS    Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+    - [MISSING] WDAY   Not Applicable / Missing (Gross profit is not reported (typical for banks, insurers, or certain financial firms).)
+
+Rule 02: SG&A Margin
+  Sanity Bounds : [0%, 300%] — Negative SG&A or SG&A > 300% of gross profit indicates accounting credit or tiny gross profit.
+  Tukey Fence   : [-13.8%, 104.8%] (1.5 * IQR on n=83 sane observations)
+  Excluded (14)  :
+    - [MISSING] ATO    Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] CASY   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] CPRT   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] FDX    Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] FDXF   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] FOXA   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] INTU   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] KR     Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] NWSA   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] ORCL   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] SBUX   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] SYY    Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] DIS    Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+    - [MISSING] WDAY   Not Applicable / Missing (SG&A or Gross Profit not separately broken out in 10-K.)
+
+Rule 03: R&D Margin
+  Sanity Bounds : [0%, 300%] — Negative R&D or R&D > 300% of gross profit indicates anomaly or tiny gross profit.
+  Tukey Fence   : [-27.6%, 46.0%] (1.5 * IQR on n=86 sane observations)
+  Excluded (13)  :
+    - [MISSING] ATO    Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] CPRT   Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] FDX    Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] FDXF   Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] FOXA   Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] INTU   Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] NWSA   Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] ORCL   Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] SBUX   Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] DIS    Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [MISSING] WDAY   Not Applicable / Missing (Gross profit unavailable to compute R&D ratio.)
+    - [OUTLIER] MRVL   49.6% — Statistical outlier (Tukey 1.5xIQR fence: [-27.6%, 46.0%])
+    - [OUTLIER] SWKS   51.8% — Statistical outlier (Tukey 1.5xIQR fence: [-27.6%, 46.0%])
+
+Rule 04: Depreciation Margin
+  Sanity Bounds : [0%, 200%] — Negative depreciation or > 200% of gross profit indicates distortion.
+  Tukey Fence   : [-5.0%, 19.7%] (1.5 * IQR on n=84 sane observations)
+  Excluded (20)  :
+    - [MISSING] ATO    Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] CPRT   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] CRWD   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] FDX    Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] FDXF   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] FOXA   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] INTU   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] NWSA   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] ORCL   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] SBUX   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] VEEV   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] DIS    Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [MISSING] WDAY   Not Applicable / Missing (Depreciation & Amortization not separately tagged for this period.)
+    - [OUTLIER] JBL    20.5% — Statistical outlier (Tukey 1.5xIQR fence: [-5.0%, 19.7%])
+    - [OUTLIER] DRI    20.9% — Statistical outlier (Tukey 1.5xIQR fence: [-5.0%, 19.7%])
+    - [OUTLIER] BDX    24.3% — Statistical outlier (Tukey 1.5xIQR fence: [-5.0%, 19.7%])
+    - [OUTLIER] MCHP   25.3% — Statistical outlier (Tukey 1.5xIQR fence: [-5.0%, 19.7%])
+    - [OUTLIER] AMCR   31.5% — Statistical outlier (Tukey 1.5xIQR fence: [-5.0%, 19.7%])
+    - [OUTLIER] TSN    36.1% — Statistical outlier (Tukey 1.5xIQR fence: [-5.0%, 19.7%])
+    - [OUTLIER] APD    37.1% — Statistical outlier (Tukey 1.5xIQR fence: [-5.0%, 19.7%])
+
+Rule 05: Interest Expense Margin
+  Sanity Bounds : [0%, 300%] — Negative interest or > 300% of operating income indicates near-zero operating income spike.
+  Tukey Fence   : [-16.1%, 27.2%] (1.5 * IQR on n=82 sane observations)
+  Excluded (19)  :
+    - [SANITY ] APD    945.9% — Sanity bound excluded (outside [0%, 300%])
+    - [MISSING] ADP    Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] CASY   Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] COHR   Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] CRWD   Not Applicable / Missing (Negative operating income indicates operational strain.)
+    - [MISSING] DHI    Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] EMR    Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] FOXA   Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] JCI    Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] KLAC   Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] NWSA   Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] NKE    Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] ROK    Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [MISSING] TTWO   Not Applicable / Missing (Negative operating income indicates operational strain.)
+    - [MISSING] TJX    Not Applicable / Missing (Operating income not reported in standard non-financial format.)
+    - [OUTLIER] AMCR   35.6% — Statistical outlier (Tukey 1.5xIQR fence: [-16.1%, 27.2%])
+    - [OUTLIER] TSN    36.9% — Statistical outlier (Tukey 1.5xIQR fence: [-16.1%, 27.2%])
+    - [OUTLIER] EL     42.8% — Statistical outlier (Tukey 1.5xIQR fence: [-16.1%, 27.2%])
+    - [OUTLIER] MCHP   45.2% — Statistical outlier (Tukey 1.5xIQR fence: [-16.1%, 27.2%])
+
+Rule 06: Effective Income Tax Rate
+  Sanity Bounds : [0%, 65%] — Excludes net tax benefits (< 0%) and one-off tax spikes (> 65% of pretax income).
+  Tukey Fence   : [6.8%, 35.0%] (1.5 * IQR on n=91 sane observations)
+  Excluded (12)  :
+    - [MISSING] CRWD   Not Applicable / Missing (Pre-tax loss prevents meaningful tax alignment verification.)
+    - [SANITY ] GIS    102.2% — Sanity bound excluded (outside [0%, 65%])
+    - [MISSING] LITE   Not Applicable / Missing (Pre-tax loss prevents meaningful tax alignment verification.)
+    - [SANITY ] QCOM   -44.8% — Sanity bound excluded (outside [0%, 65%])
+    - [MISSING] SJM    Not Applicable / Missing (Pre-tax loss prevents meaningful tax alignment verification.)
+    - [MISSING] TTWO   Not Applicable / Missing (Pre-tax loss prevents meaningful tax alignment verification.)
+    - [OUTLIER] APD    0.3% — Statistical outlier (Tukey 1.5xIQR fence: [6.8%, 35.0%])
+    - [OUTLIER] WDC    4.9% — Statistical outlier (Tukey 1.5xIQR fence: [6.8%, 35.0%])
+    - [OUTLIER] GEN    35.6% — Statistical outlier (Tukey 1.5xIQR fence: [6.8%, 35.0%])
+    - [OUTLIER] J      42.2% — Statistical outlier (Tukey 1.5xIQR fence: [6.8%, 35.0%])
+    - [OUTLIER] PANW   42.7% — Statistical outlier (Tukey 1.5xIQR fence: [6.8%, 35.0%])
+    - [OUTLIER] EL     64.8% — Statistical outlier (Tukey 1.5xIQR fence: [6.8%, 35.0%])
+
+Rule 07: Net Profit Margin
+  Sanity Bounds : [-50%, 100%] — Net margin > 100% reflects non-operating windfalls; < -50% reflects severe loss distortion.
+  Tukey Fence   : [-18.2%, 42.9%] (1.5 * IQR on n=96 sane observations)
+  Excluded (5)  :
+    - [SANITY ] LITE   -230.1% — Sanity bound excluded (outside [-50%, 100%])
+    - [OUTLIER] NVDA   55.6% — Statistical outlier (Tukey 1.5xIQR fence: [-18.2%, 42.9%])
+    - [OUTLIER] SNDK   56.5% — Statistical outlier (Tukey 1.5xIQR fence: [-18.2%, 42.9%])
+    - [OUTLIER] MU     63.8% — Statistical outlier (Tukey 1.5xIQR fence: [-18.2%, 42.9%])
+    - [OUTLIER] WDC    72.9% — Statistical outlier (Tukey 1.5xIQR fence: [-18.2%, 42.9%])
+
+Rule 08: Multi-Year EPS Growth (CAGR)
+  Sanity Bounds : [-80%, 200%] — Excludes extreme base-effect CAGR spikes from near-zero starting EPS.
+  Tukey Fence   : [-28.7%, 45.5%] (1.5 * IQR on n=83 sane observations)
+  Excluded (23)  :
+    - [MISSING] STZ    Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] CRWD   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] P      Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] GIS    Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] LITE   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] MRVL   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] MCK    Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] OKTA   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] PANW   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] RL     Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] SNDK   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] SJM    Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] TTWO   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [MISSING] WDAY   Not Applicable / Missing (Negative or insufficient EPS history — inconsistent earnings trajectory.)
+    - [OUTLIER] EL     -42.3% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+    - [OUTLIER] FDXF   -35.5% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+    - [OUTLIER] SWKS   -33.8% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+    - [OUTLIER] TSN    -31.3% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+    - [OUTLIER] ULTA   +52.5% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+    - [OUTLIER] WDC    +55.6% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+    - [OUTLIER] MU     +70.6% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+    - [OUTLIER] ROST   +94.1% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+    - [OUTLIER] TJX    +133.6% — Statistical outlier (Tukey 1.5xIQR fence: [-28.7%, 45.5%])
+
+====================================================================================================
+End of outliers & errors log.
+====================================================================================================
