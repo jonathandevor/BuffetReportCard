@@ -1,9 +1,13 @@
 import React from 'react';
-import type { BenchmarkEvaluation } from '../types/financials';
+import type { BenchmarkEvaluation, BenchmarkStatus } from '../types/financials';
 
 interface DiagnosticRangePlotProps {
   benchmark: BenchmarkEvaluation;
   compact?: boolean;
+  valueOverride?: number | null;
+  statusOverride?: BenchmarkStatus;
+  showTopLabel?: boolean;
+  showBottomScale?: boolean;
 }
 
 function clamp(val: number, min: number, max: number): number {
@@ -20,12 +24,44 @@ function buildStarPoints(cx: number, cy: number, outerR: number, innerR: number)
   return pts.join(' ');
 }
 
+export function evaluateHistoricalStatus(
+  benchmark: BenchmarkEvaluation,
+  value: number | null
+): BenchmarkStatus {
+  if (value === null || !Number.isFinite(value)) return 'not_applicable';
+
+  switch (benchmark.id) {
+    case 'gross_margin':
+      return value >= 40 ? 'pass' : value >= 32 ? 'watch' : 'fail';
+    case 'sga_margin':
+      return value <= 30 ? 'pass' : value <= 55 ? 'watch' : 'fail';
+    case 'rd_margin':
+      return value <= 30 ? 'pass' : value <= 45 ? 'watch' : 'fail';
+    case 'depreciation_margin':
+      return value <= 10 ? 'pass' : value <= 18 ? 'watch' : 'fail';
+    case 'interest_margin':
+      return value <= 15 ? 'pass' : value <= 25 ? 'watch' : 'fail';
+    case 'income_tax_rate':
+      if (value >= 15 && value <= 28) return 'pass';
+      if (value >= 10 && value <= 33) return 'watch';
+      return 'fail';
+    case 'net_profit_margin':
+      return value >= 20 ? 'pass' : value >= 10 ? 'watch' : 'fail';
+    case 'eps_growth':
+      return value >= 10 ? 'pass' : value >= 5 ? 'watch' : 'fail';
+  }
+}
+
 export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   benchmark,
   compact = false,
+  valueOverride,
+  statusOverride,
+  showTopLabel = true,
+  showBottomScale = true,
 }) => {
   const svgWidth = 360;
-  const svgHeight = compact ? 26 : 28;
+  const svgHeight = compact ? 24 : 28;
   const padLeft = 14;
   const padRight = 14;
   const trackWidth = svgWidth - padLeft - padRight;
@@ -42,8 +78,11 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   const spHighX = xOf(benchmark.sp500Range[1]);
   const thresholdX = xOf(benchmark.buffettThreshold);
 
-  const hasValue = benchmark.value !== null && Number.isFinite(benchmark.value);
-  const rawValue = hasValue ? benchmark.value! : 0;
+  const effectiveValue = valueOverride !== undefined ? valueOverride : benchmark.value;
+  const effectiveStatus = statusOverride !== undefined ? statusOverride : benchmark.status;
+
+  const hasValue = effectiveValue !== null && Number.isFinite(effectiveValue);
+  const rawValue = hasValue ? effectiveValue! : 0;
   const isUnderflow = hasValue && rawValue < domainMin;
   const isOverflow = hasValue && rawValue > domainMax;
   const starX = hasValue ? xOf(rawValue) : 0;
@@ -63,11 +102,11 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   }
 
   const starFill =
-    benchmark.status === 'pass'
+    effectiveStatus === 'pass'
       ? '#14532D'
-      : benchmark.status === 'watch'
+      : effectiveStatus === 'watch'
         ? '#B45309'
-        : benchmark.status === 'fail'
+        : effectiveStatus === 'fail'
           ? '#B91C1C'
           : '#78716C';
 
@@ -76,16 +115,18 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
   const midX = xOf(midVal);
 
   // Square bracket [ ] SVG paths centered on axisY
-  const bracketHalfH = 10;
+  const bracketHalfH = compact ? 8.5 : 10;
   const bracketArm = 4.5;
   const leftBracketPath = `M ${(spLowX + bracketArm).toFixed(1)} ${(axisY - bracketHalfH).toFixed(1)} H ${spLowX.toFixed(1)} V ${(axisY + bracketHalfH).toFixed(1)} H ${(spLowX + bracketArm).toFixed(1)}`;
   const rightBracketPath = `M ${(spHighX - bracketArm).toFixed(1)} ${(axisY - bracketHalfH).toFixed(1)} H ${spHighX.toFixed(1)} V ${(axisY + bracketHalfH).toFixed(1)} H ${(spHighX - bracketArm).toFixed(1)}`;
 
-  const ariaSummary = `${benchmark.name}: Candidate ${benchmark.displayValue}, Buffett threshold ${benchmark.buffettThresholdLabel}, S&P 500 typical range ${benchmark.sp500RangeLabel}.`;
+  const ariaValueLabel = hasValue ? `${effectiveValue!.toFixed(1)}%` : 'Not available';
+  const ariaSummary = `${benchmark.name}: Value ${ariaValueLabel}, Buffett threshold ${benchmark.buffettThresholdLabel}, S&P 500 typical range ${benchmark.sp500RangeLabel}.`;
 
   const padPct = pctOfSvg(padLeft);
   const thresholdPct = pctOfSvg(thresholdX);
   const midPct = pctOfSvg(midX);
+  const pipeHalfH = compact ? 10 : 12;
 
   return (
     <div
@@ -94,14 +135,16 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
       aria-label={ariaSummary}
     >
       {/* Top threshold value aligned above vertical pipe — exact text-xs font-mono matching Buffett Rule */}
-      <div className="relative h-4 mb-0.5">
-        <span
-          style={{ left: `${thresholdPct.toFixed(2)}%` }}
-          className="absolute bottom-0 -translate-x-1/2 text-xs font-mono font-semibold text-[#14532D] tabular-nums leading-none whitespace-nowrap"
-        >
-          {benchmark.buffettThreshold}%
-        </span>
-      </div>
+      {showTopLabel && (
+        <div className="relative h-4 mb-0.5">
+          <span
+            style={{ left: `${thresholdPct.toFixed(2)}%` }}
+            className="absolute bottom-0 -translate-x-1/2 text-xs font-mono font-semibold text-[#14532D] tabular-nums leading-none whitespace-nowrap"
+          >
+            {benchmark.buffettThreshold}%
+          </span>
+        </div>
+      )}
 
       {/* Diagnostic axis SVG */}
       <svg
@@ -174,9 +217,9 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
         {/* Vertical pipe | marking Buffett threshold */}
         <line
           x1={thresholdX}
-          y1={axisY - 12}
+          y1={axisY - pipeHalfH}
           x2={thresholdX}
-          y2={axisY + 12}
+          y2={axisY + pipeHalfH}
           stroke="#14532D"
           strokeWidth={2.2}
           strokeLinecap="round"
@@ -187,13 +230,13 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
           <g>
             {/* Outer white halo for crisp separation when near pipe/brackets */}
             <polygon
-              points={buildStarPoints(starX, axisY, 8.6, 3.8)}
+              points={buildStarPoints(starX, axisY, compact ? 7.8 : 8.6, compact ? 3.4 : 3.8)}
               fill="#FFFFFF"
               stroke="#FFFFFF"
               strokeWidth={1.5}
             />
             <polygon
-              points={buildStarPoints(starX, axisY, 7.2, 3.1)}
+              points={buildStarPoints(starX, axisY, compact ? 6.5 : 7.2, compact ? 2.8 : 3.1)}
               fill={starFill}
             />
             {isOverflow && (
@@ -227,26 +270,28 @@ export const DiagnosticRangePlot: React.FC<DiagnosticRangePlotProps> = ({
       </svg>
 
       {/* Bottom axis scale numbers — exact text-xs font-mono matching Buffett Rule */}
-      <div className="relative h-4 mt-0.5 text-xs font-mono tabular-nums leading-none">
-        <span
-          style={{ left: `${padPct.toFixed(2)}%` }}
-          className="absolute top-0 text-[#78716C] whitespace-nowrap"
-        >
-          {domainMin}%
-        </span>
-        <span
-          style={{ left: `${midPct.toFixed(2)}%` }}
-          className="absolute top-0 -translate-x-1/2 text-[#94A3B8] whitespace-nowrap"
-        >
-          {midVal}%
-        </span>
-        <span
-          style={{ right: `${padPct.toFixed(2)}%` }}
-          className="absolute top-0 text-[#78716C] whitespace-nowrap"
-        >
-          {domainMax}%
-        </span>
-      </div>
+      {showBottomScale && (
+        <div className="relative h-4 mt-0.5 text-xs font-mono tabular-nums leading-none">
+          <span
+            style={{ left: `${padPct.toFixed(2)}%` }}
+            className="absolute top-0 text-[#78716C] whitespace-nowrap"
+          >
+            {domainMin}%
+          </span>
+          <span
+            style={{ left: `${midPct.toFixed(2)}%` }}
+            className="absolute top-0 -translate-x-1/2 text-[#94A3B8] whitespace-nowrap"
+          >
+            {midVal}%
+          </span>
+          <span
+            style={{ right: `${padPct.toFixed(2)}%` }}
+            className="absolute top-0 text-[#78716C] whitespace-nowrap"
+          >
+            {domainMax}%
+          </span>
+        </div>
+      )}
     </div>
   );
 };
